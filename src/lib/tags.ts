@@ -32,4 +32,6 @@ export const Tags = Object.freeze({
   PLATFORMER: "PLATFORMER",
   MAZES: "MAZES",
   MATRIX: "MATRIX",
+  MODDING: "MODDING",
+  LUA: "LUA",
 } as const);

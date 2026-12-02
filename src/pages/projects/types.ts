@@ -36,7 +36,8 @@ export type Project = {
   /** Translation key. */
   title: string;
   start: Date;
-  end: Date;
+  /** None while the project goes on. */
+  end?: Date;
   tags: Tag[];
   /** Shown in the summary of a project that has no picture. */
   icon?: IconDefinition;

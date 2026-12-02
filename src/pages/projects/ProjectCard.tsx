@@ -118,7 +118,7 @@ export default function ProjectCard({
   ) as Extract<Block, { kind: "section" }> | undefined;
   const format = (date: Date) =>
     date.toLocaleDateString(dateLocale(i18n.language));
-  const inProgress = project.end > new Date();
+  const inProgress = !project.end || project.end > new Date();
 
   const toggle = () => {
     setRendered(true);
@@ -153,8 +153,14 @@ export default function ProjectCard({
             <time dateTime={isoDate(project.start)}>
               {format(project.start)}
             </time>
-            {" - "}
-            <time dateTime={isoDate(project.end)}>{format(project.end)}</time>
+            {project.end && isoDate(project.end) !== isoDate(project.start) && (
+              <>
+                {" - "}
+                <time dateTime={isoDate(project.end)}>
+                  {format(project.end)}
+                </time>
+              </>
+            )}
             {inProgress && (
               <span className="badge">{t("portfolio.in_progress")}</span>
             )}

@@ -1370,6 +1370,120 @@
           "title": "Matrix Calculator",
           "text": "Created a Web tool for linear algebra matrix calculations to practice React state management.",
           "link": "View the application"
+        },
+        "textadventure": {
+          "title": "Text Adventure Game",
+          "idea_title": "An old-school adventure, in the browser",
+          "idea_text": "A medieval fantasy text adventure playable on this site, in French and English. You type what you want to do in your own words and the story answers. The game never forbids an action, it warns you, describes the failure or lets the consequences follow.",
+          "parser_title": "Understanding the player",
+          "parser_text": "A home-made parser reads free sentences such as \"take the key and open the door\", several commands in a row, questions to the characters, typos and pronouns, in both languages.",
+          "world_title": "A living world",
+          "world_text": "Time passes, hunger, thirst and fatigue rise, wounds bleed and heal, light runs out and characters follow their own schedules. Everything is saved in the browser.",
+          "scale_title": "Built to grow",
+          "scale_text": "The engine is designed for regions with thousands of places, characters and items. It stays fast with half a million entities, and every version is tested automatically by tens of thousands of turns played at random.",
+          "play_link": "Play the game",
+          "skills_title": "Skills Acquired",
+          "skills_list": {
+            "parser": "Natural language parsing (French and English)",
+            "simulation": "Game systems and world simulation",
+            "performance": "Performance at scale (incremental indexes and saves)",
+            "a11y": "Accessibility for screen readers",
+            "i18n": "Internationalisation of a grammar-aware text engine"
+          }
+        },
+        "onlinepong": {
+          "title": "Online Pong",
+          "modes_title": "Local, against the computer or online",
+          "modes_text": "A Pong playable on this site, with the keyboard or by touch. Two players can share a keyboard, face an AI of four levels, from beginner to invincible, or meet another player online.",
+          "online_title": "Online play",
+          "online_text": "The portfolio's Node.js server runs the match and each player only sends their own paddle. The game waits while the free server wakes up, and handles a player who leaves.",
+          "play_link": "Play Pong",
+          "skills_title": "Skills Acquired",
+          "skills_list": {
+            "canvas": "2D rendering with Canvas",
+            "websocket": "Real-time play over WebSockets",
+            "ai": "Computer opponents with several levels",
+            "a11y": "Accessible controls and score"
+          }
+        },
+        "zomboidmodding": {
+          "title": "Project Zomboid Modding",
+          "intro_title": "Mods published on the Steam Workshop",
+          "intro_text": "I write mods for Project Zomboid (Build 42) and publish them on the Steam Workshop, where they now add up to thousands of subscriptions. Each one adds something I missed as a player.",
+          "mods_title": "My mods",
+          "mods": {
+            "curtains": {
+              "name": "At Least Close The Damn Curtains: ",
+              "text": "closes the curtains of the starting house automatically, so the zombies outside do not spot you right away."
+            },
+            "teeth": {
+              "name": "Brush Your Damn Teeth: ",
+              "text": "adds tooth brushing and a mouth state that worsens when neglected, with a Light version without the dental problems."
+            },
+            "craft": {
+              "name": "Just Craft The Damn Thing: ",
+              "text": "adds believable crafting recipes missing from the base game."
+            },
+            "silent": {
+              "name": "TraitsAsSkills - SilentWeapons Compat: ",
+              "text": "a compatibility patch so that silent and suppressed weapons stop draining the Hearing skill of Traits As Skills."
+            }
+          },
+          "steam_prefix": "See them live on",
+          "steam_link": "my Steam page",
+          "skills_title": "Skills Acquired",
+          "skills_list": {
+            "lua": "Lua scripting with the game's API",
+            "workshop": "Publishing and maintaining mods on the Steam Workshop",
+            "compat": "Compatibility between mods"
+          }
+        },
+        "minecraftmodding": {
+          "title": "Minecraft Datapacks and Modding",
+          "datapacks_title": "Datapacks",
+          "datapacks_text": "I build datapacks that change Minecraft without any mod. New structures, loot tables and drops, all written in JSON and tested in game.",
+          "mod_title": "First Fabric mod",
+          "mod_text": "I then moved to Java with Fabric to go further than datapacks allow, and I gather my creations in my own modpack.",
+          "packs_title": "Creations",
+          "packs": {
+            "ruins": {
+              "name": "Camille's Small Ruins: ",
+              "text": "weathered ruins in forests, taigas and underground, with loot that depends on the biome, archaeology included."
+            },
+            "sniffer": {
+              "name": "The Sniffer's Treasures: ",
+              "text": "a modular set of about seventeen loot tables, routed by dimension and biome, with conditional rarities."
+            },
+            "stones": {
+              "name": "Camille's Resourceful Stones: ",
+              "text": "bonus ore drops that depend on the biome and scale with Fortune."
+            },
+            "meat": {
+              "name": "Mystery Meat: ",
+              "text": "a Fabric mod where animals that drop no meat give a weaker one instead. First of four planned versions."
+            }
+          },
+          "skills_title": "Skills Acquired",
+          "skills_list": {
+            "datapacks": "Datapacks and JSON data",
+            "loot": "Loot table design and probability checks",
+            "fabric": "Java modding with Fabric"
+          }
+        },
+        "online2dengine": {
+          "title": "Online 2D Game Engine",
+          "idea_title": "An engine for multiplayer browser games",
+          "idea_text": "A TypeScript engine for real-time 2D multiplayer games played in the browser, split into three packages for the server, the client and the shared code.",
+          "netcode_title": "Authoritative server and prediction",
+          "netcode_text": "The server alone decides the state of the game, and each client predicts its own moves so that controls stay responsive. The engine handles worlds that wrap around their edges, cameras set by the server and projectiles.",
+          "games_title": "Two demo games, then a rewrite",
+          "games_text": "A tank game and a shooter in the spirit of Gradius run on the engine. The next step is a full rewrite, to master every part of it.",
+          "skills_title": "Skills Acquired",
+          "skills_list": {
+            "netcode": "Netcode (authoritative server, client-side prediction)",
+            "architecture": "Engine architecture split into packages",
+            "socketio": "Socket.IO and Node.js"
+          }
         }
       },
       "games": {
@@ -1417,7 +1531,9 @@
       "MAZES": "Mazes",
       "MATRIX": "Matrix",
       "AI": "AI",
-      "RL": "Reinforcement Learning"
+      "RL": "Reinforcement Learning",
+      "MODDING": "Modding",
+      "LUA": "Lua"
     }
   },
   "steam": {

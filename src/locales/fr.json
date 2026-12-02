@@ -1370,6 +1370,120 @@
           "title": "Calculateur matriciel",
           "text": "Développement d'une application web de calculs matriciels réalisée pour me former à la bibliothèque React.",
           "link": "Voir la page"
+        },
+        "textadventure": {
+          "title": "Jeu d'aventure textuelle",
+          "idea_title": "Une aventure à l'ancienne, dans le navigateur",
+          "idea_text": "Un jeu d'aventure textuelle médiéval fantastique jouable sur ce site, en français et en anglais. On écrit ce qu'on veut faire avec ses propres mots et l'histoire répond. Le jeu n'interdit jamais une action, il prévient, raconte l'échec ou laisse les conséquences arriver.",
+          "parser_title": "Comprendre le joueur",
+          "parser_text": "Un analyseur fait maison comprend des phrases libres comme « prends la clé et ouvre la porte », plusieurs commandes à la suite, les questions posées aux personnages, les fautes de frappe et les pronoms, dans les deux langues.",
+          "world_title": "Un monde vivant",
+          "world_text": "Le temps passe, la faim, la soif et la fatigue montent, les blessures saignent et guérissent, la lumière s'épuise et les personnages suivent leur propre emploi du temps. Tout est sauvegardé dans le navigateur.",
+          "scale_title": "Pensé pour grandir",
+          "scale_text": "Le moteur est conçu pour des régions comptant des milliers de lieux, de personnages et d'objets. Il reste rapide avec un demi-million d'entités, et chaque version est testée automatiquement par des dizaines de milliers de tours joués au hasard.",
+          "play_link": "Jouer au jeu",
+          "skills_title": "Compétences acquises",
+          "skills_list": {
+            "parser": "Analyse du langage naturel (français et anglais)",
+            "simulation": "Systèmes de jeu et simulation du monde",
+            "performance": "Performances à grande échelle (index et sauvegardes incrémentales)",
+            "a11y": "Accessibilité pour les lecteurs d'écran",
+            "i18n": "Internationalisation d'un moteur de texte qui gère la grammaire"
+          }
+        },
+        "onlinepong": {
+          "title": "Pong en ligne",
+          "modes_title": "En local, contre l'ordinateur ou en ligne",
+          "modes_text": "Un Pong jouable sur ce site, au clavier ou au toucher. Deux joueurs peuvent partager un clavier, affronter une IA de quatre niveaux, de débutante à invincible, ou rencontrer un autre joueur en ligne.",
+          "online_title": "Le jeu en ligne",
+          "online_text": "Le serveur Node.js du portfolio fait tourner la partie et chaque joueur n'envoie que sa propre raquette. Le jeu patiente pendant que le serveur gratuit se réveille, et gère le départ d'un joueur.",
+          "play_link": "Jouer à Pong",
+          "skills_title": "Compétences acquises",
+          "skills_list": {
+            "canvas": "Rendu 2D avec Canvas",
+            "websocket": "Jeu en temps réel avec les WebSockets",
+            "ai": "Adversaires contrôlés par l'ordinateur sur plusieurs niveaux",
+            "a11y": "Commandes et score accessibles"
+          }
+        },
+        "zomboidmodding": {
+          "title": "Modding de Project Zomboid",
+          "intro_title": "Des mods publiés sur le Steam Workshop",
+          "intro_text": "Je crée des mods pour Project Zomboid (Build 42) et je les publie sur le Steam Workshop, où ils cumulent aujourd'hui plusieurs milliers d'abonnements. Chacun ajoute ce qui me manquait en tant que joueur.",
+          "mods_title": "Mes mods",
+          "mods": {
+            "curtains": {
+              "name": "At Least Close The Damn Curtains : ",
+              "text": "ferme automatiquement les rideaux de la maison de départ, pour que les zombies dehors ne vous repèrent pas tout de suite."
+            },
+            "teeth": {
+              "name": "Brush Your Damn Teeth : ",
+              "text": "ajoute le brossage des dents et un état de la bouche qui se dégrade si on le néglige, avec une version Light sans les problèmes dentaires."
+            },
+            "craft": {
+              "name": "Just Craft The Damn Thing : ",
+              "text": "ajoute des recettes d'artisanat logiques qui manquent au jeu de base."
+            },
+            "silent": {
+              "name": "TraitsAsSkills - SilentWeapons Compat : ",
+              "text": "un patch de compatibilité pour que les armes silencieuses ou équipées d'un silencieux n'épuisent plus la compétence Ouïe de Traits As Skills."
+            }
+          },
+          "steam_prefix": "Ils sont visibles en direct sur",
+          "steam_link": "ma page Steam",
+          "skills_title": "Compétences acquises",
+          "skills_list": {
+            "lua": "Scripts Lua avec l'API du jeu",
+            "workshop": "Publication et suivi de mods sur le Steam Workshop",
+            "compat": "Compatibilité entre mods"
+          }
+        },
+        "minecraftmodding": {
+          "title": "Datapacks et modding Minecraft",
+          "datapacks_title": "Datapacks",
+          "datapacks_text": "Je crée des datapacks qui modifient Minecraft sans aucun mod. Nouvelles structures, tables de butin et récompenses, le tout écrit en JSON et testé en jeu.",
+          "mod_title": "Premier mod Fabric",
+          "mod_text": "Je suis ensuite passé à Java avec Fabric pour aller plus loin que ce que permettent les datapacks, et je réunis mes créations dans mon propre modpack.",
+          "packs_title": "Créations",
+          "packs": {
+            "ruins": {
+              "name": "Camille's Small Ruins : ",
+              "text": "des ruines érodées en forêt, en taïga et sous terre, avec un butin qui dépend du biome, archéologie comprise."
+            },
+            "sniffer": {
+              "name": "The Sniffer's Treasures : ",
+              "text": "un ensemble modulaire d'environ dix-sept tables de butin, réparties selon la dimension et le biome, avec des raretés conditionnelles."
+            },
+            "stones": {
+              "name": "Camille's Resourceful Stones : ",
+              "text": "des minerais bonus qui dépendent du biome et augmentent avec Fortune."
+            },
+            "meat": {
+              "name": "Mystery Meat : ",
+              "text": "un mod Fabric où les animaux qui ne donnent pas de viande en lâchent une moins nourrissante. Première de quatre versions prévues."
+            }
+          },
+          "skills_title": "Compétences acquises",
+          "skills_list": {
+            "datapacks": "Datapacks et données JSON",
+            "loot": "Conception de tables de butin et vérification des probabilités",
+            "fabric": "Modding Java avec Fabric"
+          }
+        },
+        "online2dengine": {
+          "title": "Moteur de jeu 2D en ligne",
+          "idea_title": "Un moteur pour jeux multijoueurs dans le navigateur",
+          "idea_text": "Un moteur en TypeScript pour des jeux 2D multijoueurs en temps réel, joués dans le navigateur et répartis en trois paquets pour le serveur, le client et le code partagé.",
+          "netcode_title": "Serveur qui fait autorité et prédiction",
+          "netcode_text": "Le serveur est seul juge de l'état du jeu, et chaque client prédit ses propres mouvements pour que les commandes restent réactives. Le moteur gère des mondes qui bouclent sur leurs bords, une caméra décidée par le serveur et les projectiles.",
+          "games_title": "Deux jeux de démonstration, puis une réécriture",
+          "games_text": "Un jeu de tanks et un shoot'em up dans l'esprit de Gradius tournent sur le moteur. La prochaine étape est une réécriture complète, pour en maîtriser chaque partie.",
+          "skills_title": "Compétences acquises",
+          "skills_list": {
+            "netcode": "Netcode (serveur qui fait autorité, prédiction côté client)",
+            "architecture": "Architecture d'un moteur en paquets",
+            "socketio": "Socket.IO et Node.js"
+          }
         }
       },
       "games": {
@@ -1417,7 +1531,9 @@
       "MAZES": "Labyrinthes",
       "MATRIX": "Matrices",
       "AI": "IA",
-      "RL": "Apprentissage par renforcement"
+      "RL": "Apprentissage par renforcement",
+      "MODDING": "Modding",
+      "LUA": "Lua"
     }
   },
   "steam": {

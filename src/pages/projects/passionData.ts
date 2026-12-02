@@ -1,3 +1,10 @@
+import {
+  faBiohazard,
+  faCube,
+  faNetworkWired,
+  faScroll,
+  faTableTennisPaddleBall,
+} from "@fortawesome/free-solid-svg-icons";
 import { Tags } from "@/lib/tags";
 import type { Block, Bullet, Project } from "./types";
 
@@ -21,26 +28,127 @@ const skills = (base: string, names: string[]): Block => ({
   bullets: names.map((name): Bullet => `${base}.skills_list.${name}`),
 });
 
+/** A project still going on has no end date (null). */
 function project(
   id: string,
   start: [number, number, number],
-  end: [number, number, number],
+  end: [number, number, number] | null,
   tags: Project["tags"],
   blocks: (base: string) => Block[],
+  icon?: Project["icon"],
 ): Project {
   const base = `${ROOT}.${id}`;
   return {
     id,
     title: `${base}.title`,
     start: new Date(...start),
-    end: new Date(...end),
+    end: end ? new Date(...end) : undefined,
     tags,
+    icon,
     blocks: blocks(base),
   };
 }
 
+/** Sections without a picture: each title key with its text key. */
+const sections = (base: string, names: string[]): Block[] =>
+  names.map((name) => section(base, `${name}_title`, `${name}_text`));
+
 // Months start at 0, as in the Date constructor.
 const projects: Project[] = [
+  project(
+    "textadventure",
+    [2026, 10, 25],
+    null,
+    [Tags.VIDEOGAME, Tags.WEB, Tags.JSTS, Tags.RPG],
+    (b) => [
+      ...sections(b, ["idea", "parser", "world", "scale"]),
+      { kind: "link", href: "/aventure-textuelle", label: `${b}.play_link` },
+      skills(b, ["parser", "simulation", "performance", "a11y", "i18n"]),
+    ],
+    faScroll,
+  ),
+  project(
+    "onlinepong",
+    [2026, 10, 24],
+    [2026, 10, 24],
+    [
+      Tags.VIDEOGAME,
+      Tags.WEB,
+      Tags.JSTS,
+      Tags.MULTIPLAYER,
+      Tags.ARCADE,
+      Tags.TWODIMENSIONAL,
+    ],
+    (b) => [
+      ...sections(b, ["modes", "online"]),
+      { kind: "link", href: "/pong", label: `${b}.play_link` },
+      skills(b, ["canvas", "websocket", "ai", "a11y"]),
+    ],
+    faTableTennisPaddleBall,
+  ),
+  project(
+    "zomboidmodding",
+    [2026, 7, 21],
+    null,
+    [Tags.VIDEOGAME, Tags.MODDING, Tags.LUA],
+    (b) => [
+      ...sections(b, ["intro"]),
+      {
+        kind: "list",
+        title: `${b}.mods_title`,
+        bullets: ["curtains", "teeth", "craft", "silent"].map(
+          (mod): Bullet => [`${b}.mods.${mod}.name`, `${b}.mods.${mod}.text`],
+        ),
+      },
+      {
+        kind: "link",
+        href: "/steam",
+        prefix: `${b}.steam_prefix`,
+        label: `${b}.steam_link`,
+      },
+      skills(b, ["lua", "workshop", "compat"]),
+    ],
+    faBiohazard,
+  ),
+  project(
+    "minecraftmodding",
+    [2026, 5, 21],
+    null,
+    [Tags.VIDEOGAME, Tags.MODDING, Tags.JAVA],
+    (b) => [
+      ...sections(b, ["datapacks", "mod"]),
+      {
+        kind: "list",
+        title: `${b}.packs_title`,
+        bullets: ["ruins", "sniffer", "stones", "meat"].map(
+          (pack): Bullet => [
+            `${b}.packs.${pack}.name`,
+            `${b}.packs.${pack}.text`,
+          ],
+        ),
+      },
+      skills(b, ["datapacks", "loot", "fabric"]),
+    ],
+    faCube,
+  ),
+  project(
+    "online2dengine",
+    [2026, 5, 21],
+    null,
+    [
+      Tags.VIDEOGAME,
+      Tags.WEB,
+      Tags.JSTS,
+      Tags.MULTIPLAYER,
+      Tags.BACKEND,
+      Tags.TWODIMENSIONAL,
+    ],
+    (b) => [
+      ...sections(b, ["idea", "netcode", "games"]),
+      skills(b, ["netcode", "architecture", "socketio"]),
+    ],
+    faNetworkWired,
+  ),
   project(
     "firstgamejam",
     [2024, 7, 26],

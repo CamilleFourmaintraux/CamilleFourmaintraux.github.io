@@ -45,8 +45,8 @@ export default function ProjectList({ projects }: Props) {
           (!tag || project.tags.includes(tag)) &&
           (!search || t(project.title).toLowerCase().includes(search)) &&
           (!from || project.start >= new Date(from)) &&
-          (!to || project.end <= new Date(to)) &&
-          (!onlyInProgress || project.end >= now),
+          (!to || (project.end ?? now) <= new Date(to)) &&
+          (!onlyInProgress || !project.end || project.end >= now),
       )
       .sort((a, b) =>
         newestFirst
