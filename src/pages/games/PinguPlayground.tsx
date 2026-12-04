@@ -233,9 +233,7 @@ export default function PinguPlayground() {
             <kbd>↓</kbd>
             <kbd>↓</kbd> / <kbd>↓</kbd>+<kbd>↑</kbd> {t("pingu.controls.drop")}
           </li>
-          <li>
-            <kbd>P</kbd> / <kbd>Esc</kbd> {t("pingu.controls.toggle")}
-          </li>
+          <li>{t("pingu.controls.toggle")}</li>
           <li>
             <kbd>{t("pingu.controls.mouse")}</kbd> {t("pingu.controls.drag")}
           </li>

@@ -11,9 +11,11 @@
  *   Up held while falling  glide (slow fall); flaps and glides can alternate
  *   Down               crouch, or belly-slide when pressed while running
  *   Down x2, Down+Up   drop through the element Pingu stands on
- *   P                  take / release control (arrows go back to the page)
+ *   P                  take / release control (arrows go back to the page);
+ *                      data-toggle-key="" on the script tag disables the key
+ *   Click on Pingu     take / release control (Enter or Space when focused)
  *   Escape             release control
- *   Mouse / touch      drag Pingu anywhere (he panics); release while moving
+ *   Long press / move  drag Pingu anywhere (he panics); release while moving
  *                      to throw him
  *
  * Any visible HTML element is a one-way platform: Pingu can jump through it
@@ -35,6 +37,8 @@
  * Down while standing on it: the page receives the same pointer, mouse and
  * click events as with a real mouse click. If the click scrolls the page
  * (a "back to top" button, an anchor link), Pingu rides along with the view.
+ *
+ * Events dispatched on window: pingu:jump, pingu:flap.
  *
  * Events dispatched on the element before the click (they bubble):
  *   pingu:bump, pingu:press   detail: { action }. Call preventDefault() to
@@ -116,7 +120,9 @@
     flapFps: 14,
     glideFps: 8,
     panicFps: 24,
-    toggleKey: "p",
+    toggleKey: "p", // "" or null: no key, use a click on Pingu instead
+    clickToControl: true, // a short click (or Enter on the focused Pingu) toggles control
+    longPress: 0.22, // s: holding the button that long (or moving) grabs Pingu instead
   };
 
   const STEP = 1 / 120; // fixed physics timestep
@@ -462,6 +468,15 @@
       return NodeFilter.FILTER_REJECT;
     const attr = el.getAttribute("data-pingu");
     if (attr === "ignore") return NodeFilter.FILTER_REJECT;
+    // The content of a closed <details> is hidden without display: none.
+    const parent = el.parentElement;
+    if (
+      parent &&
+      parent.tagName === "DETAILS" &&
+      !parent.open &&
+      el.tagName !== "SUMMARY"
+    )
+      return NodeFilter.FILTER_REJECT;
     const cs = getComputedStyle(el);
     if (cs.display === "none" || cs.opacity === "0")
       return NodeFilter.FILTER_REJECT;
@@ -644,6 +659,8 @@
       else hi = m;
     }
     for (let i = lo; i < count && pTop[i] <= y; i++) {
+      // Too close to the document top: Pingu would stand off-screen.
+      if (pTop[i] < standH) continue;
       if (pRight[i] > x - footW && pLeft[i] < x + footW) {
         y = pTop[i];
         vy = 0;
@@ -662,6 +679,8 @@
   // Boxes come from the last scan, except fixed ones which move with the
   // scroll and are read live.
   function bump(prevY) {
+    // A knockback (impulse) never clicks anything on its way.
+    if (performance.now() < noBumpUntil) return;
     const head = y - standH,
       prevHead = prevY - standH;
     for (let i = 0; i < actionCount; i++) {
@@ -791,8 +810,37 @@
         vy = 0;
         grounded = false;
         groundEl = null;
+        if (dirty) scan();
+        x = aboveNearestLedge(x, y, sy + window.innerHeight * 0.7);
       }
     }
+  }
+
+  // The x closest to `fromX` where Pingu falling from `fromY` lands on a
+  // platform above `maxY` (so he does not fall out of the new view).
+  function aboveNearestLedge(fromX, fromY, maxY) {
+    let lo = 0,
+      hi = count;
+    while (lo < hi) {
+      const m = (lo + hi) >> 1;
+      if (pTop[m] < fromY) lo = m + 1;
+      else hi = m;
+    }
+    let best = fromX,
+      bestDist = Infinity;
+    for (let i = lo; i < count && pTop[i] <= maxY; i++) {
+      const left = Math.max(pLeft[i] + footW, wallW);
+      const right = Math.min(pRight[i] - footW, worldW - wallW);
+      if (left > right) continue;
+      const target = fromX < left ? left : fromX > right ? right : fromX;
+      const dist = Math.abs(target - fromX);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = target;
+        if (dist === 0) break;
+      }
+    }
+    return best;
   }
 
   function approach(v, target, delta) {
@@ -857,6 +905,7 @@
     else if (coyote > 0) coyote -= dt;
     if (buffer > 0 && coyote > 0) {
       vy = -cfg.jumpSpeed;
+      emit("pingu:jump");
       grounded = false;
       groundEl = null;
       crouching = false;
@@ -879,6 +928,7 @@
       flapRequest = false;
       if (!grounded && flapsLeft > 0) {
         vy = -cfg.flapSpeed;
+        emit("pingu:flap");
         flapsLeft--;
         flapping = true;
         jumping = false;
@@ -934,8 +984,14 @@
         flapsLeft = cfg.maxFlaps;
         groundEl = null;
       }
-      // No ceiling: above the document top Pingu is just off-screen, and
-      // negative overflow never creates a scrollbar.
+      // Ceiling at the top of the document: above it Pingu would be
+      // off-screen, and a player could not find him again.
+      const h = crouching ? crouchH : standH;
+      if (y - h < 0) {
+        y = h;
+        if (vy < 0) vy = 0;
+        jumping = flapping = false;
+      }
     }
   }
 
@@ -1137,20 +1193,41 @@
     if (y > worldH) y = worldH;
   }
 
+  // A press on Pingu is a click (short, still) or a grab (long or moving).
+  let pressPointer = -1,
+    pressX = 0,
+    pressY = 0,
+    pressTimer = 0;
+
   function onPointerDown(e) {
-    if (dragging || e.button !== 0) return;
+    if (dragging || pressPointer !== -1 || e.button !== 0) return;
     e.preventDefault();
     e.stopPropagation();
     sprite.setPointerCapture(e.pointerId);
+    pressPointer = e.pointerId;
+    pressX = e.clientX;
+    pressY = e.clientY;
+    if (!cfg.draggable) return;
+    if (!cfg.clickToControl) beginDrag(e.timeStamp);
+    else
+      pressTimer = setTimeout(
+        () => beginDrag(performance.now()),
+        cfg.longPress * 1000,
+      );
+  }
+
+  function beginDrag(t) {
+    clearTimeout(pressTimer);
+    if (!host || dragging) return;
     dragging = true;
-    dragPointer = e.pointerId;
-    dragClientX = e.clientX;
-    dragClientY = e.clientY;
-    lastDocX = e.clientX + window.scrollX;
-    lastDocY = e.clientY + window.scrollY;
+    dragPointer = pressPointer;
+    dragClientX = pressX;
+    dragClientY = pressY;
+    lastDocX = pressX + window.scrollX;
+    lastDocY = pressY + window.scrollY;
     dragOffX = x - lastDocX;
     dragOffY = y - lastDocY;
-    lastMoveT = e.timeStamp;
+    lastMoveT = t;
     throwVx = throwVy = vx = vy = 0;
     grounded = crouching = jumping = flapping = gliding = false;
     groundEl = null;
@@ -1159,7 +1236,16 @@
   }
 
   function onPointerMove(e) {
-    if (!dragging || e.pointerId !== dragPointer) return;
+    if (e.pointerId !== pressPointer) return;
+    if (!dragging) {
+      // Moving a few pixels turns the press into a grab right away.
+      if (
+        !cfg.draggable ||
+        Math.hypot(e.clientX - pressX, e.clientY - pressY) < 6
+      )
+        return;
+      beginDrag(e.timeStamp);
+    }
     const px = e.clientX + window.scrollX,
       py = e.clientY + window.scrollY;
     const dt = e.timeStamp - lastMoveT;
@@ -1178,7 +1264,14 @@
   }
 
   function onPointerUp(e) {
-    if (!dragging || e.pointerId !== dragPointer) return;
+    if (e.pointerId !== pressPointer) return;
+    pressPointer = -1;
+    clearTimeout(pressTimer);
+    if (!dragging) {
+      // A short, still press: a click, which takes or releases control.
+      if (e.type === "pointerup" && cfg.clickToControl) setControl(!controlled);
+      return;
+    }
     dragging = false;
     dragPointer = -1;
     // A pointer that stopped before the release drops Pingu, a moving one throws him.
@@ -1195,6 +1288,15 @@
   // A drag ends with a click on Pingu: keep it away from the page.
   function stopEvent(e) {
     e.stopPropagation();
+  }
+
+  // Keyboard users: Pingu can be focused (Tab) and Enter or Space toggles
+  // control, like the click.
+  function onSpriteKey(e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    e.stopPropagation();
+    setControl(!controlled);
   }
 
   // ---------------------------------------------------------------------------
@@ -1215,7 +1317,12 @@
   function onKeyDown(e) {
     if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
 
-    if (!e.repeat && e.key && e.key.toLowerCase() === cfg.toggleKey) {
+    if (
+      !e.repeat &&
+      e.key &&
+      cfg.toggleKey &&
+      e.key.toLowerCase() === cfg.toggleKey
+    ) {
       setControl(!controlled);
       e.preventDefault();
       return;
@@ -1294,8 +1401,11 @@
       h +
       "px no-repeat;" +
       "image-rendering:pixelated;will-change:transform;" +
-      (cfg.draggable
-        ? "pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.panic{cursor:grabbing}"
+      (cfg.draggable || cfg.clickToControl
+        ? "pointer-events:auto;cursor:" +
+          (cfg.draggable ? "grab" : "pointer") +
+          ";touch-action:none;user-select:none;-webkit-user-select:none}.panic{cursor:grabbing}" +
+          ".p:focus-visible{outline:3px solid #6366f1;outline-offset:2px;border-radius:4px}"
         : "pointer-events:none}") +
       ".d i{position:absolute;height:2px;background:#ef4444;opacity:.8}";
     for (const name in LOOPING) {
@@ -1341,7 +1451,6 @@
     // Positioned at the document origin: document coordinates map 1:1 and
     // scrolling needs no work at all.
     host = document.createElement("pingu-sprite");
-    host.setAttribute("aria-hidden", "true");
     host.style.cssText =
       "position:absolute;left:0;top:0;width:0;height:0;margin:0;padding:0;border:0;" +
       "z-index:2147483647;pointer-events:none;contain:layout style";
@@ -1350,7 +1459,16 @@
     style.textContent = buildStyle();
     sprite = document.createElement("div");
     sprite.className = "p";
-    if (cfg.draggable) {
+    if (cfg.clickToControl) {
+      sprite.tabIndex = 0;
+      sprite.setAttribute("role", "button");
+      sprite.setAttribute("aria-label", cfg.label || defaultLabel());
+      sprite.setAttribute("aria-pressed", "false");
+      sprite.addEventListener("keydown", onSpriteKey);
+    } else {
+      host.setAttribute("aria-hidden", "true");
+    }
+    if (cfg.draggable || cfg.clickToControl) {
       sprite.addEventListener("pointerdown", onPointerDown);
       sprite.addEventListener("pointermove", onPointerMove);
       sprite.addEventListener("pointerup", onPointerUp);
@@ -1360,6 +1478,7 @@
     }
     debugLayer = document.createElement("div");
     debugLayer.className = "d";
+    debugLayer.setAttribute("aria-hidden", "true");
     root.append(style, debugLayer, sprite);
     document.documentElement.appendChild(host);
 
@@ -1399,6 +1518,8 @@
   function destroy() {
     if (!host) return;
     cancelAnimationFrame(raf);
+    clearTimeout(pressTimer);
+    pressPointer = -1;
     clearTimeout(sleepTimer);
     raf = sleepTimer = 0;
     window.removeEventListener("keydown", onKeyDown, true);
@@ -1423,10 +1544,19 @@
     shownFacing = 0;
   }
 
+  // Accessible name of the focusable Pingu, in the page language.
+  function defaultLabel() {
+    return /^fr/i.test(document.documentElement.lang)
+      ? "Pingu le pingouin : appuyez pour le contrôler avec les flèches, Échap pour arrêter"
+      : "Pingu the penguin: press to control him with the arrow keys, Escape to stop";
+  }
+
   function setControl(on) {
     controlled = !!on && !!host;
     cameraFollow = false;
     keys = 0;
+    if (sprite && cfg.clickToControl)
+      sprite.setAttribute("aria-pressed", String(controlled));
     wake();
     return api;
   }
@@ -1451,10 +1581,66 @@
     );
   }
 
+  let noBumpUntil = 0;
+
+  // Moves worth a sound or an effect are announced on window
+  // ("pingu:jump", "pingu:flap"): the page decides what to do with them.
+  function emit(type) {
+    window.dispatchEvent(new CustomEvent(type));
+  }
+
+  // Reused by position(): games can call it every frame without allocating.
+  const where = {
+    x: 0,
+    y: 0,
+    width: 0,
+    height: 0,
+    grounded: false,
+    dragging: false,
+  };
+
   const api = {
     spawn,
     destroy,
     setControl,
+    /** Feet position and body size in document px (same object every call). */
+    position() {
+      where.x = x;
+      where.y = y;
+      where.width = halfW * 2;
+      where.height = crouching ? crouchH : standH;
+      where.grounded = grounded;
+      where.dragging = dragging;
+      return where;
+    },
+    /** The platforms of the last scan, in document px (allocates). */
+    platforms() {
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        list.push({
+          el: pEl[i],
+          left: pLeft[i],
+          top: pTop[i],
+          right: pRight[i],
+          fixed: pFixed[i] === 1,
+        });
+      }
+      return list;
+    },
+    /** Push Pingu (knockback), in px/s. Ignored while he is held. */
+    impulse(ix, iy) {
+      if (!host || dragging) return api;
+      noBumpUntil = performance.now() + 600;
+      vx = ix;
+      vy = iy;
+      grounded = false;
+      groundEl = null;
+      jumping = flapping = false;
+      if (ix > 0) facing = 1;
+      else if (ix < 0) facing = -1;
+      wake();
+      return api;
+    },
     /** Show platform edges (red, orange when fixed/sticky). */
     debug,
     get controlled() {
@@ -1491,7 +1677,11 @@
   if (script && script.hasAttribute("data-autospawn")) {
     const start = () => {
       const scale = parseInt(script.getAttribute("data-scale"), 10);
-      spawn(scale > 0 ? { scale } : undefined);
+      const options = {};
+      if (scale > 0) options.scale = scale;
+      if (script.hasAttribute("data-toggle-key"))
+        options.toggleKey = script.getAttribute("data-toggle-key");
+      spawn(options);
       if (script.hasAttribute("data-control")) setControl(true);
       if (script.hasAttribute("data-debug")) debug(true);
     };

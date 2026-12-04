@@ -1701,9 +1701,9 @@
       "glide": "held while falling: glide",
       "crouch": "crouch, or belly-slide while running",
       "drop": "drop through the element under Pingu",
-      "toggle": "take or release control",
+      "toggle": "Click Pingu, or Enter when he is focused, to take or release control. Escape releases him.",
       "mouse": "Mouse",
-      "drag": "drag Pingu anywhere, release while moving to throw him"
+      "drag": "hold the click or drag Pingu to grab him, release while moving to throw him"
     },
     "actions": {
       "drop": "Drop Pingu here",
@@ -1752,6 +1752,44 @@
       "clip": "This box hides what overflows it: only the visible part of the bar is a platform.",
       "moving": "This bar moves with a CSS animation: Pingu is carried along.",
       "ignored": "This box has data-pingu=\"ignore\": Pingu falls through it."
+    }
+  },
+  "pinguQuest": {
+    "title": "Pingu's quest",
+    "lead": "Pingu is hungry and his family is waiting for him on the ice floe. Help him find all the fish hidden across this website!",
+    "doneLead": "Pingu brought every fish home. The whole family is together on the ice floe!",
+    "doneText": "Thank you for helping Pingu! 🐟",
+    "missing": "Pingu is not loaded on this page.",
+    "notStarted": "The fish only show up once the quest has started.",
+    "progress_one": "{{count}}/{{total}} fish found",
+    "progress_other": "{{count}}/{{total}} fish found",
+    "rules": {
+      "control": "Click Pingu (or focus him and press Enter) to control him with the arrow keys, Escape to let go. Hold the click to grab and throw him.",
+      "fish": "Fish are hidden on several pages of the site, at most one per page. Walk on them to eat them. Fish only show up while you control Pingu.",
+      "cans": "Watch out for rusty cans, touching one makes Pingu drop a fish.",
+      "bears": "Polar bears roam while the quest runs. If one catches Pingu, it steals every fish and the hunt starts over!"
+    },
+    "start": "Start the quest",
+    "pause": "Pause the quest",
+    "resume": "Resume the quest",
+    "reset": "Reset",
+    "restart": "Restart the quest",
+    "sound": {
+      "0": "Sound on",
+      "1": "Effects only",
+      "2": "Muted"
+    },
+    "fish": {
+      "angelfish": "Angelfish",
+      "bass": "Bass",
+      "goldfish": "Goldfish",
+      "trout": "Trout",
+      "anchovy": "Anchovy",
+      "catfish": "Catfish",
+      "clownfish": "Clownfish",
+      "crab": "Crab",
+      "pufferfish": "Pufferfish",
+      "surgeonfish": "Surgeonfish"
     }
   }
 }

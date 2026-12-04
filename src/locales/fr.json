@@ -1701,9 +1701,9 @@
       "glide": "maintenu pendant une chute : planer",
       "crouch": "s'accroupir, ou glisser sur le ventre en courant",
       "drop": "descendre à travers l'élément sous Pingu",
-      "toggle": "prendre ou rendre le contrôle",
+      "toggle": "Cliquez sur Pingu, ou Entrée quand il est sélectionné, pour prendre ou rendre le contrôle. Échap le relâche.",
       "mouse": "Souris",
-      "drag": "attraper Pingu et le déplacer, le lâcher en mouvement pour le lancer"
+      "drag": "maintenir le clic ou glisser pour attraper Pingu, le lâcher en mouvement pour le lancer"
     },
     "actions": {
       "drop": "Lâcher Pingu ici",
@@ -1752,6 +1752,44 @@
       "clip": "Cette boîte cache ce qui dépasse : seule la partie visible de la barre est une plateforme.",
       "moving": "Cette barre bouge avec une animation CSS : Pingu est emporté avec elle.",
       "ignored": "Cette boîte a data-pingu=\"ignore\" : Pingu passe à travers."
+    }
+  },
+  "pinguQuest": {
+    "title": "La quête de Pingu",
+    "lead": "Pingu a faim et sa famille l'attend sur la banquise. Aidez-le à trouver tous les poissons cachés sur ce site !",
+    "doneLead": "Pingu a ramené tous les poissons. Toute la famille est réunie sur la banquise !",
+    "doneText": "Merci d'avoir aidé Pingu ! 🐟",
+    "missing": "Pingu n'est pas chargé sur cette page.",
+    "notStarted": "Les poissons n'apparaissent qu'une fois la quête lancée.",
+    "progress_one": "{{count}}/{{total}} poisson trouvé",
+    "progress_other": "{{count}}/{{total}} poissons trouvés",
+    "rules": {
+      "control": "Cliquez sur Pingu (ou sélectionnez-le et appuyez sur Entrée) pour le diriger avec les flèches, Échap pour le lâcher. Maintenez le clic pour l'attraper et le lancer.",
+      "fish": "Des poissons sont cachés sur plusieurs pages du site, un au plus par page. Marchez dessus pour les manger. Les poissons n'apparaissent que quand vous dirigez Pingu.",
+      "cans": "Attention aux canettes rouillées, en toucher une fait perdre un poisson à Pingu.",
+      "bears": "Des ours polaires rôdent pendant la quête. Si l'un d'eux attrape Pingu, il vole tous les poissons et la chasse recommence à zéro !"
+    },
+    "start": "Lancer la quête",
+    "pause": "Mettre en pause",
+    "resume": "Reprendre la quête",
+    "reset": "Réinitialiser",
+    "restart": "Recommencer la quête",
+    "sound": {
+      "0": "Son activé",
+      "1": "Effets seulement",
+      "2": "Muet"
+    },
+    "fish": {
+      "angelfish": "Poisson-ange",
+      "bass": "Bar",
+      "goldfish": "Poisson rouge",
+      "trout": "Truite",
+      "anchovy": "Anchois",
+      "catfish": "Poisson-chat",
+      "clownfish": "Poisson-clown",
+      "crab": "Crabe",
+      "pufferfish": "Poisson-globe",
+      "surgeonfish": "Poisson-chirurgien"
     }
   }
 }

@@ -2,6 +2,7 @@ import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 import { Route, Routes } from "react-router-dom";
 import { LEGACY_HOME, LEGACY_SUFFIX } from "./lib/paths";
 import Layout from "./ui/Layout";
+import PageTag from "./ui/PageTag";
 
 type Page = LazyExoticComponent<ComponentType>;
 
@@ -125,11 +126,18 @@ const NEW_PAGES: { paths: string[]; page: Page }[] = [
     paths: ["pingu", "pingouin"],
     page: lazy(() => import("./pages/games/PinguPlayground")),
   },
+  {
+    paths: ["pingu-quest", "quete-pingu"],
+    page: lazy(() => import("./pages/games/PinguQuest")),
+  },
 ];
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 const LegacyNotFound = lazy(() => import("./legacy/pages/Redirection"));
 const LegacyLayout = lazy(() => import("./legacy/LegacyLayout"));
+
+/** Stable name of a page: its main address ("home" for the empty one). */
+const pageId = (paths: string[]) => paths[0] || "home";
 
 const legacyAddress = (path: string) =>
   path === "" ? LEGACY_HOME : `/${path}${LEGACY_SUFFIX}`;
@@ -140,14 +148,17 @@ export default function AppRoutes() {
       <Route path="/miku" element={<Miku />} />
 
       <Route element={<Layout />}>
-        {ROUTES.flatMap(({ paths, page: Page }) =>
+        {[...ROUTES, ...NEW_PAGES].flatMap(({ paths, page: Page }) =>
           paths.map((path) => (
-            <Route key={path} path={`/${path}`} element={<Page />} />
-          )),
-        )}
-        {NEW_PAGES.flatMap(({ paths, page: Page }) =>
-          paths.map((path) => (
-            <Route key={path} path={`/${path}`} element={<Page />} />
+            <Route
+              key={path}
+              path={`/${path}`}
+              element={
+                <PageTag id={pageId(paths)}>
+                  <Page />
+                </PageTag>
+              }
+            />
           )),
         )}
         <Route path="*" element={<NotFound />} />
