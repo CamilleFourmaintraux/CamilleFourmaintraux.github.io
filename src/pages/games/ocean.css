@@ -1,0 +1,65 @@
+/* The ocean: Pingu's playground, a gradient sea full of ice floes. */
+:root[data-ui="v2"] {
+  .ocean {
+    position: relative;
+    overflow: hidden;
+  }
+  /* The water starts with the color the sea of the quest page ends with.
+     It is painted by a pseudo-element: the section itself has no
+     background, so its top edge is not a platform (Pingu walks on floes,
+     not on the surface of the sea). */
+  .ocean::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      #7dd3fc,
+      #38bdf8 20%,
+      #0284c7 50%,
+      #075985 75%,
+      #082f49
+    );
+  }
+
+  .ocean-floe {
+    position: absolute;
+    height: 18px;
+    background: linear-gradient(#ffffff 0 55%, #dbeafe 55%);
+    border-radius: 10px 10px 14px 14px;
+    box-shadow: 0 5px 0 rgba(8, 47, 73, 0.3);
+  }
+  .ocean-drift-x {
+    animation: ocean-drift-x 5s ease-in-out infinite alternate;
+  }
+  .ocean-drift-y {
+    animation: ocean-drift-y 5s ease-in-out infinite alternate;
+  }
+
+  /* Sand at the bottom of the sea: the floor of the playground. */
+  .ocean-seabed {
+    position: absolute;
+    inset: auto 0 0;
+    height: 80px;
+    background: linear-gradient(#d6c08f, #a8895a);
+    border-radius: 50% 50% 0 0 / 24px 24px 0 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ocean-drift-x,
+    .ocean-drift-y {
+      animation: none;
+    }
+  }
+}
+
+/* Keyframes stay at the top level: Lightning CSS drops them when nested. */
+@keyframes ocean-drift-x {
+  to {
+    transform: translateX(var(--distance));
+  }
+}
+@keyframes ocean-drift-y {
+  to {
+    transform: translateY(var(--distance));
+  }
+}

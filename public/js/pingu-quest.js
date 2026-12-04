@@ -1,33 +1,44 @@
 /*! pingu-quest.js - "Pingu is hungry": a fish hunt across a whole site, on top of pingu.js.
  *
  * Usage (after pingu.js):
- *   <script src="/js/pingu-quest.js" data-fish-pages="home about contact" defer></script>
+ *   <script src="/js/pingu-quest.js" data-skip-pages="quest" defer></script>
  *
  * The page the visitor is on is read from <html data-page="...">, which the
  * site sets on every navigation (single-page apps change pages without
- * reloading). data-fish-pages lists, in the order of the fish textures, the
- * page where each fish hides: one fish per texture, so at most one per page
- * when every name is different.
+ * reloading).
  *
  * The quest does nothing until it is started (PinguQuest.start(), usually
  * from a button on a dedicated page). While it runs and the player controls
  * Pingu:
- * - the fish of the current page and a few rusty cans show up on platforms;
+ * - the first visit of a page hides one of the fish still to find there
+ *   (the sea page hides 3 to 5), and a few rusty cans show up on platforms;
+ *   a page whose fish was eaten gets no other one, so the player has to
+ *   explore the site;
  * - a fish is collected by touching it, a counter shows up above Pingu;
- * - a can makes Pingu drop one fish (it goes back to its page);
+ * - a can makes Pingu drop one fish (it goes back to its page) and goes
+ *   away;
+ * - clicking a fish or a can with the mouse does the same as touching it;
  * - now and then one, rarely two or three polar bears walk across the
- *   screen. A bear steals every fish: the hunt starts over.
+ *   screen (killer whales on the sea page, more often). A bear steals every
+ *   fish: the hunt starts over, and the fish hide again anywhere.
  * When every fish is collected, the cans and bears are gone and the quest is
  * "done" (the dedicated page shows the ending). Progress is kept in
  * localStorage.
  *
+ * Pingu's interactions with the page (a click by a head bump or a press)
+ * play a small sound, quest or not.
+ *
  * API: window.PinguQuest = { state(), start(), pause(), toggle(), reset(),
- *   setSound(level), bears(count), atlas }. Every change dispatches "pingu-quest:change" on window.
+ *   setMuted(muted), bears(count), atlas }. Every change dispatches
+ *   "pingu-quest:change" on window.
  *
  * Optional attributes on the script tag:
- *   data-fish-pages   page names, one per fish texture (see above)
- *   data-cans         cans per page that hides a fish (default 2)
+ *   data-fish-pages   pages that may hide a fish (default: every page)
+ *   data-skip-pages   pages with no fish and no can (the quest page...)
+ *   data-cans         cans per page (default 2)
  *   data-bear         bear picture (default "/img/pingu/polar-bear.webp")
+ *   data-sea-page     the sea page: more fish, more cans, killer whales
+ *   data-sea-bear     killer whale picture (default "/img/pingu/orca.webp")
  *   data-sounds       folder of the sounds (default "/sfx/pingu/")
  *   data-reveal       selector of the content hidden until it is scrolled
  *                     into view (opacity 0), which may hold items too
@@ -61,7 +72,7 @@
   const TOTAL = FISH.length;
 
   const STORAGE_KEY = "pingu-quest";
-  const SOUND_KEY = "pingu-sound";
+  const MUTED_KEY = "pingu-muted";
   const INTERACTIVE =
     "a, button, summary, label, input, select, textarea, [role], [data-pingu-action]";
   const PICK_RADIUS = 30; // px between Pingu's body center and an item center
@@ -75,6 +86,9 @@
   const SAFE_DISTANCE = 140; // px: no item spawns that close to Pingu
   const SETTLE = 0.7; // s after a page change before items are placed
   const BEAR_DELAY = [25, 60]; // s of play between two bear attacks
+  const SEA_DELAY = [10, 24]; // the same at sea: killer whales, 2 to 3x as often
+  const SEA_FISH = [3, 5]; // fish hidden at sea
+  const SEA_CANS = 6;
   const BEAR_CROSSING = [7, 10]; // s to cross the screen
   const BEAR_HEIGHT = 130; // px
   const BEAR_WOBBLE = 40; // px: the path is not a straight line
@@ -87,9 +101,13 @@
     const value = script && script.getAttribute(name);
     return value === null || value === undefined ? fallback : value;
   };
-  const fishPages = attr("data-fish-pages", "").trim().split(/\s+/);
+  const words = (name) => attr(name, "").split(/\s+/).filter(Boolean);
+  const fishPages = words("data-fish-pages");
+  const skipPages = words("data-skip-pages");
   const canCount = parseInt(attr("data-cans", "2"), 10) || 0;
   const bearSrc = attr("data-bear", "/img/pingu/polar-bear.webp");
+  const seaPage = attr("data-sea-page", "");
+  const orcaSrc = attr("data-sea-bear", "/img/pingu/orca.webp");
   const soundBase = attr("data-sounds", "/sfx/pingu/");
   const revealSelector = attr("data-reveal", "");
   const reducedMotion = !!(
@@ -106,6 +124,9 @@
       bear: "A bear!",
       bears: "Bears!",
       stolen: "Oh no! The bear stole all my fish!",
+      orca: "A killer whale!",
+      orcas: "Killer whales!",
+      orcaStole: "Oh no! The killer whale stole all my fish!",
     },
     fr: {
       count: (n) => n + "/" + TOTAL + " poissons",
@@ -115,6 +136,9 @@
       bear: "Un ours !",
       bears: "Des ours !",
       stolen: "Oh non ! L'ours a volé tous mes poissons !",
+      orca: "Une orque !",
+      orcas: "Des orques !",
+      orcaStole: "Oh non ! L'orque a volé tous mes poissons !",
     },
   };
   const text = () =>
@@ -125,6 +149,7 @@
 .pq-layer[hidden] { display: none; }
 .pq-item {
   position: absolute; left: 0; top: 0; width: ${SIZE}px; height: ${SIZE}px;
+  pointer-events: auto; cursor: pointer; touch-action: none;
   background: url(${ITEMS.src}) 0 0 / ${SIZE * ITEMS.names.length}px ${SIZE}px no-repeat;
   image-rendering: pixelated;
   filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.6));
@@ -151,6 +176,10 @@
   // status: "idle" (never started or reset), "running", "paused", "done".
   let status = "idle";
   const collected = new Set();
+  // Where each fish hides once a page has been visited: { fish: page }.
+  // A page keeps its fish after it is eaten, so it never hides another one.
+  let hidden = {};
+  let seaFish = 0; // fish the sea page hides this time (picked on first visit)
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     if (["running", "paused", "done"].includes(saved.status))
@@ -159,6 +188,12 @@
       for (const name of saved.collected)
         if (FISH.includes(name)) collected.add(name);
     }
+    if (saved.hidden && typeof saved.hidden === "object") {
+      for (const name of FISH)
+        if (typeof saved.hidden[name] === "string")
+          hidden[name] = saved.hidden[name];
+    }
+    seaFish = saved.seaFish | 0;
   } catch {
     // Storage disabled or corrupted: a fresh quest.
   }
@@ -167,7 +202,7 @@
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ status, collected: [...collected] }),
+        JSON.stringify({ status, collected: [...collected], hidden, seaFish }),
       );
     } catch {
       // Storage disabled: progress lasts for this visit.
@@ -177,22 +212,17 @@
 
   // --- Sounds ---------------------------------------------------------------------------
 
-  // 0: every sound, 1: jump and flap muted, 2: everything muted.
-  const MOVE_SOUNDS = { jump: 1, flap: 1 };
   const audio = {};
-  let soundLevel = 0;
+  let muted = false;
   try {
-    soundLevel = Math.min(
-      2,
-      Math.max(0, parseInt(localStorage.getItem(SOUND_KEY), 10) || 0),
-    );
+    muted = localStorage.getItem(MUTED_KEY) === "1";
   } catch {
     // Storage disabled: sounds on.
   }
 
   // Audio files are only downloaded the first time they play.
   function play(name) {
-    if (soundLevel === 2 || (soundLevel === 1 && MOVE_SOUNDS[name])) return;
+    if (muted) return;
     let a = audio[name];
     if (!a) {
       a = audio[name] = new Audio(soundBase + name + ".mp3");
@@ -339,10 +369,18 @@
     layer.appendChild(el);
     const item = { kind, name, el, anchor: null, frac: 0, x: 0, y: 0 };
     items.push(item);
-    if (!place(item, used)) {
-      items.pop();
-      el.remove();
-    }
+    // A click does what Pingu's touch does (handy, if a bit of a cheat).
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      touch(item);
+    });
+    el.addEventListener("click", (e) => e.stopPropagation());
+    if (place(item, used)) return true;
+    items.pop();
+    el.remove();
+    return false;
   }
 
   function clearItems() {
@@ -350,19 +388,53 @@
     items.length = 0;
   }
 
-  // The fish of this page that are still to find, and the cans.
+  const itemsAllowed = (name) => !!name && !skipPages.includes(name);
+  const fishAllowed = (name) =>
+    itemsAllowed(name) && (!fishPages.length || fishPages.includes(name));
+
+  // The fish this page hides (a first visit hides new ones), and the cans.
   function fillPage() {
     clearItems();
-    if (status !== "running") return;
+    if (status !== "running" || !itemsAllowed(page)) return;
     candidates = findCandidates();
     const used = new Set();
-    let here = false;
-    FISH.forEach((name, i) => {
-      if (fishPages[i] !== page) return;
-      here = true;
-      if (!collected.has(name)) spawn("fish", name, used);
-    });
-    if (here) for (let i = 0; i < canCount; i++) spawn("can", "can", used);
+    const mine = FISH.filter((name) => hidden[name] === page);
+    if (fishAllowed(page)) {
+      // The sea keeps its share of the fish, whenever the player gets there.
+      if (fishAllowed(seaPage) && !seaFish)
+        seaFish =
+          SEA_FISH[0] +
+          Math.floor(Math.random() * (SEA_FISH[1] - SEA_FISH[0] + 1));
+      const onLand = FISH.filter(
+        (name) => hidden[name] && hidden[name] !== seaPage,
+      ).length;
+      const room =
+        page === seaPage
+          ? seaFish
+          : Math.min(
+              1,
+              TOTAL -
+                (fishAllowed(seaPage) ? seaFish : 0) -
+                onLand +
+                mine.length,
+            );
+      const free = shuffle(
+        FISH.filter((name) => !hidden[name] && !collected.has(name)),
+      );
+      while (mine.length < room && free.length) {
+        const name = free.pop();
+        hidden[name] = page;
+        mine.push(name);
+      }
+    }
+    for (const name of mine) {
+      // No room for it here after all: it may hide on another page.
+      if (!collected.has(name) && !spawn("fish", name, used))
+        delete hidden[name];
+    }
+    save();
+    const cans = page === seaPage ? SEA_CANS : canCount;
+    for (let i = 0; i < cans; i++) spawn("can", "can", used);
   }
 
   function schedulePlacement() {
@@ -394,6 +466,7 @@
   }
 
   function pop(el) {
+    el.style.pointerEvents = "none";
     if (reducedMotion || !el.animate) return el.remove();
     el.animate(
       [
@@ -414,12 +487,27 @@
     if (collected.size >= TOTAL) {
       status = "done";
       clearItems(); // the cans go away too
-      endBears();
+      // No more attacks. A bear already on screen finishes its crossing,
+      // harmless; the ones still waiting to come in stay away.
+      const now = performance.now() / 1000;
+      for (let i = bears.length - 1; i >= 0; i--) {
+        if (bears[i].start > now) {
+          bears[i].el.remove();
+          bears.splice(i, 1);
+        }
+      }
       say(text().done, false, 4);
     } else {
       say(text().count(collected.size));
     }
     save();
+  }
+
+  // An item clicked with the mouse.
+  function touch(item) {
+    if (!items.includes(item) || status !== "running") return;
+    if (item.kind === "fish") collect(item);
+    else hitCan(item, window.Pingu.position(), performance.now() / 1000);
   }
 
   function knock(dir, now, jump) {
@@ -428,21 +516,16 @@
     window.Pingu.impulse(dir * KNOCKBACK_X, jump);
   }
 
-  // A can: one fish goes back to its page (right away if it is this one).
+  // A can: Pingu is knocked back, the can goes away and one fish goes back
+  // to its page (right away if it is this one).
   function hitCan(can, p, now) {
     knock(p.x >= can.x ? 1 : -1, now, KNOCKBACK_Y);
-    if (can.el.animate && !reducedMotion) {
-      can.el.animate(
-        [{ translate: "0 0" }, { translate: "0 -6px" }, { translate: "0 0" }],
-        {
-          duration: 200,
-        },
-      );
-    }
+    items.splice(items.indexOf(can), 1);
+    pop(can.el);
     if (collected.size === 0) return say(text().ouch, true);
     const lost = [...collected][Math.floor(Math.random() * collected.size)];
     collected.delete(lost);
-    if (fishPages[FISH.indexOf(lost)] === page) {
+    if (hidden[lost] === page) {
       candidates = findCandidates();
       spawn("fish", lost, new Set(items.map((i) => i.anchor)));
     }
@@ -455,9 +538,11 @@
     knock(-bear.dir, now, -720); // thrown over the bear's back
     if (collected.size === 0) return say(text().ouch, true);
     collected.clear();
-    say(text().stolen, true, 3.5);
+    hidden = {}; // the fish hide again, anywhere
+    seaFish = 0;
+    say(bear.orca ? text().orcaStole : text().stolen, true, 3.5);
     save();
-    fillPage(); // this page's fish come back
+    fillPage(); // this page hides a fish again
   }
 
   // --- Polar bears ------------------------------------------------------------------------------
@@ -466,8 +551,8 @@
   let nextAttack = 0;
 
   function scheduleAttack(now) {
-    nextAttack =
-      now + BEAR_DELAY[0] + Math.random() * (BEAR_DELAY[1] - BEAR_DELAY[0]);
+    const delay = page === seaPage ? SEA_DELAY : BEAR_DELAY;
+    nextAttack = now + delay[0] + Math.random() * (delay[1] - delay[0]);
   }
 
   function endBears() {
@@ -478,6 +563,7 @@
   // One, two or three bears, each in its own horizontal band of the screen
   // so that their paths do not overlap.
   function attack(now, forced) {
+    const orca = !!seaPage && page === seaPage;
     const r = Math.random();
     const count =
       forced || (r < THREE_BEARS ? 3 : r < THREE_BEARS + TWO_BEARS ? 2 : 1);
@@ -486,9 +572,13 @@
     const lanes = shuffle([...Array(count).keys()]);
     for (let i = 0; i < count; i++) {
       const el = document.createElement("img");
-      el.src = bearSrc;
+      el.src = orca ? orcaSrc : bearSrc;
       el.alt = "";
       el.className = "pq-bear";
+      // Inline: site rules such as img { height: auto } must not resize it.
+      el.style.height = BEAR_HEIGHT + "px";
+      el.style.width = "auto";
+      el.style.maxWidth = "none";
       el.setAttribute("data-pingu", "ignore");
       el.setAttribute("aria-hidden", "true");
       document.body.appendChild(el);
@@ -497,6 +587,7 @@
       const room = Math.max(0, band - BEAR_HEIGHT - 2 * BEAR_WOBBLE);
       bears.push({
         el,
+        orca,
         dir: Math.random() < 0.5 ? 1 : -1,
         y0: top + Math.random() * room,
         y1: top + Math.random() * room,
@@ -509,7 +600,11 @@
       });
     }
     play("bear-roar");
-    say(count > 1 ? text().bears : text().bear, true);
+    const t = text();
+    say(
+      orca ? (count > 1 ? t.orcas : t.orca) : count > 1 ? t.bears : t.bear,
+      true,
+    );
   }
 
   function moveBears(now, p) {
@@ -551,6 +646,7 @@
         (bear.dir === 1 ? " scaleX(-1)" : "");
 
       if (
+        status === "running" &&
         !p.dragging &&
         now - lastHurt > HURT_COOLDOWN &&
         px > bx + bear.width * 0.15 &&
@@ -578,11 +674,16 @@
         if (!items.length) placeAt = now; // first time, or back from a pause
         if (!nextAttack) scheduleAttack(now);
       } else {
-        endBears();
+        if (status !== "done") endBears();
         nextAttack = 0;
       }
     }
-    if (!on) return;
+    if (!on) {
+      // The last bears of a finished quest walk to the end of the screen.
+      if (bears.length && status === "done")
+        moveBears(now, window.Pingu.position());
+      return;
+    }
 
     if (placeAt && now >= placeAt) {
       placeAt = 0;
@@ -608,6 +709,7 @@
           continue;
         if (item.kind === "fish") collect(item);
         else if (now - lastHurt > HURT_COOLDOWN) hitCan(item, p, now);
+        else continue;
         if (status !== "running") return;
       }
     }
@@ -635,13 +737,13 @@
   // --- API ---------------------------------------------------------------------------------------
 
   const api = {
-    /** { status, collected, total, sound, fish: [{ name, found }] } */
+    /** { status, collected, total, muted, fish: [{ name, found }] } */
     state() {
       return {
         status,
         collected: collected.size,
         total: TOTAL,
-        sound: soundLevel,
+        muted,
         fish: FISH.map((name) => ({ name, found: collected.has(name) })),
       };
     },
@@ -669,6 +771,8 @@
     reset() {
       status = "idle";
       collected.clear();
+      hidden = {};
+      seaFish = 0;
       clearItems();
       endBears();
       save();
@@ -680,11 +784,11 @@
         attack(performance.now() / 1000, Math.min(3, Math.max(1, count | 0)));
       return api;
     },
-    /** 0: every sound, 1: jump and flap muted, 2: everything muted. */
-    setSound(level) {
-      soundLevel = Math.min(2, Math.max(0, level | 0));
+    /** Mute or unmute every sound (remembered). */
+    setMuted(on) {
+      muted = !!on;
       try {
-        localStorage.setItem(SOUND_KEY, String(soundLevel));
+        localStorage.setItem(MUTED_KEY, muted ? "1" : "0");
       } catch {
         // Storage disabled: the choice lasts for this visit.
       }
@@ -724,6 +828,10 @@
       if (next === page) return;
       page = next;
       schedulePlacement();
+      // Killer whales do not wait for the next bear.
+      const now = performance.now() / 1000;
+      if (nextAttack && page === seaPage && nextAttack - now > SEA_DELAY[1])
+        scheduleAttack(now);
     };
     new MutationObserver(readPage).observe(document.documentElement, {
       attributes: true,
@@ -740,8 +848,10 @@
       },
       { passive: true },
     );
-    window.addEventListener("pingu:jump", () => playing() && play("jump"));
-    window.addEventListener("pingu:flap", () => playing() && play("flap"));
+    // Pingu clicked something on the page (the event bubbles up from it).
+    const interact = (e) => e.defaultPrevented || play("interact");
+    window.addEventListener("pingu:bump", interact);
+    window.addEventListener("pingu:press", interact);
 
     requestAnimationFrame(tick);
     requestAnimationFrame(tickBubble);

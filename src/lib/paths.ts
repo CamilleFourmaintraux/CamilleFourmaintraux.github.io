@@ -41,6 +41,13 @@ const WITHOUT_LEGACY = [
   "/text-adventure",
   "/aventure-textuelle",
   "/jeu-textuel",
+  "/pingu",
+  "/pingouin",
+  "/pingu-quest",
+  "/quete-pingu",
+  "/ocean",
+  "/sea",
+  "/mer",
 ];
 
 export function hasLegacyVersion(pathname: string): boolean {

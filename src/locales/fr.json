@@ -1484,6 +1484,28 @@
             "architecture": "Architecture d'un moteur en paquets",
             "socketio": "Socket.IO et Node.js"
           }
+        },
+        "nuitdelinfo": {
+          "title": "Nuit de l'Info et Pingu",
+          "event_title": "Une nuit pour créer un site",
+          "event_text": "La Nuit de l'Info est une compétition nationale où des équipes d'étudiants ont une nuit, du coucher au lever du soleil, pour développer une application web sur un sujet dévoilé au départ. Des entreprises et des associations proposent aussi leurs propres défis. L'édition 2026 était la 20ᵉ.",
+          "theme_title": "Un musée du futur",
+          "theme_text": "Pour cette 20ᵉ édition, le sujet nous projetait vingt ans dans le futur, en 2046, avant de nous ramener en 2026. Notre mission était de créer un musée des réussites de l'Humanité entre 2006 et 2046, ouvert et accessible à toutes et tous.",
+          "project_title": "Notre musée",
+          "project_text": "Avec mon équipe, CaffeineOverflow, nous avons créé un musée des innovations de 2006 à 2046. On parcourt ses étages passé, présent et futur comme dans un jeu vidéo rétro, on lit les archives et on collectionne des cartes d'innovations. Un serveur Java garde les cartes et les parties dans une base SQLite, dont j'ai écrit la première version en début de nuit. Nous avons aussi relevé des défis partenaires, comme une mascotte guide et une animation de chargement autour du café.",
+          "pingu_title": "Le pingouin prend la page",
+          "pingu_text": "L'essentiel de ma nuit est allé au défi de l'association KPS, qui demandait de faire vivre leur mascotte, Pingu le pingouin, dans un jeu joué directement sur la page, en se servant de ses éléments HTML comme pièces de gameplay. Pingu est un petit pingouin de jeu de plateforme écrit en JavaScript pur. Chaque élément visible d'une page devient une plateforme, il saute, bat des ailes, plane et glisse, clique sur les boutons et les liens d'un coup de tête, et on peut l'attraper à la souris. Rien n'est codé en dur, il fonctionne donc sur n'importe quel site.",
+          "portfolio_title": "D'une nuit à ce portfolio",
+          "portfolio_text": "Pingu est la seule fonctionnalité de cette nuit qui vit maintenant sur ce portfolio. La quête que je lui écrivais n'a pas pu entrer à temps dans notre rendu, alors je l'ai terminée ici. Pingu a faim, ses poissons sont cachés dans les pages du site, des canettes rouillées et des ours polaires lui barrent la route, et l'océan est son terrain de jeu.",
+          "play_link": "Aider Pingu",
+          "skills_title": "Compétences acquises",
+          "skills_list": {
+            "physics": "Physique de jeu de plateforme 2D dans le navigateur",
+            "dom": "Transformer la mise en page de n'importe quel site en niveau de jeu",
+            "performance": "Code léger et rapide (sans dépendance, physique à pas de temps constant, mise en veille au repos)",
+            "a11y": "Contrôles accessibles (clavier et lecteurs d'écran)",
+            "teamwork": "Travail d'équipe contre la montre avec Git"
+          }
         }
       },
       "games": {
@@ -1765,20 +1787,17 @@
     "progress_other": "{{count}}/{{total}} poissons trouvés",
     "rules": {
       "control": "Cliquez sur Pingu (ou sélectionnez-le et appuyez sur Entrée) pour le diriger avec les flèches, Échap pour le lâcher. Maintenez le clic pour l'attraper et le lancer.",
-      "fish": "Des poissons sont cachés sur plusieurs pages du site, un au plus par page. Marchez dessus pour les manger. Les poissons n'apparaissent que quand vous dirigez Pingu.",
-      "cans": "Attention aux canettes rouillées, en toucher une fait perdre un poisson à Pingu.",
-      "bears": "Des ours polaires rôdent pendant la quête. Si l'un d'eux attrape Pingu, il vole tous les poissons et la chasse recommence à zéro !"
+      "fish": "Chaque page visitée peut cacher un poisson. Marchez dessus pour le manger. Les poissons n'apparaissent que quand vous dirigez Pingu.",
+      "ocean": "L'<ocean>océan</ocean> cache plusieurs poissons, mais aussi plus de canettes et des orques.",
+      "cans": "Attention aux canettes rouillées, en toucher une fait perdre un poisson à Pingu. La canette disparaît, mais le poisson retourne dans sa cachette.",
+      "bears": "Des ours polaires rôdent pendant la quête. Si l'un d'eux attrape Pingu, il vole tous les poissons et la chasse recommence à zéro, avec des poissons cachés ailleurs !",
+      "cheat": "Vous pouvez aussi utiliser la souris pour déplacer Pingu, changer de page ou ramasser les poissons en cliquant dessus, mais c'est de la triche ! Pour vraiment jouer à ce mini-jeu, n'utilisez que Pingu pour passer d'une page à l'autre (il peut appuyer sur les liens) et récupérer tous les poissons."
     },
     "start": "Lancer la quête",
     "pause": "Mettre en pause",
     "resume": "Reprendre la quête",
     "reset": "Réinitialiser",
     "restart": "Recommencer la quête",
-    "sound": {
-      "0": "Son activé",
-      "1": "Effets seulement",
-      "2": "Muet"
-    },
     "fish": {
       "angelfish": "Poisson-ange",
       "bass": "Bar",
@@ -1790,6 +1809,17 @@
       "crab": "Crabe",
       "pufferfish": "Poisson-globe",
       "surgeonfish": "Poisson-chirurgien"
-    }
+    },
+    "mute": "Couper le son",
+    "dive": "Plonger dans l'océan"
+  },
+  "ocean": {
+    "title": "L'océan"
+  },
+  "pinguHome": {
+    "title": "La quête de Pingu",
+    "control": "Un petit pingouin habite ce site, Pingu ! Cliquez dessus pour le contrôler avec les flèches du clavier, puis cliquez de nouveau ou appuyez sur Échap pour le lâcher. Vous pouvez aussi l'attraper à la souris et le lancer.",
+    "tutorial": "Chaque élément de la page lui sert de plateforme, et il peut même appuyer sur les boutons et les liens. La <tutorial>page de Pingu</tutorial> détaille tous ses mouvements.",
+    "help": "Pingu a faim et a besoin de votre aide. <quest>Retrouvez ses poissons</quest> !"
   }
 }

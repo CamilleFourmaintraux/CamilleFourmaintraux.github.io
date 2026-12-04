@@ -130,6 +130,10 @@ const NEW_PAGES: { paths: string[]; page: Page }[] = [
     paths: ["pingu-quest", "quete-pingu"],
     page: lazy(() => import("./pages/games/PinguQuest")),
   },
+  {
+    paths: ["ocean", "sea", "mer"],
+    page: lazy(() => import("./pages/games/Ocean")),
+  },
 ];
 
 const NotFound = lazy(() => import("./pages/NotFound"));

@@ -1484,6 +1484,28 @@
             "architecture": "Engine architecture split into packages",
             "socketio": "Socket.IO and Node.js"
           }
+        },
+        "nuitdelinfo": {
+          "title": "Nuit de l'Info and Pingu",
+          "event_title": "One night to build a website",
+          "event_text": "The Nuit de l'Info is a French national competition in which teams of students have one night, from sunset to sunrise, to build a web application on a subject revealed at the start. Companies and associations also offer their own challenges. The 2026 edition was the 20th.",
+          "theme_title": "A museum of the future",
+          "theme_text": "For this 20th edition, the subject sent us twenty years into the future, to 2046, and back again. Our mission was to build a museum of humanity's achievements between 2006 and 2046, open and accessible to everyone.",
+          "project_title": "Our museum",
+          "project_text": "With my team, CaffeineOverflow, we built a museum of innovations from 2006 to 2046. You walk through its past, present and future floors as in a retro video game, read the archives and collect innovation cards. A Java server keeps the cards and the game sessions in a SQLite database, whose first version I wrote at the start of the night. We also took on partner challenges, such as a guide mascot and a coffee-themed loading animation.",
+          "pingu_title": "The penguin takes over the page",
+          "pingu_text": "Most of my night went to the challenge of the KPS association, which was to bring their mascot, Pingu the penguin, to life in a game played right on the page, with its HTML elements as gameplay pieces. Pingu is a small platformer penguin written in plain JavaScript. Every visible element of a page becomes a platform, he jumps, flaps his wings, glides and slides, clicks buttons and links with his head, and can be grabbed with the mouse. Nothing is hard-coded, so he works on any website.",
+          "portfolio_title": "From one night to this portfolio",
+          "portfolio_text": "Pingu is the one feature of that night that now lives on this portfolio. The quest I was writing for him did not make it into our submission in time, so I finished it here. Pingu is hungry, his fish are hidden across the pages of this website, rusty cans and polar bears get in his way, and the ocean is his playground.",
+          "play_link": "Help Pingu",
+          "skills_title": "Skills Acquired",
+          "skills_list": {
+            "physics": "2D platformer physics in the browser",
+            "dom": "Turning any page layout into a game level",
+            "performance": "Light and fast code (no dependency, fixed timestep, sleep when idle)",
+            "a11y": "Accessible controls (keyboard and screen readers)",
+            "teamwork": "Teamwork against the clock with Git"
+          }
         }
       },
       "games": {
@@ -1765,20 +1787,17 @@
     "progress_other": "{{count}}/{{total}} fish found",
     "rules": {
       "control": "Click Pingu (or focus him and press Enter) to control him with the arrow keys, Escape to let go. Hold the click to grab and throw him.",
-      "fish": "Fish are hidden on several pages of the site, at most one per page. Walk on them to eat them. Fish only show up while you control Pingu.",
-      "cans": "Watch out for rusty cans, touching one makes Pingu drop a fish.",
-      "bears": "Polar bears roam while the quest runs. If one catches Pingu, it steals every fish and the hunt starts over!"
+      "fish": "Each page you visit may hide one fish. Walk on a fish to eat it. Fish only show up while you control Pingu.",
+      "ocean": "The <ocean>ocean</ocean> hides several fish, but also more cans and killer whales.",
+      "cans": "Watch out for rusty cans, touching one makes Pingu drop a fish. The can goes away, but the fish goes back to its hiding place.",
+      "bears": "Polar bears roam while the quest runs. If one catches Pingu, it steals every fish and the hunt starts over, with the fish hidden somewhere else!",
+      "cheat": "You can also use the mouse to move Pingu, to go from page to page and to pick up the fish by clicking them, but that is cheating! To really play this mini-game, use only Pingu to travel between the pages (he can press links) and to collect every fish."
     },
     "start": "Start the quest",
     "pause": "Pause the quest",
     "resume": "Resume the quest",
     "reset": "Reset",
     "restart": "Restart the quest",
-    "sound": {
-      "0": "Sound on",
-      "1": "Effects only",
-      "2": "Muted"
-    },
     "fish": {
       "angelfish": "Angelfish",
       "bass": "Bass",
@@ -1790,6 +1809,17 @@
       "crab": "Crab",
       "pufferfish": "Pufferfish",
       "surgeonfish": "Surgeonfish"
-    }
+    },
+    "mute": "Mute",
+    "dive": "Dive into the ocean"
+  },
+  "ocean": {
+    "title": "The ocean"
+  },
+  "pinguHome": {
+    "title": "Pingu Quest",
+    "control": "A little penguin lives on this website, Pingu! Click him to take control and move him with the arrow keys, then click him again or press Escape to let him go. You can also grab him with the mouse and throw him.",
+    "tutorial": "Every element of the page is a platform for him, and he can even press buttons and links. The <tutorial>Pingu page</tutorial> explains all his moves in detail.",
+    "help": "Pingu is hungry and needs your help. <quest>Find his fish</quest>!"
   }
 }

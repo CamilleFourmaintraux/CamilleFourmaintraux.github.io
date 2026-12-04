@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import {
   faBug,
   faBullseye,
   faCircleExclamation,
   faDownload,
   faEnvelope,
+  faFish,
   faUser,
   faVideo,
 } from "@fortawesome/free-solid-svg-icons";
@@ -85,6 +86,22 @@ export default function Home() {
               {t("cv.here")}
             </a>
             .
+          </p>
+        </Section>
+
+        <Section title={t("pinguHome.title")} icon={faFish}>
+          <p>{t("pinguHome.control")}</p>
+          <p>
+            <Trans
+              i18nKey="pinguHome.tutorial"
+              components={{ tutorial: <Link to="/pingu" /> }}
+            />
+          </p>
+          <p className="callout">
+            <Trans
+              i18nKey="pinguHome.help"
+              components={{ quest: <Link to="/pingu-quest" /> }}
+            />
           </p>
         </Section>
 

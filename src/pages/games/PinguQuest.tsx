@@ -1,10 +1,11 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import {
   faFish,
   faVolumeHigh,
-  faVolumeLow,
   faVolumeXmark,
+  faWater,
 } from "@fortawesome/free-solid-svg-icons";
 import Page from "@/ui/Page";
 import Icon from "@/ui/Icon";
@@ -15,7 +16,7 @@ type QuestState = {
   status: "idle" | "running" | "paused" | "done";
   collected: number;
   total: number;
-  sound: number;
+  muted: boolean;
   fish: { name: string; found: boolean }[];
 };
 
@@ -25,7 +26,7 @@ type QuestApi = {
   pause(): QuestApi;
   toggle(): QuestApi;
   reset(): QuestApi;
-  setSound(level: number): QuestApi;
+  setMuted(muted: boolean): QuestApi;
   atlas: { src: string; names: string[]; cell: number };
 };
 
@@ -57,8 +58,6 @@ const FAMILY = [
   { left: 66, scale: 2, flip: false, delay: 0.1 },
   { left: 78, scale: 3, flip: true, delay: 0.5 },
 ];
-
-const SOUND_ICONS = [faVolumeHigh, faVolumeLow, faVolumeXmark];
 
 /** The fish to find: found ones in color, the others as dark shapes. */
 function FishList({ quest }: { quest: QuestState }) {
@@ -113,7 +112,7 @@ export default function PinguQuest() {
     api.start();
   };
 
-  return (
+  const page = (
     <Page
       title={t("pinguQuest.title")}
       icon={faFish}
@@ -129,8 +128,15 @@ export default function PinguQuest() {
             <ul className="pq-rules">
               <li>{t("pinguQuest.rules.control")}</li>
               <li>{t("pinguQuest.rules.fish")}</li>
+              <li>
+                <Trans
+                  i18nKey="pinguQuest.rules.ocean"
+                  components={{ ocean: <Link to="/ocean" /> }}
+                />
+              </li>
               <li>{t("pinguQuest.rules.cans")}</li>
               <li>{t("pinguQuest.rules.bears")}</li>
+              <li>{t("pinguQuest.rules.cheat")}</li>
             </ul>
             <p className="pq-message" aria-live="polite">
               {started
@@ -180,40 +186,54 @@ export default function PinguQuest() {
           <button
             type="button"
             className="button"
-            onClick={() => api.setSound((quest.sound + 1) % 3)}
+            onClick={() => api.setMuted(!quest.muted)}
+            aria-pressed={quest.muted}
           >
-            <Icon icon={SOUND_ICONS[quest.sound]} />{" "}
-            {t(`pinguQuest.sound.${quest.sound}`)}
+            <Icon icon={quest.muted ? faVolumeXmark : faVolumeHigh} />{" "}
+            {t("pinguQuest.mute")}
           </button>
         </div>
 
         {started && <FishList quest={quest} />}
-
-        {/* The ice floe is a platform: Pingu can stand on it with his family. */}
-        <div className="pq-floe-zone">
-          <div className="pq-floe">
-            {done &&
-              FAMILY.map((penguin, i) => (
-                <span
-                  key={i}
-                  className="pq-penguin"
-                  data-pingu="ignore"
-                  aria-hidden="true"
-                  style={
-                    {
-                      left: `${penguin.left}%`,
-                      "--s": penguin.scale,
-                      animationDelay: `-${penguin.delay}s`,
-                      transform: penguin.flip ? "scaleX(-1)" : undefined,
-                    } as CSSProperties
-                  }
-                />
-              ))}
-          </div>
-          {/* Water is not a platform: Pingu sinks through it. */}
-          <div className="pq-water" data-pingu="ignore" aria-hidden="true" />
-        </div>
       </section>
     </Page>
+  );
+
+  return (
+    <>
+      {page}
+      {/* The sea, full width down to the footer: its colors go on at the top
+          of the ocean page, as if both pages were one. */}
+      <div className="pq-sea">
+        {/* Water is not a platform: Pingu sinks through it. */}
+        <div className="pq-water" data-pingu="ignore" aria-hidden="true" />
+        {/* The ice floe is a platform: Pingu can stand on it with his family. */}
+        <div className="pq-floe">
+          {done &&
+            FAMILY.map((penguin, i) => (
+              <span
+                key={i}
+                className="pq-penguin"
+                data-pingu="ignore"
+                aria-hidden="true"
+                style={
+                  {
+                    left: `${penguin.left}%`,
+                    "--s": penguin.scale,
+                    animationDelay: `-${penguin.delay}s`,
+                    transform: penguin.flip ? "scaleX(-1)" : undefined,
+                  } as CSSProperties
+                }
+              />
+            ))}
+        </div>
+        <p className="pq-dive">
+          <Link to="/ocean" className="button">
+            <Icon icon={faWater} />
+            {t("pinguQuest.dive")}
+          </Link>
+        </p>
+      </div>
+    </>
   );
 }

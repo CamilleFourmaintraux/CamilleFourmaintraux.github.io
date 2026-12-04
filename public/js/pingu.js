@@ -20,7 +20,9 @@
  *
  * Any visible HTML element is a one-way platform: Pingu can jump through it
  * from below and land on its top edge. Nothing is hard-coded: the page is
- * scanned and re-scanned when it changes.
+ * scanned and re-scanned when it changes. Elements that loop a CSS
+ * animation (moving platforms) are read live, so landing on them is exact,
+ * and Pingu is carried along while he stands on them.
  *
  * Optional attributes on page elements:
  *   data-pingu="ignore"     the element and its children are never platforms
@@ -301,6 +303,11 @@
   let dirty = true,
     lastScan = -1e9,
     scanMs = 0;
+  // Platforms that loop a CSS animation (moving platforms): a scan would be
+  // out of date at once, so their box is read live when Pingu lands.
+  const mEl = [];
+  let movingCount = 0;
+  const MOVING_SLACK = 4; // px: catches a platform rising into falling feet
   const stackEl = [],
     stackL = [],
     stackT = [],
@@ -506,7 +513,8 @@
     let n = 0,
       depth = 0;
     hasFixed = false;
-    let na = 0;
+    let na = 0,
+      nm = 0;
     ensureActionCapacity(16);
     ensureCapacity(64);
 
@@ -557,6 +565,10 @@
         right > 0 &&
         left < worldW
       ) {
+        if (loopsAnimation(cs)) {
+          mEl[nm++] = el;
+          continue;
+        }
         if (n >= capacity) ensureCapacity(n + 1);
         sEl[n] = el;
         sTop[n] = top;
@@ -607,8 +619,17 @@
     count = n;
     aEl.length = na;
     actionCount = na;
+    mEl.length = nm;
+    movingCount = nm;
     scanMs = performance.now() - t0;
     if (debugOn) drawDebug();
+  }
+
+  function loopsAnimation(cs) {
+    return (
+      cs.animationName !== "none" &&
+      cs.animationIterationCount.indexOf("infinite") !== -1
+    );
   }
 
   function setGround(el, clippedLeft, clippedRight, fixed) {
@@ -651,6 +672,26 @@
 
   function land(prevY) {
     const from = prevY - EPS;
+    // Moving platforms first, read live: the highest one under the feet.
+    let moving = null,
+      movingTop = Infinity,
+      movingLeft = 0,
+      movingRight = 0;
+    for (let i = 0; i < movingCount; i++) {
+      const el = mEl[i];
+      if (!el.isConnected) continue;
+      const r = el.getBoundingClientRect();
+      const top = r.top + window.scrollY;
+      if (top < from - MOVING_SLACK || top > y || top < standH) continue;
+      const left = r.left + window.scrollX,
+        right = r.right + window.scrollX;
+      if (right > x - footW && left < x + footW && top < movingTop) {
+        moving = el;
+        movingTop = top;
+        movingLeft = left;
+        movingRight = right;
+      }
+    }
     let lo = 0,
       hi = count;
     while (lo < hi) {
@@ -658,7 +699,7 @@
       if (pTop[m] < from) lo = m + 1;
       else hi = m;
     }
-    for (let i = lo; i < count && pTop[i] <= y; i++) {
+    for (let i = lo; i < count && pTop[i] <= y && pTop[i] < movingTop; i++) {
       // Too close to the document top: Pingu would stand off-screen.
       if (pTop[i] < standH) continue;
       if (pRight[i] > x - footW && pLeft[i] < x + footW) {
@@ -669,6 +710,13 @@
         setGround(pEl[i], pLeft[i], pRight[i], pFixed[i] === 1);
         return;
       }
+    }
+    if (moving) {
+      y = movingTop;
+      vy = 0;
+      grounded = true;
+      flapsLeft = cfg.maxFlaps;
+      setGround(moving, movingLeft, movingRight, false);
     }
   }
 
@@ -1613,8 +1661,11 @@
       where.dragging = dragging;
       return where;
     },
-    /** The platforms of the last scan, in document px (allocates). */
+    /** The platforms of the page, in document px (allocates). Moving ones
+     *  (looping CSS animations) are read live and flagged `moving`. */
     platforms() {
+      // The page may have changed while Pingu slept: scan it again first.
+      if (dirty && host) scan();
       const list = [];
       for (let i = 0; i < count; i++) {
         list.push({
@@ -1623,6 +1674,18 @@
           top: pTop[i],
           right: pRight[i],
           fixed: pFixed[i] === 1,
+          moving: false,
+        });
+      }
+      for (let i = 0; i < movingCount; i++) {
+        const r = mEl[i].getBoundingClientRect();
+        list.push({
+          el: mEl[i],
+          left: r.left + window.scrollX,
+          top: r.top + window.scrollY,
+          right: r.right + window.scrollX,
+          fixed: false,
+          moving: true,
         });
       }
       return list;
