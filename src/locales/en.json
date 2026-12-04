@@ -1689,5 +1689,55 @@
       "title": "Your rights",
       "text": "You can ask to access, correct or delete your data by writing to <mailLink>{{email}}</mailLink> or through the <contactLink>contact page</contactLink>. You can also file a complaint with the <cnilLink>CNIL</cnilLink> (French data protection authority)."
     }
+  },
+  "pingu": {
+    "title": "Pingu playground",
+    "lead": "Test courses for Pingu, the penguin that turns any HTML element of a page into a platform.",
+    "controls": {
+      "title": "Controls",
+      "walk": "walk",
+      "jump": "jump, hold for a higher jump",
+      "flap": "again in the air: flap and rise a little (3 flaps per flight)",
+      "glide": "held while falling: glide",
+      "crouch": "crouch, or belly-slide while running",
+      "drop": "drop through the element under Pingu",
+      "toggle": "take or release control"
+    },
+    "actions": {
+      "drop": "Drop Pingu here",
+      "control": "Take control",
+      "release": "Release control",
+      "showPlatforms": "Show platforms",
+      "hidePlatforms": "Hide platforms"
+    },
+    "state": {
+      "position": "Position",
+      "speed": "Speed",
+      "animation": "Animation",
+      "asleep": "asleep",
+      "flaps": "Flaps left",
+      "ground": "Standing on",
+      "floor": "page bottom",
+      "platforms": "Platforms",
+      "missing": "Pingu is not loaded on this page."
+    },
+    "stairs": {
+      "title": "Staircase",
+      "text": "Each step is within reach of a full jump."
+    },
+    "tower": {
+      "title": "Flap tower",
+      "text": "The ledges are too far apart for a jump alone: jump, then press up again in the air to flap."
+    },
+    "glide": {
+      "title": "Glide gap",
+      "text": "Climb the stack on the left, then hold up while falling to glide across to the ledge on the right."
+    },
+    "special": {
+      "title": "Special elements",
+      "clip": "This box hides what overflows it: only the visible part of the bar is a platform.",
+      "moving": "This bar moves with a CSS animation: Pingu is carried along.",
+      "ignored": "This box has data-pingu=\"ignore\": Pingu falls through it."
+    }
   }
 }

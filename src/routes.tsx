@@ -121,6 +121,10 @@ const NEW_PAGES: { paths: string[]; page: Page }[] = [
     paths: ["text-adventure", "aventure-textuelle", "jeu-textuel"],
     page: lazy(() => import("./pages/games/TextAdventure")),
   },
+  {
+    paths: ["pingu", "pingouin"],
+    page: lazy(() => import("./pages/games/PinguPlayground")),
+  },
 ];
 
 const NotFound = lazy(() => import("./pages/NotFound"));

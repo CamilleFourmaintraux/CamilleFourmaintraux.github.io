@@ -34,6 +34,7 @@ ANIMS = [
     ("jump", "Jump", 2),
     ("fall", "Fall", 1),
     ("crouch", "Crouch", 1),
+    ("flap", "Flap", 2),
 ]
 
 # --- Recolor (palette swap with the KPS gradient) ---------------------------

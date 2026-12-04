@@ -1,440 +1,440 @@
 {
   "header": {
-    "subtitle_sentence": "Étudiant à Polytech Grenoble",
-    "me_img_alt": "Il s'agit d'un portrait en plan rapproché d'un jeune homme aux cheveux et à la barbe bruns. L'image présente un plan moyen d'un jeune homme aux cheveux bruns ondulés lui arrivant aux épaules, arborant une barbe et une moustache bien visibles. Il porte des lunettes rondes à monture métallique fine. Ses yeux sont bruns et il regarde directement l'objectif. Un léger sourire se dessine sur son visage. Il porte un sweat-à-capuche vert foncé, la capuche relevée ; les cordons de serrage sont visibles, terminés par des embouts métalliques. L'arrière-plan est constitué d'un mur uni de couleur claire, présentant une texture subtile. L'éclairage est doux et semble provenir de face. L'atmosphère générale de l'image est spontanée et détendue, teintée d'une pointe de timidité chez le sujet. Les couleurs sont naturelles et douces ; le vert dominant du sweat apporte une touche de couleur qui tranche avec la neutralité du fond et les tons de la peau.",
+    "subtitle_sentence": "Student at Polytech Grenoble",
+    "me_img_alt": "This is a close-up portrait of a young man with brown hair and beard. The image shows a medium shot of a young man with shoulder-length, wavy brown hair and a noticeable beard and mustache. He is wearing round, wire-rimmed glasses. His eyes are brown and he is looking directly at the camera. He has a faint smile on his face. He is wearing a dark green hooded sweatshirt with the hood up. The strings of the hood are visible, with metal grommets at the ends. The background is a plain, light-colored wall with some subtle texture. The lighting is soft and appears to be coming from the front. The overall mood of the image is candid and relaxed, with a hint of shyness from the subject. The colors are natural and muted, with the dominant green of the sweatshirt providing a pop of color against the neutral background and skin tones.",
     "mainnav": {
-      "home": "Accueil",
-      "career": "Cursus",
+      "home": "Home",
+      "career": "Career",
       "portfolio": "Portfolio",
-      "interests": "Centres d'intérêt",
+      "interests": "Interests",
       "contact": "Contact",
-      "chatbot": "Cam-GPT"
+      "chatbot": "Chatbot"
     },
     "subnav": {
-      "education": "Formation",
-      "skills": "Compétences",
-      "softskills": "Qualités",
-      "experience": "Expériences"
+      "education": "Education",
+      "skills": "Skills",
+      "softskills": "Soft Skills",
+      "experience": "Experience"
     }
   },
   "footer": {
-    "resume": "CV",
-    "resume_filename": "/files/resume_stage.pdf",
-    "email": "E-Mail",
+    "resume": "Resume",
+    "resume_filename": "/files/resume_internship.pdf",
+    "email": "Email",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "files": "Documents",
-    "privacy": "Confidentialité"
+    "files": "Files",
+    "privacy": "Privacy"
   },
   "ui": {
-    "skipToContent": "Aller au contenu",
-    "mainNav": "Navigation principale",
-    "footerNav": "Liens utiles",
-    "sectionNav": "Sections de la page",
+    "skipToContent": "Skip to content",
+    "mainNav": "Main navigation",
+    "footerNav": "Useful links",
+    "sectionNav": "Page sections",
     "menu": "Menu",
-    "themeDark": "Activer le thème sombre",
-    "themeLight": "Activer le thème clair",
-    "newTab": "nouvel onglet",
-    "loading": "Chargement…",
-    "close": "Fermer",
-    "oldVersion": "Ancienne version de cette page",
-    "oldVersionShort": "ancienne version",
-    "oldVersionNotice": "Vous consultez l'ancienne version de cette page.",
-    "backToCurrent": "Voir la version actuelle",
-    "playAnimation": "Lire l'animation",
-    "pauseAnimation": "Mettre l'animation en pause",
-    "scrollLeft": "Faire défiler vers la gauche",
-    "scrollRight": "Faire défiler vers la droite",
-    "portraitAlt": "Portrait de Camille Fourmaintraux, cheveux bruns ondulés, barbe, lunettes rondes et sweat à capuche vert",
-    "moreFilters": "Plus de filtres",
-    "fewerFilters": "Moins de filtres",
-    "filterByTag": "Filtrer par thème",
-    "resetFilters": "Réinitialiser les filtres",
-    "cvGenerator": "Générateur de CV",
-    "qrGenerator": "Générateur de QR code",
-    "backgroundRemover": "Retirer le fond d'une image"
+    "themeDark": "Switch to dark theme",
+    "themeLight": "Switch to light theme",
+    "newTab": "new tab",
+    "loading": "Loading…",
+    "close": "Close",
+    "oldVersion": "Previous version of this page",
+    "oldVersionShort": "previous version",
+    "oldVersionNotice": "You are viewing the previous version of this page.",
+    "backToCurrent": "See the current version",
+    "playAnimation": "Play the animation",
+    "pauseAnimation": "Pause the animation",
+    "scrollLeft": "Scroll left",
+    "scrollRight": "Scroll right",
+    "portraitAlt": "Portrait of Camille Fourmaintraux, wavy brown hair, beard, round glasses and a green hoodie",
+    "moreFilters": "More filters",
+    "fewerFilters": "Fewer filters",
+    "filterByTag": "Filter by topic",
+    "resetFilters": "Reset filters",
+    "cvGenerator": "CV generator",
+    "qrGenerator": "QR code generator",
+    "backgroundRemover": "Background remover"
   },
   "miku": {
     "title": "Miku",
-    "back": "Retour à l'accueil",
-    "character": "Personnage à l'écran",
-    "help": "Le personnage réagit à la position de la souris et aux clics. Il est timide, il faut parfois savoir garder ses distances et prendre son temps. Au clavier, placez le focus sur le personnage puis appuyez sur Entrée.",
+    "back": "Back to home",
+    "character": "Character on the screen",
+    "help": "The character reacts to where the mouse is and to clicks. It is shy, so sometimes you need to keep your distance and take your time. With a keyboard, focus the character, then press Enter.",
     "emotions": {
-      "empty": "Écran vide",
-      "curious": "Curiosité",
-      "heartened": "Attendrissement",
-      "shy": "Timidité",
-      "happy": "Joie",
-      "excited": "Excitation",
-      "faceless": "Visage effacé",
-      "sad": "Tristesse",
-      "crying": "Larmes",
-      "faceless_curious": "Visage effacé, curieuse"
+      "empty": "Empty screen",
+      "curious": "Curiosity",
+      "heartened": "Tenderness",
+      "shy": "Shyness",
+      "happy": "Joy",
+      "excited": "Excitement",
+      "faceless": "Face erased",
+      "sad": "Sadness",
+      "crying": "Tears",
+      "faceless_curious": "Face erased, peeking"
     }
   },
   "cvgen": {
-    "title": "Générateur de CV",
-    "lead": "Ce formulaire compose un CV d'une page à partir du modèle de mon propre CV. Modifiez le contenu et la mise en page, puis ouvrez le résultat dans Overleaf ou téléchargez son code LaTeX. Les valeurs de départ reproduisent mon CV générique.",
-    "privacy": "Tout reste dans votre navigateur. Le brouillon est enregistré sur cet appareil, et rien n'est envoyé tant que vous ne cliquez pas sur « Ouvrir dans Overleaf ».",
-    "cancel": "Annuler",
-    "saveError": "Le brouillon n'a pas pu être enregistré sur cet appareil. Le stockage est peut-être plein ou désactivé. Pensez à enregistrer le formulaire en fichier.",
+    "title": "CV generator",
+    "lead": "This form builds a one-page CV from the template of my own CV. Change the content and the layout, then open the result in Overleaf or download its LaTeX code. The starting values reproduce my generic CV.",
+    "privacy": "Everything stays in your browser. The draft is saved on this device, and nothing is sent until you click “Open in Overleaf”.",
+    "cancel": "Cancel",
+    "saveError": "The draft could not be saved on this device. Storage may be full or disabled. Remember to save the form to a file.",
     "start": {
-      "title": "Point de départ",
-      "label": "Modèle",
-      "load": "Charger ce modèle",
-      "confirmTitle": "Remplacer le CV en cours ?",
-      "confirmText": "Le contenu actuel du formulaire sera remplacé par le modèle « {{preset}} ».",
-      "confirm": "Remplacer"
+      "title": "Starting point",
+      "label": "Template",
+      "load": "Load this template",
+      "confirmTitle": "Replace the current CV?",
+      "confirmText": "The current content of the form will be replaced by the template “{{preset}}”.",
+      "confirm": "Replace"
     },
     "presets": {
-      "generic-fr": "CV générique de Camille, en français",
-      "generic-en": "CV générique de Camille, en anglais",
-      "blank": "CV vierge"
+      "generic-fr": "Camille's generic CV, in French",
+      "generic-en": "Camille's generic CV, in English",
+      "blank": "Blank CV"
     },
     "header": {
-      "title": "En-tête",
-      "name": "Nom",
-      "headline": "Intitulé",
-      "language": "Langue du CV",
-      "languageHint": "La langue règle la césure, la ponctuation et le texte lu par les logiciels de recrutement. Le contenu n'est pas traduit."
+      "title": "Header",
+      "name": "Name",
+      "headline": "Headline",
+      "language": "Language of the CV",
+      "languageHint": "The language sets hyphenation, punctuation and the text read by recruitment software. The content is not translated."
     },
     "lang": {
-      "fr": "Français",
-      "en": "Anglais"
+      "fr": "French",
+      "en": "English"
     },
     "layout": {
-      "title": "Mise en page",
-      "sidebar": "Colonne latérale",
-      "left": "À gauche",
-      "right": "À droite",
-      "width": "Largeur de la colonne latérale",
-      "sidebarColor": "Fond de la colonne latérale",
-      "accentColor": "Couleur des liens",
-      "hex": "Code hexadécimal, {{name}}",
-      "textAuto": "Le texte de la colonne latérale s'écrit en {{color}} pour rester lisible sur ce fond.",
-      "black": "noir",
-      "white": "blanc",
-      "lowContrast": "Les liens n'ont qu'un contraste de {{ratio}}:1 {{background}}. Visez au moins 4,5:1 pour qu'ils restent lisibles.",
-      "onSidebar": "sur le fond de la colonne latérale",
-      "onWhite": "sur le fond blanc"
+      "title": "Layout",
+      "sidebar": "Sidebar",
+      "left": "On the left",
+      "right": "On the right",
+      "width": "Width of the sidebar",
+      "sidebarColor": "Sidebar background",
+      "accentColor": "Link color",
+      "hex": "Hexadecimal code, {{name}}",
+      "textAuto": "The sidebar text is written in {{color}} to stay readable on this background.",
+      "black": "black",
+      "white": "white",
+      "lowContrast": "Links only have a {{ratio}}:1 contrast {{background}}. Aim for at least 4.5:1 to keep them readable.",
+      "onSidebar": "on the sidebar background",
+      "onWhite": "on the white background"
     },
     "photo": {
       "title": "Photo",
-      "choose": "Choisir une photo (JPEG, PNG ou WebP)",
-      "remove": "Retirer la photo",
-      "none": "Pas de photo.",
-      "shape": "Forme",
-      "round": "Ronde",
-      "square": "Carrée",
+      "choose": "Choose a photo (JPEG, PNG or WebP)",
+      "remove": "Remove the photo",
+      "none": "No photo.",
+      "shape": "Shape",
+      "round": "Round",
+      "square": "Square",
       "zoom": "Zoom",
-      "x": "Cadrage horizontal",
-      "y": "Cadrage vertical",
-      "error": "Cette image n'a pas pu être lue. Essayez un fichier JPEG ou PNG.",
-      "preview": "Photo telle qu'elle apparaîtra sur le CV"
+      "x": "Horizontal framing",
+      "y": "Vertical framing",
+      "error": "This picture could not be read. Try a JPEG or PNG file.",
+      "preview": "Photo as it will appear on the CV"
     },
     "sections": {
       "title": "Sections",
-      "hint": "Dans les textes, entourez un mot de **deux étoiles** pour le mettre en gras, d'*une étoile* pour l'italique et de ^chapeaux^ pour l'exposant (1^re^). Une section vide n'apparaît pas sur le CV.",
-      "main": "Colonne principale",
-      "side": "Colonne latérale",
-      "empty": "Aucune section dans cette colonne.",
+      "hint": "In texts, wrap a word in **two stars** for bold, *one star* for italics and ^carets^ for superscript (1^st^). An empty section does not appear on the CV.",
+      "main": "Main column",
+      "side": "Sidebar",
+      "empty": "No section in this column.",
       "kinds": {
-        "text": "Texte",
-        "entries": "Liste d'entrées",
-        "skills": "Compétences",
-        "list": "Liste de mots",
-        "contact": "Coordonnées",
-        "portfolio": "Lien et QR code"
+        "text": "Text",
+        "entries": "List of entries",
+        "skills": "Skills",
+        "list": "List of words",
+        "contact": "Contact details",
+        "portfolio": "Link and QR code"
       },
       "defaultTitles": {
-        "text": "Nouvelle section",
-        "entries": "Nouvelle liste",
-        "skills": "Compétences",
-        "list": "Nouvelle liste",
-        "contact": "Liens",
+        "text": "New section",
+        "entries": "New list",
+        "skills": "Skills",
+        "list": "New list",
+        "contact": "Links",
         "portfolio": "Portfolio"
       },
-      "add": "Ajouter la section",
-      "addKind": "Type de la nouvelle section",
-      "addColumn": "Colonne de la nouvelle section"
+      "add": "Add the section",
+      "addKind": "Type of the new section",
+      "addColumn": "Column of the new section"
     },
     "section": {
-      "untitled": "Section sans titre",
-      "titleField": "Titre de la section (vide pour ne pas en afficher)",
-      "hiddenBadge": "masquée",
-      "moveUp": "Monter la section {{title}}",
-      "moveDown": "Descendre la section {{title}}",
-      "toSide": "Déplacer la section {{title}} dans la colonne latérale",
-      "toMain": "Déplacer la section {{title}} dans la colonne principale",
-      "hide": "Masquer la section {{title}}",
-      "show": "Afficher la section {{title}}",
-      "remove": "Supprimer la section {{title}}",
-      "confirmTitle": "Supprimer la section {{title}} ?",
-      "confirmText": "Son contenu sera perdu.",
-      "confirm": "Supprimer"
+      "untitled": "Untitled section",
+      "titleField": "Section title (leave empty to hide it)",
+      "hiddenBadge": "hidden",
+      "moveUp": "Move the section {{title}} up",
+      "moveDown": "Move the section {{title}} down",
+      "toSide": "Move the section {{title}} to the sidebar",
+      "toMain": "Move the section {{title}} to the main column",
+      "hide": "Hide the section {{title}}",
+      "show": "Show the section {{title}}",
+      "remove": "Delete the section {{title}}",
+      "confirmTitle": "Delete the section {{title}}?",
+      "confirmText": "Its content will be lost.",
+      "confirm": "Delete"
     },
     "text": {
-      "body": "Texte",
-      "hint": "Laissez une ligne vide pour commencer un nouveau paragraphe."
+      "body": "Text",
+      "hint": "Leave an empty line to start a new paragraph."
     },
     "entries": {
-      "numbered": "Numéroter les entrées",
+      "numbered": "Number the entries",
       "name": {
-        "experience": "Expérience",
-        "projects": "Projet",
-        "education": "Formation",
-        "generic": "Entrée"
+        "experience": "Experience",
+        "projects": "Project",
+        "education": "Education",
+        "generic": "Entry"
       },
       "add": {
-        "experience": "Ajouter une expérience",
-        "projects": "Ajouter un projet",
-        "education": "Ajouter une formation",
-        "generic": "Ajouter une entrée"
+        "experience": "Add an experience",
+        "projects": "Add a project",
+        "education": "Add an education entry",
+        "generic": "Add an entry"
       },
       "detail": {
-        "experience": "Mission",
-        "projects": "Réalisation",
-        "education": "Détail",
+        "experience": "Task",
+        "projects": "Achievement",
+        "education": "Detail",
         "generic": "Point"
       },
       "addDetail": {
-        "experience": "Ajouter une mission",
-        "projects": "Ajouter une réalisation",
-        "education": "Ajouter un détail",
-        "generic": "Ajouter un point"
+        "experience": "Add a task",
+        "projects": "Add an achievement",
+        "education": "Add a detail",
+        "generic": "Add a point"
       },
       "fields": {
         "experience": {
-          "title": "Poste, entreprise et dates",
-          "text": "Texte après le titre",
-          "tools": "Outils (en italique, entre parenthèses)",
-          "subtitle": "Description de l'entreprise (en italique, à la ligne)",
-          "details": "Missions"
+          "title": "Position, company and dates",
+          "text": "Text after the title",
+          "tools": "Tools (in italics, between parentheses)",
+          "subtitle": "Company description (in italics, on its own line)",
+          "details": "Tasks"
         },
         "projects": {
-          "title": "Nom du projet",
-          "text": "Texte après le titre",
-          "tools": "Outils utilisés (en italique, entre parenthèses)",
-          "subtitle": "Sous-titre (en italique, à la ligne)",
-          "details": "Réalisations"
+          "title": "Project name",
+          "text": "Text after the title",
+          "tools": "Tools used (in italics, between parentheses)",
+          "subtitle": "Subtitle (in italics, on its own line)",
+          "details": "Achievements"
         },
         "education": {
-          "title": "Date (en gras)",
-          "text": "Diplôme et établissement",
-          "tools": "Outils (en italique, entre parenthèses)",
-          "subtitle": "Sous-titre (en italique, à la ligne)",
-          "details": "Détails"
+          "title": "Date (in bold)",
+          "text": "Degree and school",
+          "tools": "Tools (in italics, between parentheses)",
+          "subtitle": "Subtitle (in italics, on its own line)",
+          "details": "Details"
         },
         "generic": {
-          "title": "Titre (en gras)",
-          "text": "Texte après le titre",
-          "tools": "Précisions (en italique, entre parenthèses)",
-          "subtitle": "Sous-titre (en italique, à la ligne)",
+          "title": "Title (in bold)",
+          "text": "Text after the title",
+          "tools": "Details (in italics, between parentheses)",
+          "subtitle": "Subtitle (in italics, on its own line)",
           "details": "Points"
         }
       }
     },
     "skills": {
-      "group": "Catégorie {{n}}",
-      "name": "Nom de la catégorie",
-      "items": "Compétences",
-      "itemsHint": "Allez à la ligne pour faire de même sur le CV.",
-      "add": "Ajouter une catégorie"
+      "group": "Category {{n}}",
+      "name": "Category name",
+      "items": "Skills",
+      "itemsHint": "Start a new line to do the same on the CV.",
+      "add": "Add a category"
     },
     "list": {
-      "item": "Élément",
-      "add": "Ajouter un élément",
-      "hint": "Les éléments s'affichent à la suite, séparés par des virgules."
+      "item": "Item",
+      "add": "Add an item",
+      "hint": "Items are written one after the other, separated by commas."
     },
     "contact": {
-      "line": "Coordonnée {{n}}",
-      "icon": "Icône",
-      "label": "Nom de la coordonnée",
-      "labelHint": "Invisible sur le CV, il remplace l'icône pour les logiciels qui lisent les CV.",
-      "value": "Texte affiché",
-      "href": "Lien (facultatif)",
-      "emailHint": "Laissé vide, le lien vers l'adresse e-mail se crée tout seul.",
-      "add": "Ajouter une coordonnée",
+      "line": "Contact detail {{n}}",
+      "icon": "Icon",
+      "label": "Name of the contact detail",
+      "labelHint": "Invisible on the CV, it replaces the icon for software that reads CVs.",
+      "value": "Shown text",
+      "href": "Link (optional)",
+      "emailHint": "Left empty, the link to the email address is made automatically.",
+      "add": "Add a contact detail",
       "icons": {
-        "phone": "Téléphone",
-        "email": "E-mail",
-        "website": "Site web",
+        "phone": "Phone",
+        "email": "Email",
+        "website": "Website",
         "linkedin": "LinkedIn",
         "github": "GitHub",
         "gitlab": "GitLab",
-        "address": "Adresse",
-        "link": "Lien",
+        "address": "Address",
+        "link": "Link",
         "youtube": "YouTube",
         "discord": "Discord",
-        "calendar": "Calendrier",
-        "car": "Voiture",
-        "language": "Langues",
-        "user": "Personne"
+        "calendar": "Calendar",
+        "car": "Car",
+        "language": "Languages",
+        "user": "Person"
       }
     },
     "portfolio": {
       "description": "Description",
-      "url": "Lien",
-      "qr": "Afficher un QR code",
-      "qrLink": "Le QR code mène à",
-      "qrHint": "Si le lien contient un paramètre src, le QR code y ajoute _qr-code pour distinguer un scan d'un clic."
+      "url": "Link",
+      "qr": "Show a QR code",
+      "qrLink": "The QR code leads to",
+      "qrHint": "If the link has a src parameter, the QR code adds _qr-code to it, to tell a scan from a click."
     },
     "item": {
-      "moveUp": "Monter {{name}}",
-      "moveDown": "Descendre {{name}}",
-      "remove": "Supprimer {{name}}"
+      "moveUp": "Move {{name}} up",
+      "moveDown": "Move {{name}} down",
+      "remove": "Delete {{name}}"
     },
     "export": {
-      "title": "Exporter",
-      "overleaf": "Ouvrir dans Overleaf",
-      "overleafHint": "Overleaf compile le CV en PDF avec pdfLaTeX. Un compte gratuit suffit.",
-      "tex": "Télécharger le .tex",
-      "zip": "Télécharger le .zip avec la photo",
-      "print": "Imprimer l'aperçu",
-      "printHint": "L'impression produit un PDF à partir de l'aperçu, avec les polices de votre appareil. Pour le rendu exact, passez par Overleaf.",
-      "save": "Enregistrer le formulaire",
-      "load": "Ouvrir un formulaire enregistré",
-      "loadError": "Ce fichier n'est pas un formulaire enregistré par le générateur de CV.",
-      "code": "Voir le code LaTeX",
-      "hideCode": "Masquer le code LaTeX",
-      "unsupported": "Ces caractères seront retirés du fichier LaTeX, car pdfLaTeX ne sait pas les écrire ({{chars}})."
+      "title": "Export",
+      "overleaf": "Open in Overleaf",
+      "overleafHint": "Overleaf compiles the CV to PDF with pdfLaTeX. A free account is enough.",
+      "tex": "Download the .tex",
+      "zip": "Download the .zip with the photo",
+      "print": "Print the preview",
+      "printHint": "Printing makes a PDF from the preview, with the fonts of your device. For the exact result, use Overleaf.",
+      "save": "Save the form",
+      "load": "Open a saved form",
+      "loadError": "This file is not a form saved by the CV generator.",
+      "code": "Show the LaTeX code",
+      "hideCode": "Hide the LaTeX code",
+      "unsupported": "These characters will be removed from the LaTeX file, as pdfLaTeX cannot write them ({{chars}})."
     },
     "preview": {
-      "title": "Aperçu",
-      "note": "Le PDF final est composé par LaTeX, avec un rendu très proche.",
-      "overflow": "Le contenu dépasse une page A4. Raccourcissez un texte, retirez un élément ou élargissez la colonne principale.",
-      "label": "Aperçu du CV, qui reprend le contenu du formulaire"
+      "title": "Preview",
+      "note": "The final PDF is typeset by LaTeX, with a very close result.",
+      "overflow": "The content goes beyond one A4 page. Shorten a text, remove an item or widen the main column.",
+      "label": "Preview of the CV, showing the content of the form"
     },
     "status": {
-      "added": "Élément ajouté.",
-      "removed": "Élément supprimé.",
-      "moved": "Élément déplacé en position {{position}} sur {{count}}.",
-      "main": "Section déplacée dans la colonne principale.",
-      "side": "Section déplacée dans la colonne latérale.",
-      "sectionAdded": "Section ajoutée.",
-      "sectionRemoved": "Section supprimée.",
-      "presetLoaded": "Modèle chargé.",
-      "photoAdded": "Photo ajoutée.",
-      "photoRemoved": "Photo retirée.",
-      "imported": "Formulaire chargé."
+      "added": "Item added.",
+      "removed": "Item deleted.",
+      "moved": "Item moved to position {{position}} of {{count}}.",
+      "main": "Section moved to the main column.",
+      "side": "Section moved to the sidebar.",
+      "sectionAdded": "Section added.",
+      "sectionRemoved": "Section deleted.",
+      "presetLoaded": "Template loaded.",
+      "photoAdded": "Photo added.",
+      "photoRemoved": "Photo removed.",
+      "imported": "Form loaded."
     }
   },
   "qrgen": {
-    "title": "Générateur de QR code",
-    "lead": "Transformez un lien, un texte, une adresse e-mail, un numéro de téléphone, un réseau Wi-Fi ou une carte de contact en QR code. Choisissez ses formes, ses couleurs et un logo au centre, puis téléchargez-le en PNG ou en SVG.",
-    "privacy": "Tout se passe dans votre navigateur. Rien n'est envoyé, pas même votre logo.",
-    "decimal": ",",
+    "title": "QR code generator",
+    "lead": "Turn a link, some text, an email address, a phone number, a Wi-Fi network or a contact card into a QR code. Choose its shapes, its colors and a logo in the middle, then download it as PNG or SVG.",
+    "privacy": "Everything happens in your browser. Nothing is sent, not even your logo.",
+    "decimal": ".",
     "content": {
-      "title": "Contenu",
-      "kind": "Type de contenu",
+      "title": "Content",
+      "kind": "Content type",
       "kinds": {
-        "link": "Lien",
-        "text": "Texte",
-        "email": "E-mail",
-        "phone": "Téléphone",
-        "wifi": "Réseau Wi-Fi",
-        "contact": "Carte de contact (vCard)"
+        "link": "Link",
+        "text": "Text",
+        "email": "Email",
+        "phone": "Phone",
+        "wifi": "Wi-Fi network",
+        "contact": "Contact card (vCard)"
       },
-      "link": "Adresse du lien",
-      "linkHint": "Vous pouvez coller un lien complet. Ses paramètres, après le « ? », passent dans la liste ci-dessous.",
-      "params": "Paramètres du lien",
-      "noParams": "Aucun paramètre.",
-      "paramName": "Paramètre {{n}}",
-      "paramKey": "Nom",
-      "paramValue": "Valeur",
-      "addParam": "Ajouter un paramètre",
-      "paramsTaken_one": "{{count}} paramètre ajouté à la liste.",
-      "paramsTaken_other": "{{count}} paramètres ajoutés à la liste.",
-      "sourceSuffix": "Ajouter _qr-code à la valeur de src, pour distinguer les scans des clics sur un même document",
-      "finalLink": "Lien final",
-      "newTab": "(s'ouvre dans un nouvel onglet)",
-      "noLink": "Saisissez une adresse pour voir le lien final.",
-      "text": "Texte",
-      "emailTo": "Destinataire",
-      "emailSubject": "Objet (facultatif)",
-      "emailBody": "Message (facultatif)",
-      "phone": "Numéro de téléphone",
-      "ssid": "Nom du réseau (SSID)",
-      "security": "Sécurité",
+      "link": "Link address",
+      "linkHint": "You can paste a full link. Its parameters, after the \"?\", move to the list below.",
+      "params": "Link parameters",
+      "noParams": "No parameters.",
+      "paramName": "Parameter {{n}}",
+      "paramKey": "Name",
+      "paramValue": "Value",
+      "addParam": "Add a parameter",
+      "paramsTaken_one": "{{count}} parameter added to the list.",
+      "paramsTaken_other": "{{count}} parameters added to the list.",
+      "sourceSuffix": "Add _qr-code to the src value, to tell scans from clicks on the same document",
+      "finalLink": "Final link",
+      "newTab": "(opens in a new tab)",
+      "noLink": "Enter an address to see the final link.",
+      "text": "Text",
+      "emailTo": "Recipient",
+      "emailSubject": "Subject (optional)",
+      "emailBody": "Message (optional)",
+      "phone": "Phone number",
+      "ssid": "Network name (SSID)",
+      "security": "Security",
       "securities": {
-        "WPA": "WPA, WPA2 ou WPA3",
+        "WPA": "WPA, WPA2 or WPA3",
         "WEP": "WEP",
-        "nopass": "Aucune (réseau ouvert)"
+        "nopass": "None (open network)"
       },
-      "password": "Mot de passe",
-      "hidden": "Réseau masqué",
+      "password": "Password",
+      "hidden": "Hidden network",
       "contactFields": {
-        "firstName": "Prénom",
-        "lastName": "Nom",
-        "organization": "Entreprise ou école",
-        "title": "Fonction",
-        "phone": "Téléphone",
-        "email": "E-mail",
-        "url": "Site web"
+        "firstName": "First name",
+        "lastName": "Last name",
+        "organization": "Company or school",
+        "title": "Job title",
+        "phone": "Phone",
+        "email": "Email",
+        "url": "Website"
       }
     },
     "shape": {
-      "title": "Formes",
-      "modules": "Forme des points",
+      "title": "Shapes",
+      "modules": "Dot shape",
       "moduleStyles": {
-        "square": "Carrés",
-        "rounded": "Arrondis",
-        "dots": "Ronds",
-        "leaf": "Feuilles"
+        "square": "Squares",
+        "rounded": "Rounded",
+        "dots": "Dots",
+        "leaf": "Leaves"
       },
-      "eyeFrame": "Contour des repères d'angle",
-      "eyeCenter": "Centre des repères d'angle",
+      "eyeFrame": "Corner marker frame",
+      "eyeCenter": "Corner marker center",
       "eyeStyles": {
-        "square": "Carré",
-        "rounded": "Arrondi",
-        "circle": "Rond"
+        "square": "Square",
+        "rounded": "Rounded",
+        "circle": "Round"
       },
-      "margin": "Marge autour du code",
+      "margin": "Margin around the code",
       "modulesCount_one": "{{count}} module",
       "modulesCount_other": "{{count}} modules",
-      "marginHint_one": "{{count}} module. Les lecteurs ont besoin d'une marge claire, d'au moins 2 modules si le fond autour est uni et clair, sinon 4.",
-      "marginHint_other": "{{count}} modules. Les lecteurs ont besoin d'une marge claire, d'au moins 2 modules si le fond autour est uni et clair, sinon 4.",
-      "roundedCorners": "Coins du fond arrondis (selon la marge)",
-      "correction": "Correction d'erreurs",
+      "marginHint_one": "{{count}} module. Readers need a light margin, at least 2 modules on a plain light background, 4 otherwise.",
+      "marginHint_other": "{{count}} modules. Readers need a light margin, at least 2 modules on a plain light background, 4 otherwise.",
+      "roundedCorners": "Rounded background corners (depends on the margin)",
+      "correction": "Error correction",
       "corrections": {
-        "auto": "Automatique",
-        "L": "Faible (L, 7 %)",
-        "M": "Moyenne (M, 15 %)",
-        "Q": "Élevée (Q, 25 %)",
-        "H": "Maximale (H, 30 %)"
+        "auto": "Automatic",
+        "L": "Low (L, 7%)",
+        "M": "Medium (M, 15%)",
+        "Q": "High (Q, 25%)",
+        "H": "Highest (H, 30%)"
       },
-      "correctionHint": "Une correction plus forte permet de lire un code abîmé ou couvert par un logo, mais rend le code plus dense. En automatique, elle est moyenne sans logo et maximale avec."
+      "correctionHint": "Stronger correction lets readers decode a damaged code or one covered by a logo, but makes the code denser. Automatic means medium without a logo and highest with one."
     },
     "colors": {
-      "title": "Couleurs",
-      "foreground": "Couleur des points",
-      "background": "Couleur du fond",
-      "hex": "Code hexadécimal, {{name}}",
-      "transparent": "Fond transparent",
-      "customEyes": "Couleur différente pour les repères d'angle",
-      "eyeColor": "Couleur des repères d'angle",
-      "lowContrast": "Le contraste n'est que de {{ratio}}:1. Visez au moins 4:1 pour que tous les lecteurs y arrivent.",
-      "inverted": "Des points clairs sur un fond foncé ne sont pas lus par tous les lecteurs. Préférez des points foncés sur un fond clair.",
-      "transparentNote": "Avec un fond transparent, placez le code sur un fond clair et uni."
+      "title": "Colors",
+      "foreground": "Dot color",
+      "background": "Background color",
+      "hex": "Hexadecimal code, {{name}}",
+      "transparent": "Transparent background",
+      "customEyes": "Different color for the corner markers",
+      "eyeColor": "Corner marker color",
+      "lowContrast": "The contrast is only {{ratio}}:1. Aim for at least 4:1 so that every reader can decode it.",
+      "inverted": "Light dots on a dark background are not read by every reader. Prefer dark dots on a light background.",
+      "transparentNote": "With a transparent background, place the code on a plain light background."
     },
     "logo": {
-      "title": "Logo au centre",
+      "title": "Logo in the middle",
       "kind": "Logo",
       "kinds": {
-        "none": "Aucun",
-        "icon": "Icône",
-        "image": "Image"
+        "none": "None",
+        "icon": "Icon",
+        "image": "Picture"
       },
-      "icon": "Icône",
-      "iconColor": "Couleur de l'icône",
+      "icon": "Icon",
+      "iconColor": "Icon color",
       "icons": {
-        "link": "Lien",
-        "globe": "Globe (site web)",
-        "envelope": "Enveloppe (e-mail)",
-        "phone": "Téléphone",
+        "link": "Link",
+        "globe": "Globe (website)",
+        "envelope": "Envelope (email)",
+        "phone": "Phone",
         "wifi": "Wi-Fi",
-        "user": "Personne",
-        "location": "Lieu",
+        "user": "Person",
+        "location": "Place",
         "linkedin": "LinkedIn",
         "github": "GitHub",
         "gitlab": "GitLab",
@@ -445,1060 +445,1060 @@
         "whatsapp": "WhatsApp",
         "steam": "Steam"
       },
-      "choose": "Choisir une image (PNG, JPEG, WebP ou SVG)",
-      "noImage": "Pas encore d'image.",
-      "preview": "Logo choisi",
-      "remove": "Retirer l'image",
-      "added": "Logo ajouté.",
-      "removed": "Logo retiré.",
-      "error": "Cette image n'a pas pu être lue. Essayez un fichier PNG ou JPEG.",
-      "size": "Taille du logo",
-      "shape": "Zone du logo",
+      "choose": "Choose a picture (PNG, JPEG, WebP or SVG)",
+      "noImage": "No picture yet.",
+      "preview": "Chosen logo",
+      "remove": "Remove the picture",
+      "added": "Logo added.",
+      "removed": "Logo removed.",
+      "error": "This picture could not be read. Try a PNG or JPEG file.",
+      "size": "Logo size",
+      "shape": "Logo area",
       "shapes": {
-        "square": "Carrée",
-        "circle": "Ronde"
+        "square": "Square",
+        "circle": "Round"
       },
-      "clear": "Effacer les points sous le logo",
-      "lowLevel": "Avec un logo, choisissez une correction élevée (Q) ou maximale (H), sinon le code risque de ne plus être lu."
+      "clear": "Remove the dots under the logo",
+      "lowLevel": "With a logo, choose high (Q) or highest (H) correction, or the code may stop reading."
     },
     "preview": {
-      "title": "Aperçu",
+      "title": "Preview",
       "alt": "QR code, {{content}}",
-      "empty": "Remplissez le contenu pour voir le QR code.",
-      "tooLong": "Ce contenu est trop long pour un QR code ({{count}} caractères). Raccourcissez-le ou baissez la correction d'erreurs.",
-      "info": "Version {{version}}, {{count}} × {{count}} modules, correction de niveau {{level}}.",
-      "encoded": "Texte encodé"
+      "empty": "Fill in the content to see the QR code.",
+      "tooLong": "This content is too long for a QR code ({{count}} characters). Shorten it or lower the error correction.",
+      "info": "Version {{version}}, {{count}} × {{count}} modules, level {{level}} error correction.",
+      "encoded": "Encoded text"
     },
     "reading": {
-      "checking": "Vérification de la lecture...",
-      "ok": "Le code se lit correctement.",
-      "fail": "Le lecteur intégré n'arrive pas à lire ce code. Augmentez la correction d'erreurs, réduisez le logo, renforcez le contraste ou essayez une autre forme, puis testez avec votre téléphone."
+      "checking": "Checking that it reads...",
+      "ok": "The code reads correctly.",
+      "fail": "The built-in reader cannot decode this code. Raise the error correction, shrink the logo, increase the contrast or try another shape, then test it with your phone."
     },
     "export": {
-      "size": "Taille du PNG",
+      "size": "PNG size",
       "pixels": "{{size}} × {{size}} pixels",
-      "png": "Télécharger en PNG",
-      "svg": "Télécharger en SVG",
-      "copy": "Copier l'image",
-      "downloaded": "Téléchargement lancé.",
-      "copied": "Image copiée.",
-      "copyFailed": "L'image n'a pas pu être copiée. Téléchargez-la plutôt."
+      "png": "Download as PNG",
+      "svg": "Download as SVG",
+      "copy": "Copy the picture",
+      "downloaded": "Download started.",
+      "copied": "Picture copied.",
+      "copyFailed": "The picture could not be copied. Download it instead."
     },
     "reset": {
-      "button": "Réinitialiser",
-      "confirmTitle": "Tout réinitialiser ?",
-      "confirmText": "Le contenu, les formes, les couleurs et le logo reprendront leurs valeurs de départ.",
-      "confirm": "Réinitialiser",
-      "cancel": "Annuler",
-      "done": "Formulaire réinitialisé."
+      "button": "Reset",
+      "confirmTitle": "Reset everything?",
+      "confirmText": "The content, shapes, colors and logo will go back to their starting values.",
+      "confirm": "Reset",
+      "cancel": "Cancel",
+      "done": "Form reset."
     }
   },
   "bgr": {
-    "title": "Retirer le fond d'une image",
-    "lead": "Déposez une image, choisissez une méthode, et récupérez-la sans son fond, en PNG transparent ou sur la couleur de votre choix.",
-    "privacy": "Votre image ne quitte jamais votre appareil. Les modèles d'IA tournent dans votre navigateur. Ils sont téléchargés une seule fois depuis Hugging Face, puis gardés en cache.",
+    "title": "Remove an image background",
+    "lead": "Drop a picture, choose a method, and get it back without its background, as a transparent PNG or on the color of your choice.",
+    "privacy": "Your picture never leaves your device. The AI models run in your browser. They are downloaded once from Hugging Face, then kept in the cache.",
     "image": {
-      "title": "Image",
-      "drop": "Déposez une image ici, collez-la avec Ctrl+V, ou choisissez un fichier.",
-      "choose": "Choisir une image",
-      "sample": "Essayer avec un exemple",
-      "size": "Image de {{width}} × {{height}} pixels.",
-      "reduced": "Image réduite à {{width}} × {{height}} pixels (au lieu de {{fromWidth}} × {{fromHeight}}) pour ne pas saturer la mémoire."
+      "title": "Picture",
+      "drop": "Drop a picture here, paste it with Ctrl+V, or choose a file.",
+      "choose": "Choose a picture",
+      "sample": "Try with an example",
+      "size": "Picture of {{width}} × {{height}} pixels.",
+      "reduced": "Picture reduced to {{width}} × {{height}} pixels (instead of {{fromWidth}} × {{fromHeight}}) to spare memory."
     },
     "methods": {
-      "title": "Méthode",
+      "title": "Method",
       "isnet": {
         "name": "ISNet",
-        "badge": "Polyvalent, recommandé",
-        "text": "Bon sur les objets, les logos, les animaux et les personnes. Il tourne sur le processeur, comptez de quelques secondes à une minute selon l'appareil."
+        "badge": "All-round, recommended",
+        "text": "Good on objects, logos, animals and people. It runs on the processor, from a few seconds to a minute depending on the device."
       },
       "birefnet": {
         "name": "BiRefNet lite",
-        "badge": "Meilleure qualité",
-        "text": "Le détourage le plus précis, cheveux et petits détails compris, quel que soit le sujet. Il est lourd, demande WebGPU et une bonne carte graphique, et peut échouer sur mobile."
+        "badge": "Best quality",
+        "text": "The most precise cut-out, hair and small details included, whatever the subject. It is heavy, needs WebGPU and a good graphics card, and may fail on mobile."
       },
       "ormbg": {
         "name": "ORMBG",
-        "badge": "Personnes",
-        "text": "Entraîné sur des photos de personnes. Très bon sur les portraits et les silhouettes, moins bon sur les objets et les logos."
+        "badge": "People",
+        "text": "Trained on photos of people. Very good on portraits and figures, weaker on objects and logos."
       },
       "modnet": {
         "name": "MODNet",
-        "badge": "Portraits, rapide",
-        "text": "Petit et rapide, mais fait uniquement pour les portraits. Il donne de mauvais résultats sur les objets et les logos."
+        "badge": "Portraits, fast",
+        "text": "Small and fast, but made for portraits only. It gives poor results on objects and logos."
       },
       "color": {
-        "name": "Fond uni",
-        "badge": "Sans IA, instantané",
-        "text": "Retire une couleur de fond unie en partant des bords de l'image. Idéal pour les logos, les captures d'écran et les objets sur fond blanc.",
-        "size": "Rien à télécharger."
+        "name": "Plain background",
+        "badge": "No AI, instant",
+        "text": "Removes a plain background color, starting from the edges of the picture. Ideal for logos, screenshots and objects on white.",
+        "size": "Nothing to download."
       },
-      "size": "{{size}} Mo à télécharger la première fois, licence {{license}}.",
-      "cached": "Déjà téléchargé.",
-      "needsWebgpu": "Indisponible, ce modèle demande WebGPU.",
-      "detecting": "Détection de l'accélération graphique...",
-      "webgpuYes": "Votre navigateur prend en charge WebGPU. Les modèles qui le peuvent utiliseront la carte graphique.",
-      "webgpuNo": "Votre navigateur ne prend pas en charge WebGPU. Les modèles tourneront sur le processeur, plus lentement."
+      "size": "{{size}} MB to download the first time, {{license}} license.",
+      "cached": "Already downloaded.",
+      "needsWebgpu": "Unavailable, this model needs WebGPU.",
+      "detecting": "Detecting graphics acceleration...",
+      "webgpuYes": "Your browser supports WebGPU. The models that can will use the graphics card.",
+      "webgpuNo": "Your browser does not support WebGPU. The models will run on the processor, more slowly."
     },
     "actions": {
-      "run": "Retirer le fond",
-      "download": "Télécharger le modèle ({{size}} Mo) et retirer le fond",
-      "cancel": "Annuler",
-      "noImage": "Ajoutez d'abord une image."
+      "run": "Remove the background",
+      "download": "Download the model ({{size}} MB) and remove the background",
+      "cancel": "Cancel",
+      "noImage": "Add a picture first."
     },
     "status": {
-      "loaded": "Image chargée, {{width}} × {{height}} pixels.",
-      "started": "Détourage lancé.",
-      "download": "Téléchargement du modèle, {{loaded}} sur {{total}} Mo.",
-      "loading": "Préparation du modèle sur {{device}}...",
-      "running": "Détourage en cours sur {{device}}...",
-      "fallback": "WebGPU n'a pas fonctionné avec ce modèle. Le détourage a été refait sur le processeur.",
-      "done": "Fond retiré.",
-      "cancelled": "Détourage annulé."
+      "loaded": "Picture loaded, {{width}} × {{height}} pixels.",
+      "started": "Background removal started.",
+      "download": "Downloading the model, {{loaded}} of {{total}} MB.",
+      "loading": "Preparing the model on {{device}}...",
+      "running": "Removing the background on {{device}}...",
+      "fallback": "WebGPU did not work with this model. The background was removed on the processor instead.",
+      "done": "Background removed.",
+      "cancelled": "Background removal cancelled."
     },
     "devices": {
-      "webgpu": "la carte graphique (WebGPU)",
-      "wasm": "le processeur"
+      "webgpu": "the graphics card (WebGPU)",
+      "wasm": "the processor"
     },
     "errors": {
-      "file": "Cette image n'a pas pu être lue. Essayez un fichier PNG, JPEG ou WebP.",
-      "download": "Le modèle n'a pas pu être téléchargé. Vérifiez votre connexion, puis réessayez.",
-      "storage": "Le modèle n'a pas pu être enregistré sur cet appareil.",
-      "webgpu": "Ce modèle n'a pas fonctionné avec la carte graphique de cet appareil. Essayez ISNet, qui tourne sur le processeur.",
-      "unsupported": "Votre navigateur ne permet pas ce traitement. Essayez une version récente de Chrome, Edge, Firefox ou Safari.",
-      "run": "Le détourage a échoué, probablement par manque de mémoire. Essayez une image plus petite ou un modèle plus léger.",
-      "no-image": "Ajoutez d'abord une image."
+      "file": "This picture could not be read. Try a PNG, JPEG or WebP file.",
+      "download": "The model could not be downloaded. Check your connection, then try again.",
+      "storage": "The model could not be saved on this device.",
+      "webgpu": "This model did not work with the graphics card of this device. Try ISNet, which runs on the processor.",
+      "unsupported": "Your browser cannot do this. Try a recent version of Chrome, Edge, Firefox or Safari.",
+      "run": "The background removal failed, probably for lack of memory. Try a smaller picture or a lighter model.",
+      "no-image": "Add a picture first."
     },
     "models": {
-      "stored": "Modèles gardés sur cet appareil, {{size}} Mo.",
-      "clear": "Supprimer les modèles téléchargés",
-      "cleared": "Modèles supprimés de cet appareil."
+      "stored": "Models kept on this device, {{size}} MB.",
+      "clear": "Delete the downloaded models",
+      "cleared": "Models deleted from this device."
     },
     "adjust": {
-      "title": "Réglages",
-      "cleanup": "Nettoyage du fond",
-      "cleanupHint": "Efface les restes de fond pâles. Trop fort, il ronge aussi les bords du sujet.",
-      "hardness": "Netteté des bords",
-      "hardnessHint": "À 0, les bords restent doux, ce qui convient aux cheveux. Plus haut, ils deviennent nets, mieux pour les logos et les objets."
+      "title": "Adjustments",
+      "cleanup": "Background cleanup",
+      "cleanupHint": "Erases faint leftovers of background. Too strong, it also eats into the edges of the subject.",
+      "hardness": "Edge sharpness",
+      "hardnessHint": "At 0, edges stay soft, which suits hair. Higher, they become sharp, better for logos and objects."
     },
     "color": {
-      "color": "Couleur du fond à retirer",
-      "hex": "Code hexadécimal, couleur du fond à retirer",
-      "detect": "Détecter depuis les bords",
-      "pickHint": "Vous pouvez aussi cliquer sur l'image pour choisir la couleur.",
-      "picked": "Couleur {{color}} choisie.",
-      "tolerance": "Tolérance",
-      "toleranceHint": "Plus elle est haute, plus les couleurs proches du fond sont retirées.",
-      "softness": "Douceur des bords",
-      "connected": "Retirer seulement le fond relié aux bords (garde les zones de la même couleur à l'intérieur du sujet)"
+      "color": "Background color to remove",
+      "hex": "Hexadecimal code, background color to remove",
+      "detect": "Detect from the edges",
+      "pickHint": "You can also click on the picture to pick the color.",
+      "picked": "Color {{color}} picked.",
+      "tolerance": "Tolerance",
+      "toleranceHint": "The higher it is, the more colors close to the background are removed.",
+      "softness": "Edge softness",
+      "connected": "Only remove the background connected to the edges (keeps areas of the same color inside the subject)"
     },
     "output": {
-      "title": "Résultat",
-      "fill": "Fond du résultat",
+      "title": "Result",
+      "fill": "Result background",
       "fills": {
         "transparent": "Transparent",
-        "color": "Couleur unie"
+        "color": "Plain color"
       },
-      "fillColor": "Couleur du nouveau fond",
-      "fillHex": "Code hexadécimal, couleur du nouveau fond",
-      "crop": "Recadrer autour du sujet",
-      "margin": "Marge autour du sujet"
+      "fillColor": "New background color",
+      "fillHex": "Hexadecimal code, new background color",
+      "crop": "Crop around the subject",
+      "margin": "Margin around the subject"
     },
     "preview": {
-      "title": "Aperçu",
-      "empty": "Ajoutez une image pour commencer.",
-      "before": "Image d'origine",
-      "after": "Image sans son fond",
-      "compare": "Comparer avec l'image d'origine",
-      "compareValue": "{{value}} % de l'image d'origine visible à gauche",
-      "doneAi": "Fond retiré avec {{model}} en {{seconds}} s, sur {{device}}.",
-      "doneColor": "Fond uni retiré.",
-      "cropped": "Le fichier sera recadré à {{width}} × {{height}} pixels.",
-      "background": "Fond de l'aperçu",
+      "title": "Preview",
+      "empty": "Add a picture to start.",
+      "before": "Original picture",
+      "after": "Picture without its background",
+      "compare": "Compare with the original picture",
+      "compareValue": "{{value}}% of the original picture visible on the left",
+      "doneAi": "Background removed with {{model}} in {{seconds}} s, on {{device}}.",
+      "doneColor": "Plain background removed.",
+      "cropped": "The file will be cropped to {{width}} × {{height}} pixels.",
+      "background": "Preview background",
       "backgrounds": {
-        "checker": "Damier",
-        "white": "Blanc",
-        "black": "Noir"
+        "checker": "Checkerboard",
+        "white": "White",
+        "black": "Black"
       }
     },
     "export": {
-      "png": "Télécharger en PNG",
-      "copy": "Copier l'image",
-      "qr": "Utiliser comme logo de QR code",
-      "suffix": "sans-fond",
-      "downloaded": "Téléchargement lancé.",
-      "copied": "Image copiée.",
-      "copyFailed": "L'image n'a pas pu être copiée. Téléchargez-la plutôt.",
-      "qrFailed": "L'image n'a pas pu être transmise au générateur de QR code. Téléchargez-la, puis ajoutez-la comme logo."
+      "png": "Download as PNG",
+      "copy": "Copy the picture",
+      "qr": "Use as a QR code logo",
+      "suffix": "no-background",
+      "downloaded": "Download started.",
+      "copied": "Picture copied.",
+      "copyFailed": "The picture could not be copied. Download it instead.",
+      "qrFailed": "The picture could not be passed to the QR code generator. Download it, then add it as a logo."
     }
   },
   "redirection": {
     "title": "Redirection",
-    "sorry": "Désolé, cette page n'existe pas. :/",
-    "back": "Retour à l'accueil"
+    "sorry": "Sorry, this page doesn't exist. :/",
+    "back": "Back to main page"
   },
   "test": {
-    "title": "Page de test",
-    "main": "Ceci est une page de test.",
-    "back": "Retour à l'accueil"
+    "title": "Test Page",
+    "main": "This is a test page.",
+    "back": "Back to main page"
   },
   "pong": {
     "title": "Pong",
-    "lead": "Le Pong classique, à deux sur le même clavier ou contre une IA du niveau de votre choix. Le score est gardé sur cet appareil.",
-    "start": "Appuyez sur une touche de jeu ou touchez le terrain pour jouer",
-    "paused": "Pause",
-    "play": "Jouer",
-    "pause": "Mettre en pause",
-    "resume": "Reprendre",
-    "reset": "Remettre le score à zéro",
-    "resetDone": "Score remis à zéro.",
+    "lead": "Classic Pong, for two players on the same keyboard or against an AI of the level you choose. The score is kept on this device.",
+    "start": "Press a game key or touch the field to play",
+    "paused": "Paused",
+    "play": "Play",
+    "pause": "Pause",
+    "resume": "Resume",
+    "reset": "Reset the score",
+    "resetDone": "Score reset.",
     "sides": {
-      "left": "Raquette gauche",
-      "right": "Raquette droite"
+      "left": "Left paddle",
+      "right": "Right paddle"
     },
     "levels": {
-      "human": "Joueur (pas d'IA)",
-      "online": "Joueur en ligne",
-      "noob": "IA débutante",
-      "good": "Bonne IA",
-      "pro": "IA pro",
-      "invincible": "IA invincible"
+      "human": "Player (no AI)",
+      "online": "Online player",
+      "noob": "Noob AI",
+      "good": "Good AI",
+      "pro": "Pro AI",
+      "invincible": "Invincible AI"
     },
     "keys": {
-      "left": "Touches E pour monter et D pour descendre.",
-      "right": "Flèches haut et bas.",
-      "online": "C'est vous. Touches E et D ou flèches haut et bas."
+      "left": "E to go up, D to go down.",
+      "right": "Up and down arrows.",
+      "online": "This is you. E and D keys or up and down arrows."
     },
     "hints": {
-      "online": "Un autre joueur, sur son propre appareil, trouvé par le serveur du site.",
-      "noob": "Rate souvent la balle, idéale pour débuter.",
-      "good": "Joue bien, mais fait des erreurs de temps en temps.",
-      "pro": "Rate rarement. Il faudra de la persévérance pour la battre.",
-      "invincible": "Ne rate jamais la balle. Impossible à battre."
+      "online": "Another player, on their own device, found by the site server.",
+      "noob": "Often misses the ball, ideal to start with.",
+      "good": "Plays well, but makes mistakes now and then.",
+      "pro": "Rarely misses. Beating it takes perseverance.",
+      "invincible": "Never misses the ball. Impossible to beat."
     },
     "point": {
-      "left": "Point pour la gauche, {{left}} à {{right}}.",
-      "right": "Point pour la droite, {{left}} à {{right}}."
+      "left": "Point for the left, {{left}} to {{right}}.",
+      "right": "Point for the right, {{left}} to {{right}}."
     },
-    "field": "Terrain de Pong. Score de {{left}} pour la gauche et {{right}} pour la droite.",
-    "help": "Sur un écran tactile, faites glisser un doigt dans la moitié du terrain de votre raquette. Le jeu se met en pause quand vous quittez la fenêtre.",
+    "field": "Pong field. Score of {{left}} for the left and {{right}} for the right.",
+    "help": "On a touch screen, slide a finger in the half of the field of your paddle. The game pauses when you leave the window.",
     "online": {
       "short": {
-        "connecting": "Connexion au serveur...",
-        "waking": "Réveil du serveur...",
-        "waiting": "En attente d'un adversaire...",
-        "busy": "Partie en ligne déjà en cours",
-        "opponent-left": "Adversaire parti",
-        "idle": "Partie arrêtée",
-        "lost": "Connexion perdue",
-        "unreachable": "Serveur injoignable"
+        "connecting": "Connecting to the server...",
+        "waking": "Waking the server...",
+        "waiting": "Waiting for an opponent...",
+        "busy": "Online game already running",
+        "opponent-left": "Opponent left",
+        "idle": "Game stopped",
+        "lost": "Connection lost",
+        "unreachable": "Server unreachable"
       },
       "long": {
-        "connecting": "Connexion au serveur du site...",
-        "waking": "Le serveur du site se réveille, cela peut prendre jusqu'à une minute.",
-        "waiting": "En attente d'un adversaire. La partie commence dès qu'un autre joueur choisit « Joueur en ligne ».",
-        "playing": "Partie en ligne en cours. Vous êtes la raquette de {{side}}.",
-        "busy": "Deux joueurs sont déjà en ligne. Réessayez un peu plus tard.",
-        "opponent-left": "Votre adversaire a quitté la partie.",
-        "idle": "La partie s'est arrêtée après trois minutes sans mouvement.",
-        "lost": "La connexion avec le serveur a été perdue.",
-        "unreachable": "Le serveur ne répond pas. Réessayez plus tard."
+        "connecting": "Connecting to the site server...",
+        "waking": "The site server is waking up, this can take up to a minute.",
+        "waiting": "Waiting for an opponent. The game starts as soon as another player chooses \"Online player\".",
+        "playing": "Online game in progress. You are the {{side}} paddle.",
+        "busy": "Two players are already online. Try again a bit later.",
+        "opponent-left": "Your opponent left the game.",
+        "idle": "The game stopped after three minutes without any movement.",
+        "lost": "The connection with the server was lost.",
+        "unreachable": "The server does not answer. Try again later."
       },
       "sides": {
-        "left": "gauche",
-        "right": "droite"
+        "left": "left",
+        "right": "right"
       },
-      "field": "Partie de Pong en ligne. Score de {{me}} pour vous et {{them}} pour votre adversaire.",
-      "pointMe": "Point pour vous, {{me}} à {{them}}.",
-      "pointThem": "Point pour votre adversaire, {{me}} à {{them}}.",
-      "again": "Chercher un adversaire",
-      "quit": "Quitter la partie",
-      "cancel": "Annuler la recherche"
+      "field": "Online Pong game. Score of {{me}} for you and {{them}} for your opponent.",
+      "pointMe": "Point for you, {{me}} to {{them}}.",
+      "pointThem": "Point for your opponent, {{me}} to {{them}}.",
+      "again": "Look for an opponent",
+      "quit": "Leave the game",
+      "cancel": "Cancel the search"
     }
   },
   "textgame": {
-    "title": "Aventure textuelle",
-    "lead": "Un jeu d'aventure à l'ancienne, où l'on écrit ce que l'on veut faire. Ce premier essai du moteur se déroule dans une ruelle sombre de la basse ville. Votre partie est enregistrée sur cet appareil.",
-    "logLabel": "Récit de la partie",
-    "inputLabel": "Votre commande",
-    "placeholder": "Que faites-vous ?",
-    "send": "Envoyer",
-    "hint": "Tapez « aide » pour voir des exemples de commandes. Les flèches haut et bas rappellent vos commandes précédentes.",
-    "newGame": "Nouvelle partie",
-    "newConfirm": "Confirmer la nouvelle partie",
-    "started": "Nouvelle partie commencée.",
-    "autosaves": "Sauvegardes automatiques",
-    "load": "Charger",
-    "loaded": "Partie chargée.",
-    "export": "Exporter la partie",
-    "exported": "Partie exportée.",
-    "import": "Importer une partie",
-    "importError": "Ce fichier n'est pas une sauvegarde valide."
+    "title": "Text adventure",
+    "lead": "An old-school adventure game where you type what you want to do. This first test of the engine takes place in a dark alley of the lower town. Your game is saved on this device.",
+    "logLabel": "Story of the game",
+    "inputLabel": "Your command",
+    "placeholder": "What do you do?",
+    "send": "Send",
+    "hint": "Type \"help\" for example commands. The up and down arrows bring back your previous commands.",
+    "newGame": "New game",
+    "newConfirm": "Confirm new game",
+    "started": "New game started.",
+    "autosaves": "Automatic saves",
+    "load": "Load",
+    "loaded": "Game loaded.",
+    "export": "Export the game",
+    "exported": "Game exported.",
+    "import": "Import a game",
+    "importError": "This file is not a valid save."
   },
   "chatbot": {
     "title": "CamilleGPT",
-    "main": "Cette page est une expérimentation avec l'IA générative afin d'entraîner un agent sur mon parcours et mes projets pour qu'il puisse répondre en mon nom. Le premier message prend du temps.",
+    "main": "This page is an experiment with generative AI to let an agent learn about me and my projects so it can speak on my behalf. The first message takes some time.",
     "chat": {
-      "title": "Discuter avec le bot",
-      "subtitle": "Posez-moi toutes vos questions sur Camille et ses projets !",
-      "label": "Envoyer le message",
-      "placeholder": "Posez une question...",
-      "wakingup": "CamilleGPT se réveille...",
-      "thinking": "CamilleGPT réfléchit...",
-      "error": "Désolé, je ne suis pas disponible pour le moment. Veuillez réessayer plus tard.",
-      "network-error": "Erreur réseau. Veuillez réessayer.",
-      "reset": "Nouvelle conversation",
-      "rate-limited": "Vous avez envoyé beaucoup de messages. Réessayez un peu plus tard, ou utilisez le formulaire de contact.",
-      "feedback-up": "Réponse utile",
-      "feedback-down": "Réponse peu utile",
-      "suggestions-title": "Quelques idées pour commencer :",
+      "title": "Chat with the bot",
+      "subtitle": "Ask me anything about Camille and his projects!",
+      "label": "Send message",
+      "placeholder": "Ask something...",
+      "wakingup": "Bot waking up...",
+      "thinking": "Bot thinking...",
+      "error": "Sorry, it seems I am unavailable right now. Please try again later.",
+      "network-error": "Network error. Please try again.",
+      "reset": "New conversation",
+      "rate-limited": "You have sent a lot of messages. Please try again a little later, or use the contact form.",
+      "feedback-up": "Helpful answer",
+      "feedback-down": "Unhelpful answer",
+      "suggestions-title": "Some ideas to start:",
       "suggestions": {
-        "q1": "Quels sont ses principaux projets ?",
-        "q2": "Cherche-t-il un stage ?",
-        "q3": "Quelles sont ses compétences techniques ?",
-        "q4": "Qu'a-t-il fait chez E-Mothep ?"
+        "q1": "What are his main projects?",
+        "q2": "Is he looking for an internship?",
+        "q3": "What are his technical skills?",
+        "q4": "What did he do at E-Mothep?"
       }
     },
-    "back": "Retour à la page d'accueil",
-    "privacy-notice": "Vos messages sont transmis à des services d'IA tiers pour générer les réponses, et Camille reçoit les conversations par e-mail pour améliorer le chatbot. N'y partagez pas d'informations sensibles. <privacyLink>En savoir plus</privacyLink>",
+    "back": "Back to home page",
+    "privacy-notice": "Your messages are sent to third-party AI services to generate the answers, and Camille receives the conversations by email to improve the chatbot. Please do not share sensitive information. <privacyLink>Learn more</privacyLink>",
     "contact": {
-      "button": "Être recontacté par Camille",
-      "intro": "Laissez votre e-mail : Camille recevra cette conversation et pourra vous répondre.",
-      "email": "Votre adresse e-mail",
-      "name": "Votre nom et/ou entreprise (facultatif)",
-      "submit": "Envoyer",
-      "sending": "Envoi…",
-      "cancel": "Annuler",
-      "sent": "Merci ! Camille vous répondra à {{email}}.",
-      "error": "L'envoi a échoué. Réessayez ou utilisez la page Contact."
+      "button": "Be contacted by Camille",
+      "intro": "Leave your email: Camille will receive this conversation and can get back to you.",
+      "email": "Your email address",
+      "name": "Your name and/or company (optional)",
+      "submit": "Send",
+      "sending": "Sending…",
+      "cancel": "Cancel",
+      "sent": "Thank you! Camille will get back to you at {{email}}.",
+      "error": "Sending failed. Please try again or use the contact page."
     }
   },
-  "topOfPage": "Haut de page",
+  "topOfPage": "Back to top",
   "presentation": {
-    "title": "Présentation",
-    "greeting": "Bonjour !",
-    "intro": "Je suis étudiant en quatrième année à l'école d'ingénieurs Polytech Grenoble. J'ai validé ma troisième année avec succès après l'obtention d'un BUT Informatique à l'IUT de Lille.",
-    "career_path": "Ce parcours me permet de bénéficier d'une solide expérience pratique, notamment grâce aux 6 mois de stage effectués durant mon BUT.",
-    "internship": "Je recherche actuellement un stage dans le domaine du développement logiciel ou web, de préférence à Grenoble et ses environs.",
-    "motivation": "Mon parcours académique et ma passion pour l'informatique me motivent à m'investir pleinement dans ce domaine en constante évolution. Je suis déterminé à apporter une valeur ajoutée concrète aux projets de l'entreprise qui me fera confiance."
+    "title": "About Me",
+    "greeting": "Hello!",
+    "intro": "I am a fourth-year student at the Polytech Grenoble engineering school. I successfully completed my third year, having previously earned a BUT (University Bachelor of Technology) degree in Computer Science from the IUT of Lille.",
+    "career_path": "This unique career path gives me an advantage, as I already have professional experience working in a team for a total of 6 months during my BUT in Lille.",
+    "internship": "Currently, I am looking for an internship in software/web development, preferably around Grenoble.",
+    "motivation": "My academic background and passion for IT motivate me to fully commit to this constantly evolving field. I am determined to make a significant contribution and bring real value to the company that places its trust in me."
   },
   "goals": {
-    "title": "Mes objectifs",
-    "text": "Mes études à Polytech Grenoble me permettent d'approfondir mes compétences en développement logiciel et en gestion des systèmes réseaux, afin de m'intégrer efficacement au sein d'une équipe d'ingénierie logicielle."
+    "title": "My Goals",
+    "text": "My studies at Polytech Grenoble allow me to deepen my skills and specialize in software development and network systems management, enabling me to seamlessly integrate into a software engineering team."
   },
   "cv": {
-    "title": "Mon CV",
-    "download": "Vous pouvez télécharger mon CV au format PDF en cliquant",
-    "here": "ici"
+    "title": "My Resume",
+    "download": "You can download my resume in PDF format by clicking",
+    "here": "here"
   },
   "dev": {
-    "title": "En développement",
-    "text": "Mon site est encore en cours de développement. Des fonctionnalités, ajustements (et correctifs) y sont régulièrement ajoutés."
+    "title": "Work in Progress",
+    "text": "My website is still under development; new features, modifications (and bugs) may still be added."
   },
   "youtube": {
-    "title": "Vidéo YouTube recommandée",
-    "mychannel": "Ma chaîne YouTube (démonstrations de certains projets) : ",
-    "play": "Lire la vidéo : {{title}}"
+    "title": "Recommended YouTube video",
+    "mychannel": "My YouTube channel (where I mostly post demonstrations of my projects): ",
+    "play": "Play the video: {{title}}"
   },
   "donation": {
-    "title": "Ma dernière contribution",
-    "text": "Lien vers la dernière campagne GoFundMe soutenue : ",
+    "title": "My latest donation",
+    "text": "Link to the last GoFundMe campaign I contributed to: ",
     "img": {
-      "alt": "QR Code vers la campagne GoFundMe"
+      "alt": "QR code linking to the GoFundMe campaign"
     }
   },
   "documents_intro": {
-    "title": "Mes documents",
-    "description": "Cette page regroupe l'ensemble des documents téléchargeables du site. Les liens étant initialement répartis dans leurs sections respectives, cet espace permet d'y accéder plus rapidement."
+    "title": "My documents",
+    "description": "This page gathers all downloadable documents from the site in one place. Since the download links are scattered across different sections, I created this page to make accessing all documents easier."
   },
   "documents": {
-    "title": "Liste des documents PDF téléchargeables",
-    "resume_english": "CV en anglais",
-    "resume_french": "CV en français",
-    "dut_certificate": "Attestation DUT",
-    "internship_report": "Rapport de stage",
-    "kaplan": "Attestation Kaplan International London School",
-    "pix": "Attestation PIX",
-    "studies_notice": "Avis de poursuite d'études",
-    "toeic": "Certification TOEIC",
-    "download": "Télécharger"
+    "title": "List of all downloadable PDF documents",
+    "resume_english": "English Resume",
+    "resume_french": "French Resume",
+    "dut_certificate": "DUT Certificate",
+    "internship_report": "Internship Report",
+    "kaplan": "Kaplan International London Certificate",
+    "pix": "PIX Certificate",
+    "studies_notice": "Further Studies Recommendation",
+    "toeic": "TOEIC Certificate",
+    "download": "Download"
   },
   "pending": {
-    "title": "Documents en attente",
-    "description": "Certains documents affichent la mention « Bientôt » au lieu de « Télécharger ». Ils seront mis en ligne dès réception."
+    "title": "Pending documents",
+    "description": "Some documents may display 'Coming Soon' instead of 'Download'. I am still waiting to receive certain documents and will upload them as soon as possible."
   },
   "contact": {
     "title": "Contact",
-    "intro": "Si mon profil retient votre attention ou si vous désirez obtenir plus d'informations, vous pouvez me contacter via le formulaire ci-dessous ou sur mes réseaux :",
-    "mail": "Mon e-mail :",
-    "linkedin": "Mon LinkedIn :",
-    "github": "Mon GitHub :",
-    "footer": "La version PDF de mon CV ainsi que mes liens professionnels sont également accessibles en bas de chaque page."
+    "intro": "If you are interested in my profile or would like more information, feel free to contact me via the form or through one of the following platforms:",
+    "mail": "My email:",
+    "linkedin": "My LinkedIn:",
+    "github": "My GitHub:",
+    "footer": "The PDF version of my resume and my social media links are also available at the bottom of each page."
   },
   "form": {
-    "title": "M'envoyer un message",
-    "name": "Nom",
-    "name_placeholder": "Votre nom...",
-    "forename": "Prénom",
-    "forename_placeholder": "Votre prénom...",
-    "company": "Entreprise",
-    "company_placeholder": "Votre entreprise...",
-    "role": "Poste / fonction",
-    "role_placeholder": "Votre poste ou fonction...",
-    "email": "E-Mail",
-    "email_placeholder": "Votre adresse e-mail...",
-    "subject": "Sujet",
-    "subject_placeholder": "Sujet du message...",
+    "title": "Send me a message",
+    "name": "Last Name",
+    "name_placeholder": "Your last name...",
+    "forename": "First Name",
+    "forename_placeholder": "Your first name...",
+    "company": "Company",
+    "company_placeholder": "Your company...",
+    "role": "Job title",
+    "role_placeholder": "Your job title...",
+    "email": "Email",
+    "email_placeholder": "Your email...",
+    "subject": "Subject",
+    "subject_placeholder": "Subject...",
     "message": "Message",
-    "message_placeholder": "Votre message...",
-    "required_note": "Les champs marqués d'un astérisque (*) sont obligatoires.",
-    "send": "Envoyer",
-    "sent": "Envoi en cours...",
-    "msg-success": "Votre message a été envoyé avec succès.",
-    "msg-error": "Une erreur est survenue lors de l'envoi de votre message.",
-    "msg-invalidEmail": "Veuillez saisir une adresse e-mail valide.",
-    "msg-sent": "Veuillez patienter quelques secondes.",
-    "privacy": "Vos données servent uniquement à vous répondre. <privacyLink>Politique de confidentialité</privacyLink>"
+    "message_placeholder": "Your message...",
+    "required_note": "Fields marked with an asterisk (*) are required.",
+    "send": "Send",
+    "sent": "Sending...",
+    "msg-success": "Your message was sent successfully.",
+    "msg-error": "Sorry, an error occurred while sending your message.",
+    "msg-invalidEmail": "Please enter a valid email address.",
+    "msg-sent": "Please wait a few seconds.",
+    "privacy": "Your data is only used to reply to you. <privacyLink>Privacy policy</privacyLink>"
   },
   "thanks": {
-    "title": "Merci",
-    "message": "Merci d'avoir pris le temps de consulter mon profil !"
+    "title": "Thank you",
+    "message": "Thank you for taking the time to check out my profile!"
   },
   "formation": {
-    "title": "Formation",
-    "since_2025": "Depuis 2025",
+    "title": "Education",
+    "since_2025": "Since 2025",
     "current": {
-      "degree": "Cycle ingénieur en informatique",
-      "year": "En 4e année (2026-2027)",
-      "courses": "Enseignements : génie logiciel, architecture matérielle, réseaux informatiques, traitement du signal, méthodes numériques, développement de moteurs de jeu, programmation fonctionnelle (OCaml) et preuve formelle (Rocq)"
+      "degree": "Engineering degree in computer science (master's level)",
+      "year": "4th year (2026-2027)",
+      "courses": "Courses: software engineering, computer architecture, computer networks, signal processing, numerical methods, game engine development, functional programming (OCaml) and formal proof (Rocq)"
     },
     "2025": {
-      "but": "Obtention du BUT Informatique (Bachelor universitaire de technologie)",
-      "notice": "Avis de poursuite d'études très favorable",
-      "toeic": "Obtention de la certification",
-      "toeic_level": "Niveau C1"
+      "but": "Obtained my BUT in Computer Science (Bachelor of Technology)",
+      "notice": "Highly favorable recommendation for further studies",
+      "toeic": "Obtained the",
+      "toeic_level": "C1 Level certification"
     },
     "2024": {
-      "kaplan": "Séjour linguistique d'un mois en Angleterre en école spécialisée",
-      "kaplan_desc": "pour renforcer mes compétences linguistiques en anglais.",
-      "dut": "Obtention du DUT Informatique",
-      "iut_img_alt": "Photo de la façade de l'IUT de Lille, portant l'inscription 'INSTITUT UNIVERSITAIRE DE TECHNOLOGIE'."
+      "kaplan": "One-month language stay in England at a language school",
+      "kaplan_desc": "to improve my English skills.",
+      "dut": "Obtained my DUT diploma",
+      "iut_img_alt": "Photo of the front facade of the IUT, featuring large black letters reading 'UNIVERSITY INSTITUTE OF TECHNOLOGY'."
     },
     "2022": {
-      "bac": "Baccalauréat Général Mention Bien - Lycée Pierre d'Ailly (Compiègne)",
-      "pix": "Certification PIX (Score : 635 pts)",
-      "driving": "Permis de conduire (Catégorie B)",
-      "lyc_img_alt": "Photo d'un des bâtiments du lycée Pierre d'Ailly à Compiègne, ressemblant à un petit château en briques style Renaissance."
+      "bac": "High School Diploma with Honors - Lycée Pierre D'Ailly Compiègne",
+      "pix": "PIX Certification (635 points)",
+      "driving": "Driver's license (Category B)",
+      "lyc_img_alt": "Photo of one of the buildings at Pierre d'Ailly High School in Compiègne, resembling a small Renaissance brick castle."
     },
-    "iut": "IUT de Lille - Villeneuve-d'Ascq",
-    "polytech": "Polytech Grenoble (Université Grenoble Alpes)",
-    "lycee": "Lycée Pierre d'Ailly - Compiègne"
+    "iut": "IUT of Lille Villeneuve d'Ascq",
+    "polytech": "Polytech Grenoble (Grenoble Alpes University)",
+    "lycee": "Lycée Pierre D'Ailly Compiègne"
   },
   "experience": {
-    "title": "Expériences professionnelles",
+    "title": "Professional Experience",
     "stage2025": {
-      "title": "Stage Intégrateur SOA webMethods (16 semaines, mars - juin 2025) chez",
-      "description": "Deuxième stage au sein de l'entreprise E-Mothep. Mes missions s'inscrivaient dans la continuité de l'année précédente, avec une autonomie accrue dans le choix et la mise en œuvre des solutions techniques.",
-      "full_report": "Consulter mon rapport de stage complet"
+      "title": "16-week SOA webMethods Integrator Internship (March - June 2025) at",
+      "description": "I completed my second internship at E-Mothep, which went very well. My tasks were similar to those from the previous year, but with more autonomy in selecting and implementing technical solutions.",
+      "full_report": "Read my full internship report"
     },
     "tutor": {
-      "title": "Tuteur à l'Université de Lille (octobre 2024 - mars 2025)",
-      "support": "Cours de soutien pour étudiants en difficulté",
-      "group": "Encadrement et gestion d'un groupe d'étudiants",
-      "responsibilities": "Responsabilités"
+      "title": "Tutor at the University of Lille (October 2024 - March 2025)",
+      "support": "Academic support for struggling students",
+      "group": "Student group management",
+      "responsibilities": "Responsibilities"
     },
     "stage2024": {
-      "title": "Stage Intégrateur SOA webMethods (10 semaines, avril - juin 2024) chez",
-      "company_desc": "est une société spécialisée dans le développement de solutions logicielles.",
-      "logo_alt": "Logo d'E-Mothep, composé de trois cubes disposés en triangle (2 verts, 1 gris).",
+      "title": "10-week SOA webMethods Integrator Internship (April - June 2024) at",
+      "company_desc": "is a company specializing in software solution development.",
+      "logo_alt": "E-Mothep logo featuring three cubes in a triangular formation (two green, one gray).",
       "main_project": {
-        "title": "Projet principal :",
-        "desc": "Maintenance applicative sur l'outil AMAT (Automated Monitoring & Analysing Tool) : intégration de nouvelles fonctionnalités, analyse d'anomalies et résolution de bugs."
+        "title": "Main project:",
+        "desc": "Maintenance of AMAT (Automated Monitoring & Analysing Tool) by integrating new features and fixing bugs. Analyzed and resolved unexpected behaviors in several services."
       },
       "api": {
-        "title": "Développement d'API :",
-        "desc": "Conception d'APIs pour la mise à jour automatisée de référentiels, optimisant les traitements et réduisant le risque d'erreur."
+        "title": "API development:",
+        "desc": "Developed APIs for automatic repository updates, optimizing processes and reducing human error."
       },
       "documentation": {
-        "title": "Rétro-documentation :",
-        "desc": "Rédaction de la documentation technique d'un projet interne par analyse du code source et des échanges avec la base Firebase."
+        "title": "Reverse engineering & documentation:",
+        "desc": "Wrote reverse documentation for an internal project by reviewing code structures and database interactions with Firebase."
       },
       "internal_project": {
-        "title": "Projet de base de connaissances interne :",
-        "desc": "Refactorisation de la logique de gestion des erreurs et recette d'APIs via Postman."
+        "title": "Internal knowledge base project:",
+        "desc": "Refactored error-handling logic based on an existing architecture and validated API responses using Postman."
       },
       "pm": {
-        "title": "Gestion de projet :",
-        "desc": "Priorisation des tâches, travail collaboratif et résolution méthodique de problèmes."
+        "title": "Project management experience:",
+        "desc": "Task prioritization, teamwork, and collaborative problem-solving."
       },
       "skills": {
-        "title": "Compétences techniques acquises :",
-        "desc": "Gestion de bases de données, développement d'APIs, rédaction documentaire, gestion de projet, travail en équipe."
+        "title": "Technical skills acquired:",
+        "desc": "Database management, API development, documentation writing, project management, and teamwork."
       },
       "tools": {
-        "title": "Outils & langages utilisés :",
+        "title": "Tools & languages used:",
         "desc": "DBeaver, Software AG Designer, Postman, MANTIS, WinSCP, GitHub, Firebase, Angular, TypeScript."
       },
-      "full_report": "Consulter mon rapport de stage complet"
+      "full_report": "Read my full internship report"
     },
     "carrefour": {
-      "title": "Employé polyvalent chez Carrefour Contact (Ressons-sur-Matz, juillet - août 2022)",
-      "team": "Intégration d'une équipe commerciale",
-      "autonomy": "Travail en autonomie",
-      "initiative": "Prise d'initiative"
+      "title": "Versatile Employee at Carrefour Contact in Ressons-sur-Matz (July - August 2022)",
+      "team": "Team integration",
+      "autonomy": "Independent work",
+      "initiative": "Taking initiative"
     }
   },
   "skills": {
     "qualities": {
-      "title": "Savoir-être / Soft Skills",
-      "organized": "Organisé",
-      "attentive": "Attentif",
-      "curious": "Curieux",
-      "autonomous": "Autonome"
+      "title": "Soft Skills",
+      "organized": "Organized",
+      "attentive": "Attentive",
+      "curious": "Curious",
+      "autonomous": "Autonomous"
     },
-    "title": "Compétences / Savoir-faire",
-    "language": "Langues :",
-    "language_value": "Français (langue maternelle), anglais (niveau C1, TOEIC 2025)",
-    "programming": "Langages de programmation :",
+    "title": "Skills",
+    "language": "Languages:",
+    "language_value": "French (native), English (C1 level, TOEIC 2025)",
+    "programming": "Programming languages:",
     "programming_value": "Java, JavaScript, TypeScript, Python, C, Kotlin, OCaml",
-    "frontend": "Développement front-end :",
+    "frontend": "Front-end development:",
     "frontend_value": "HTML, CSS, React, Redux, Angular, Tailwind CSS, Bootstrap, Vite",
-    "backend": "Développement back-end :",
+    "backend": "Back-end development:",
     "backend_value": "Spring Boot, Spring Security, JPA/Hibernate, Java EE (Servlet, JSP), Node.js, Socket.IO",
-    "tools": "Environnements de développement (IDE) :",
+    "tools": "IDEs & Development tools:",
     "tools_value": "Software AG Designer, Eclipse, IntelliJ, VS Code",
-    "sql": "Bases de données relationnelles (SQL) :",
+    "sql": "SQL databases:",
     "sql_value": "PostgreSQL, H2, DBeaver",
-    "nosql": "Bases de données NoSQL :",
+    "nosql": "NoSQL databases:",
     "nosql_value": "MongoDB, Redis, Cassandra, Firebase",
-    "api": "API et intégration :",
+    "api": "APIs and integration:",
     "api_value": "REST, SOAP, JWT, webMethods, Postman, Bruno",
-    "formal": "Programmation fonctionnelle et preuve formelle :",
-    "formal_value": "OCaml, Rocq (anciennement Coq)",
-    "games": "Développement de jeux vidéo :",
-    "games_value": "Conception de moteurs de jeu, jeux multijoueurs en temps réel (Socket.IO), Godot",
-    "collab": "Outils collaboratifs :",
+    "formal": "Functional programming and formal proof:",
+    "formal_value": "OCaml, Rocq (formerly Coq)",
+    "games": "Video game development:",
+    "games_value": "Game engine design, real-time multiplayer games (Socket.IO), Godot",
+    "collab": "Collaborative tools:",
     "collab_value": "Git, GitLab, GitHub, Trello, Mantis",
-    "scrum": "Scrum :",
-    "scrum_value": "Scrum Master lors de deux projets agiles",
-    "ci": "CI/CD :",
-    "ci_value": "Intégration et déploiement continus avec GitLab CI/CD",
-    "quality": "Qualité logicielle :",
-    "quality_value": "Bonnes pratiques de développement et optimisation algorithmique",
-    "math": "Modélisation mathématique :",
-    "math_value": "Théorie des graphes, traitement d'image, traitement du signal, méthodes numériques, IA, visualisation de données",
-    "media": "Programmation multimédia :",
-    "media_value": "Traitement d'images 2D, filtrage spatial"
+    "scrum": "Scrum:",
+    "scrum_value": "Served as Scrum Master on two agile projects",
+    "ci": "CI/CD:",
+    "ci_value": "Continuous integration and deployment with GitLab CI/CD",
+    "quality": "Code quality:",
+    "quality_value": "Software quality standards and algorithmic optimization",
+    "math": "Mathematical modeling:",
+    "math_value": "Graph theory, image processing, signal processing, numerical methods, AI, data visualization",
+    "media": "Multimedia programming:",
+    "media_value": "2D image processing, spatial filtering"
   },
   "courses": {
     "ocaml_title": "OCaml",
-    "ocaml_desc": "Programmation fonctionnelle en OCaml à Polytech Grenoble : récursivité, types algébriques, filtrage par motif et fonctions d'ordre supérieur.",
+    "ocaml_desc": "Functional programming in OCaml at Polytech Grenoble: recursion, algebraic data types, pattern matching and higher-order functions.",
     "rocq_title": "Rocq",
-    "rocq_desc": "Initiation à la preuve formelle avec l'assistant de preuve Rocq (anciennement Coq) : spécifier un programme et démontrer formellement qu'il respecte sa spécification.",
-    "gameengine_title": "Moteurs de jeu",
-    "gameengine_desc": "Enseignement de développement de moteurs de jeu à Polytech Grenoble. Projet à six : un moteur de jeu 2D complet en Java, et un jeu créé avec ce moteur pour en démontrer les fonctionnalités.",
+    "rocq_desc": "Introduction to formal proof with the Rocq proof assistant (formerly Coq): specifying a program and formally proving that it meets its specification.",
+    "gameengine_title": "Game engines",
+    "gameengine_desc": "Game engine development course at Polytech Grenoble. Team project of six: a complete 2D game engine in Java, and a game built with it to demonstrate its features.",
     "springboot_title": "Spring Boot",
-    "springboot_desc": "Formation et projet pratique sur Spring Boot et Spring Security pour la conception du back-end d'une plateforme de prise de rendez-vous.",
-    "math_title": "Modélisation mathématique",
-    "math_desc": "Approfondissement des concepts mathématiques appliqués à l'informatique : formalisation, algorithmes sous-jacents et résolutions de problèmes.",
+    "springboot_desc": "Training and practical project focused on Spring Boot and Spring Security for designing the backend of an appointment scheduling platform.",
+    "math_title": "Mathematical Modeling",
+    "math_desc": "In-depth course covering application domains using formalization techniques, algorithmic principles, and applied mathematical concepts.",
     "nosql_title": "MongoDB, Redis, Cassandra",
-    "nosql_desc": "Formation sur les bases de données NoSQL. Découverte de MongoDB, Redis et Cassandra dans le cadre de architectures distribuées et à forte scalabilité.",
+    "nosql_desc": "Training on NoSQL databases. Introduction to MongoDB, Redis, and Cassandra for distributed data handling and horizontal scalability.",
     "react_title": "React",
-    "react_desc": "Développement d'une application front-end en React : consommation d'APIs, requêtes AJAX, formulaires, composants, Refs et Redux.",
-    "quality_title": "Qualité du code",
-    "quality_desc": "Sensibilisation aux métriques de qualité, à la complexité algorithmique et à l'aide à la décision (algorithmes gloutons, K-NN, classification bayésienne, arbres de décision).",
+    "react_desc": "Course and project focused on building React front-ends using REST APIs, AJAX requests, forms, components, refs, and Redux.",
+    "quality_title": "Code Quality",
+    "quality_desc": "Training on software quality, algorithmic performance, and decision support algorithms (Greedy algorithms, K-NN, Naive Bayes, Decision Trees).",
     "ci_title": "CI/CD",
-    "ci_desc": "Mise en place d'une chaîne d'intégration et de déploiement continus pour appréhender les standards de production en équipe informatique.",
+    "ci_desc": "Course designed to implement full software deployment pipelines to build essential skills for IT team workflows.",
     "postman_title": "Postman & Bruno",
-    "postman_desc": "Utilisation des outils Postman et Bruno pour la réalisation de tests d'intégration sur des APIs REST.",
-    "multimedia_title": "Programmation multimédia",
-    "multimedia_desc": "Initiation au traitement d'images 2D : histogrammes, convolutions, filtrage spatial et détection de contours.",
-    "tools_title": "Outils collaboratifs",
-    "tools_desc": "Pratique régulière d'outils de travail en équipe : GitLab, GitHub, Trello, Mantis, Microsoft Teams.",
+    "postman_desc": "Hands-on experience testing and validating API endpoints using Postman and Bruno.",
+    "multimedia_title": "Multimedia Programming",
+    "multimedia_desc": "Introduction to 2D image processing, histograms, convolution, spatial filtering, and edge detection algorithms.",
+    "tools_title": "Collaborative Tools",
+    "tools_desc": "Regular experience using team collaboration platforms including GitLab, GitHub, Trello, Mantis, and Microsoft Teams.",
     "softwareag_title": "Software AG Designer",
-    "softwareag_desc": "Prise en main de la suite d'intégration webMethods (Software AG) dédiée à l'architecture SOA, à l'EAI et au suivi des processus métiers.",
-    "toeic_title": "Certification TOEIC",
-    "toeic_desc": "Certification TOEIC niveau C1 (utilisateur expérimenté) : compréhension de textes complexes, saisie des nuances implicites et expression fluide."
+    "softwareag_desc": "WebMethods is an enterprise integration suite acquired by Software AG in 2007. Used for process optimization, SOA architecture implementation, IT modernization, and enterprise system integration.",
+    "toeic_title": "TOEIC Certification",
+    "toeic_desc": "TOEIC C1 certification (Advanced user): Ability to understand complex texts, grasp implicit meanings, and communicate fluently without hesitation."
   },
   "portfolio": {
     "advancedsearch": {
-      "toggle_show": "Afficher la recherche 🔽",
-      "toggle_hide": "Masquer la recherche 🔼",
-      "search_placeholder": "Rechercher un projet...",
-      "filter_from": "Du :",
-      "filter_to": "Au :",
-      "sort_button": "Trier",
-      "sort_asc": "du plus ancien au plus récent",
-      "sort_desc": "du plus récent au plus ancien",
-      "show": "Afficher",
-      "filter_all": "tous les projets",
-      "filter_inprogress": "les projets en cours",
-      "tag_all": "Tous",
-      "result_count": "{{count}} résultat{{plural}} trouvé{{plural}}",
-      "no_results": "Aucune réalisation ne correspond aux critères."
+      "toggle_show": "Show search 🔽",
+      "toggle_hide": "Hide search 🔼",
+      "search_placeholder": "Search for a project...",
+      "filter_from": "From:",
+      "filter_to": "To:",
+      "sort_button": "Sort",
+      "sort_asc": "From oldest to newest",
+      "sort_desc": "From newest to oldest",
+      "show": "Show",
+      "filter_all": "All projects",
+      "filter_inprogress": "In-progress projects",
+      "tag_all": "All",
+      "result_count": "{{count}} result{{plural}} found",
+      "no_results": "No projects match your search criteria."
     },
-    "period": "Période : ",
-    "in_progress": "En cours",
+    "period": "Period: ",
+    "in_progress": "In progress",
     "prog": {
       "python": {
-        "title": "Console Python",
-        "desc": "Cette page intègre une console Python exécutable."
+        "title": "Python Console",
+        "desc": "This page features an embedded Python console."
       }
     },
     "work": {
-      "page_title": "Mes travaux",
-      "page_subtitle": "Mes réalisations professionnelles",
-      "page_description": "Cette page regroupe l'ensemble des projets réalisés dans un cadre académique ou professionnel.",
-      "sae_explanation": "Une SAÉ (Situation d'Apprentissage et d'Évaluation) est un projet concret au cœur du programme du BUT, visant à valider des compétences professionnelles ciblées.",
+      "page_title": "My Work",
+      "page_subtitle": "My professional achievements",
+      "page_description": "This page gathers all projects I have worked on in a professional or academic environment.",
+      "sae_explanation": "An SAÉ (Situation d'Apprentissage et d'Évaluation) is a project-based learning module required in the French higher education system to build practical engineering competencies.",
       "saes": {
-        "linkText": "Voir le",
-        "link": "dépôt GitHub",
-        "skills": "Savoir-faire acquis",
-        "know_how": "Savoir-être acquis",
+        "linkText": "View the",
+        "link": "GitHub repository",
+        "skills": "Hard skills acquired",
+        "know_how": "Soft skills acquired",
         "morse_stm32": {
-          "title": "Jeu de morse sur carte Nucleo STM32",
-          "presentation": "Présentation du projet",
-          "presentationDescription": "Projet de fin de premier semestre, réalisé en binôme sur une carte Nucleo STM32. Nous avons programmé la carte en C pour qu'elle transmette un message en morse à la fois par le son et par la lumière, grâce au clignotement de ses LED.",
-          "modes": "Deux modes d'utilisation",
-          "mode1": "Mode traduction. ",
-          "mode1_text": "Le texte saisi dans un terminal est converti en morse par la carte.",
-          "mode2": "Mode jeu. ",
-          "mode2_text": "La carte émet un code morse. Le joueur doit le comprendre puis saisir sa traduction dans le terminal.",
-          "demo": "Vidéo de démonstration",
-          "skill1": "Programmation embarquée en C sur microcontrôleur STM32",
-          "skill2": "Pilotage de sorties lumineuses et sonores (LED et son)",
-          "skill3": "Échange de texte entre la carte et un terminal",
-          "skill4": "Travail en binôme"
+          "title": "Morse code game on an STM32 Nucleo board",
+          "presentation": "Project overview",
+          "presentationDescription": "End-of-semester project carried out in pairs on an STM32 Nucleo board. We programmed the board in C to send a Morse code message with both sound and light, by blinking its LEDs.",
+          "modes": "Two modes",
+          "mode1": "Translation mode. ",
+          "mode1_text": "Text typed in a terminal is converted to Morse code by the board.",
+          "mode2": "Game mode. ",
+          "mode2_text": "The board plays a Morse code message. The player has to understand it, then type its translation in the terminal.",
+          "demo": "Demo video",
+          "skill1": "Embedded programming in C on an STM32 microcontroller",
+          "skill2": "Driving light and sound outputs (LEDs and sound)",
+          "skill3": "Exchanging text between the board and a terminal",
+          "skill4": "Pair work"
         },
         "memory_allocator": {
-          "title": "Recréation d'un allocateur mémoire en C",
-          "presentation": "Présentation du projet",
-          "presentationDescription": "Projet de fin de premier semestre, mené en parallèle du jeu de morse sur carte STM32. L'objectif était de recréer en C un allocateur mémoire, sur le modèle des fonctions malloc et free de la bibliothèque standard.",
-          "skill1": "Langage C",
-          "skill2": "Gestion manuelle de la mémoire et manipulation de pointeurs",
-          "skill3": "Compréhension du fonctionnement interne de l'allocation dynamique"
+          "title": "Recreating a memory allocator in C",
+          "presentation": "Project overview",
+          "presentationDescription": "End-of-semester project, carried out alongside the Morse code game on the STM32 board. The goal was to recreate a memory allocator in C, modelled on the malloc and free functions of the standard library.",
+          "skill1": "C language",
+          "skill2": "Manual memory management and pointer handling",
+          "skill3": "Understanding how dynamic allocation works internally"
         },
         "2d_game_engine": {
-          "title": "Moteur de jeu 2D",
-          "presentation": "Conception et développement d'un moteur de jeu 2D en Java",
-          "presentationDescription": "Développement du moteur, suivi de la création de deux jeux pour le tester, sur une durée totale de quatre semaines.",
-          "section": "Projet en équipe (6 membres)",
-          "section_text": "Travail d'équipe, répartition des tâches, utilisation d'outils de collaboration et gestion de versions avec Git.",
-          "skill1": "Initiation au développement de moteurs de jeu et compréhension approfondie de leur fonctionnement.",
-          "skill2": "Utilisation imposée du langage Java ; conception libre du moteur, permettant de prendre des décisions en matière d'architecture logicielle.",
-          "skill3": "Collaboration au sein d'une équipe de six personnes.",
-          "alt1": "Capture d'écran du premier jeu développé avec ce moteur : un clone de Pac-Man."
+          "title": "2D Game Engine",
+          "presentation": "Design and development of a 2D game engine in Java",
+          "presentationDescription": "Development of the engine followed by two games to test it, over a total period of four weeks.",
+          "section": "Team Project (6 Members)",
+          "section_text": "Teamwork, task distribution, collaboration tools, and version control using Git.",
+          "skill1": "Introduction to game engine development and in-depth understanding of how game engines work.",
+          "skill2": "Java was mandatory, but the engine's implementation was open-ended, allowing for software architecture decisions.",
+          "skill3": "Collaboration within a six-person team.",
+          "alt1": "Screenshot of the first game developed using the engine: a Pac-Man clone."
         },
         "mnia-env": {
-          "title": "Projet MNIA (Méthodes Numériques appliquées à l'IA)",
-          "presentation": "Conception d'un environnement d'apprentissage",
-          "presentationDescription": "Développement d'un environnement simulé pour un agent d'apprentissage par renforcement (RL).",
-          "section": "Conception d'IA RL",
-          "section_text": "Implémentation d'une IA simple pour valider le fonctionnement de l'environnement.",
-          "skill1": "Introduction à l'apprentissage par renforcement (Reinforcement Learning)",
-          "skill2": "Compréhension approfondie des architectures d'IA",
-          "skill3": "Autonomie dans le choix stack/langage (Java retenu) ; conception intégrale de la structure logicielle.",
-          "alt1": "Sortie console de l'apprentissage par renforcement, avec les états du drone (position, batterie, zones visitées) et la valeur de chaque action"
+          "title": "MNIA Project (Numerical Methods Applied to AI)",
+          "presentation": "Designing a Learning Environment",
+          "presentationDescription": "Developing a custom environment for a Reinforcement Learning (RL) agent.",
+          "section": "Designing an RL Agent",
+          "section_text": "Building a basic RL model to benchmark the environment.",
+          "skill1": "Introduction to Reinforcement Learning",
+          "skill2": "Deeper understanding of AI concepts",
+          "skill3": "Full autonomy in language selection (Java selected); designed code architecture from scratch.",
+          "alt1": "Console output of the reinforcement learning run, with the drone states (position, battery, visited zones) and the value of each action"
         },
         "pagil1": {
-          "title": "Jeu en console & Méthodologie Agile SCRUM",
-          "title1": "Développement d'un jeu en mode console",
-          "text1": "Réalisation d'un jeu sur une courte période en suivant la méthode Scrum. Les équipes mixées aléatoirement ont permis de développer l'adaptabilité et la communication.",
-          "alt1": "Dinosaure en pixel art affiché dans le terminal",
-          "title2": "Rôle de Scrum Master & Suivi Agile",
-          "text2": "Prise en charge du rôle de Scrum Master : animation des réunions, mise à jour du kanban et suivi via graphes de Burn-Up et Burn-Down.",
-          "alt2": "Tableau Scrum avec des post-it (à faire, en cours, tests)",
-          "know_how1": "Pratique des méthodes agiles (Scrum)",
-          "know_how2": "Intégration rapide au sein d'une équipe",
-          "know_how3": "Communication interpersonnelle en projet"
+          "title": "Terminal Game Development using Agile SCRUM",
+          "title1": "Console Game Development",
+          "text1": "Built a console game within a few days under Agile Scrum. Teams were assigned randomly across the entire cohort, providing valuable experience in collaborating with new team members.",
+          "alt1": "Pixel-art dinosaur displayed in the terminal",
+          "title2": "Scrum Master Role & Agile Tracking",
+          "text2": "Served as Scrum Master, managing User Stories, maintaining the task board, and producing Burn-Up and Burn-Down charts to track sprint progress.",
+          "alt2": "Scrum board with sticky notes (to do, in progress, testing)",
+          "know_how1": "Agile Scrum practices",
+          "know_how2": "Team integration",
+          "know_how3": "Team communication & collaboration"
         },
         "pagil2": {
-          "title": "Application Full-Stack (CodeSwipe)",
-          "presentation": "Développement de CodeSwipe",
-          "presentationDescription": "Conception agile d'une application parodique basée sur le principe de Tinder, adaptée à l'évaluation de fragments de code source.",
-          "role": "Scrum Master & Gestion des livrables",
-          "roleDescription": "Rotation sur le rôle de Scrum Master : suivi des tickets, analyse de l'avancement et rigueur accrue dans la gestion des branches Git.",
-          "know_how1": "Méthodologie Scrum",
-          "know_how2": "Travail en équipe",
-          "know_how3": "Collaboration et communication",
-          "alt1": "Page de connexion de l'application web CodeSwipe",
-          "alt2": "Tableaux Scrum couverts de post-it dans la salle de projet"
+          "title": "Full-Stack Web Application (CodeSwipe)",
+          "presentation": "Developing CodeSwipe",
+          "presentationDescription": "Developed a full-stack Web application in a fast-paced Agile sprint. CodeSwipe is a satirical Tinder clone where users swipe on code snippets instead of profiles.",
+          "role": "Scrum Master & Ticket Management",
+          "roleDescription": "Rotated into the Scrum Master role, overseeing project progress, burn-up tracking, Git branch discipline, and ticket workflows.",
+          "know_how1": "Agile Scrum methodology",
+          "know_how2": "Team integration",
+          "know_how3": "Collaborative development",
+          "alt1": "Sign-in page of the CodeSwipe web application",
+          "alt2": "Scrum boards covered in sticky notes in the project room"
         },
         "internship1": {
-          "title": "Stage Intégrateur SOA webMethods chez E-Mothep",
-          "text": "Voir les réalisations effectuées pendant le stage"
+          "title": "SOA webMethods Integrator Internship at E-Mothep",
+          "text": "View my achievements during this internship"
         },
         "internship2": {
-          "title": "Stage Intégrateur SOA webMethods chez E-Mothep",
-          "text": "Voir les réalisations effectuées pendant le stage"
+          "title": "SOA webMethods Integrator Internship at E-Mothep",
+          "text": "View my achievements during this internship"
         },
         "sae103": {
-          "title": "Configuration de services réseau & postes de travail",
-          "presentation": "Déploiement d'environnements",
-          "presentationDescription": "Initiation aux concepts de réseaux informatiques (SAÉ 1.03) et à l'administration réseau d'entreprise accompagnée de documentation technique en Markdown/AsciiDoc (SAÉ 2.03).",
-          "machine_install": "Recherches en autonomie",
-          "machine_install_text": "Installation de machines virtuelles (manuelle et via scripts d'automatisation) afin de renforcer l'autonomie dans la lecture de documentations techniques.",
-          "skill1": "Administration de machines virtuelles",
-          "skill2": "Configuration de postes et de réseaux collaboratifs",
-          "skill3": "Recherche documentaire technique",
-          "skill4": "Utilisation de langages de balisage léger (Markdown, AsciiDoc)",
-          "alt1": "Configuration d'une machine virtuelle dans VirtualBox"
+          "title": "Network Services & Workstation Setup",
+          "presentation": "Setting Up Workstations & Environments",
+          "presentationDescription": "SAÉ 1.03 introduced foundational networking concepts, while SAÉ 2.03 focused on corporate network configuration and technical documentation using Markdown and AsciiDoc.",
+          "machine_install": "Autonomous Technical Research",
+          "machine_install_text": "Configured virtual machines manually and via automated scripts, enhancing problem-solving and documentation analysis skills.",
+          "skill1": "Virtual Machine management",
+          "skill2": "Workstation & collaborative network configuration",
+          "skill3": "Technical documentation research",
+          "skill4": "Lightweight markup languages (Markdown, AsciiDoc)",
+          "alt1": "Virtual machine configuration in VirtualBox"
         },
         "sae105": {
-          "title": "Conception web pour une présentation d'entreprise",
-          "presentation": "Intégration HTML5 & CSS3",
-          "presentationDescription": "Analyse du besoin d'une entreprise souhaitant promouvoir le covoiturage d'entreprise, suivie du maquettage et du développement du site.",
-          "wordpress": "Maquettage WordPress & Intégration",
-          "wordpress_text": "Conception d'un prototype sur WordPress pour valider l'ergonomie, puis intégration sur mesure en HTML/CSS dans le respect strict de la charte graphique.",
-          "skill1": "HTML5 et CSS3",
-          "skill2": "Respect d'une charte graphique d'entreprise",
-          "skill3": "Analyse des besoins et proposition de solutions",
-          "alt1": "Page de connexion et d'inscription du site NexyWays"
+          "title": "Corporate Website Design & Development",
+          "presentation": "Structuring & Styling with HTML/CSS",
+          "presentationDescription": "Analyzed corporate requirements for an employee carpooling platform. Designed initial mockups and translated them into a functional website.",
+          "wordpress": "WordPress Mockups",
+          "wordpress_text": "Created WordPress prototypes to refine layout ideas before coding the production version in vanilla HTML/CSS while adhering strictly to design guidelines.",
+          "skill1": "HTML5 & CSS3",
+          "skill2": "Brand guideline compliance",
+          "skill3": "Requirement analysis & problem-solving",
+          "alt1": "Sign-in and registration page of the NexyWays website"
         },
         "sae202": {
-          "title": "Application d'échanges scolaires (Java / JavaFX)",
-          "presentation": "Développement logiciel orienté objet",
-          "presentationDescription": "Application de gestion d'échanges internationaux. Calcule le taux d'affinité entre étudiants à l'aide d'algorithmes de graphes (Dijkstra) pour constituer les binômes optimaux.",
-          "interface": "Interface Graphique JavaFX",
-          "interface_description": "Évolution de l'application initiale (console) vers une interface graphique ergonomique conçue avec JavaFX.",
-          "skill1": "Java et JavaFX",
-          "skill2": "Algorithmes d'optimisation et théorie des graphes",
-          "skill3": "Conception d'interfaces utilisateurs (IHM)",
-          "alt1": "Code Java construisant le graphe de compatibilité entre les adolescents",
-          "alt2": "Interface JavaFX de l'application d'échanges scolaires listant les élèves"
+          "title": "Student Exchange Application (Java / JavaFX)",
+          "presentation": "Interactive Desktop Application Development",
+          "presentationDescription": "Built an application to manage international student exchanges, matching candidates based on affinity metrics computed via graph algorithms (Dijkstra).",
+          "interface": "JavaFX GUI Implementation",
+          "interface_description": "Migrated an initial CLI prototype into a modern JavaFX graphical user interface to enhance usability.",
+          "skill1": "Java & JavaFX",
+          "skill2": "Graph algorithms & matching optimization",
+          "skill3": "UX/UI design principles",
+          "alt1": "Java code building the compatibility graph between the teenagers",
+          "alt2": "JavaFX interface of the school exchange application listing the students"
         },
         "sae207": {
-          "title": "Conception de base de données & ventilation de données",
-          "presentation": "Traitement de volumes de données",
-          "presentationDescription": "Extraction, restructuration et ventilation d'un jeu de données volumineux vers un schéma relationnel propre.",
-          "postgresql": "Stockage et requêtage (PostgreSQL / Access)",
-          "postgresql_text": "Création des tables et écriture de requêtes SQL complexes pour répondre aux besoins d'analyse métiers.",
+          "title": "Database Design & Data Normalization",
+          "presentation": "Large-Scale Data Handling",
+          "presentationDescription": "Extracted, structured, and normalized raw data from large files into relational database schemas.",
+          "postgresql": "Querying with PostgreSQL & Access",
+          "postgresql_text": "Built tables and wrote complex SQL queries in PostgreSQL and MS Access to extract business insights.",
           "skill1": "SQL, PostgreSQL, Access, WordPress",
-          "skill2": "Ventilation et structuration de données volumineuses",
-          "skill3": "Formulation de requêtes analytiques",
-          "alt1": "Extrait du jeu de données CSV des athlètes olympiques",
-          "alt2": "Script SQL important les données dans PostgreSQL"
+          "skill2": "Big data handling & normalization",
+          "skill3": "Data analysis & query optimization",
+          "alt1": "Extract of the Olympic athletes CSV dataset",
+          "alt2": "SQL script importing the data into PostgreSQL"
         },
         "sae213": {
-          "title": "Projet Escape Game",
-          "presentation": "Conception d'un Escape Game virtuel",
-          "presentationDescription": "Projet axé sur le travail d'équipe et la gestion de projet via des outils collaboratifs (Genially, Trello).",
-          "text1": "Organisation de réunions de suivi régulières, rédaction de comptes-rendus et entraide sur la résolution des points bloquants.",
-          "text2": "Déploiement de Gitea pour centraliser les versions du projet et rédaction du rapport final en syntaxe Markdown.",
-          "skill1": "Organisation et travail d'équipe",
-          "skill2": "Maîtrise d'outils collaboratifs (Git, Trello)",
-          "skill3": "Conception créative d'énigmes",
-          "escapeGameLink": "Tester l'escape game !",
-          "alt1": "Tableau Trello utilisé pour organiser le projet d'escape game",
-          "alt2": "Écran d'accueil de l'escape game « Mystères et disparitions à la rentrée de l'IUT ! »"
+          "title": "Interactive Escape Game Project",
+          "presentation": "Escape Game Development",
+          "presentationDescription": "Focused on team collaboration using tools like Genially and Trello to coordinate puzzle creation and project tracking.",
+          "text1": "Organized regular team meetings, drafted meeting minutes, and tracked individual task progression to ensure aligned goals.",
+          "text2": "Configured a self-hosted Gitea instance for source control and documented overall engineering processes using Markdown.",
+          "skill1": "Teamwork & project coordination",
+          "skill2": "Collaborative platforms (Git, Trello)",
+          "skill3": "Puzzle design & creative problem solving",
+          "escapeGameLink": "Try the escape game!",
+          "alt1": "Trello board used to organise the escape game project",
+          "alt2": "Title screen of the escape game \"Mystères et disparitions à la rentrée de l'IUT !\""
         },
         "sae302": {
-          "title": "Jeu MonsterHunt (JavaFX)",
-          "presentation": "Conception applicative",
-          "presentationDescription": "Développement complet du jeu MonsterHunt (Monstre vs Chasseur) sur la base de règles métiers et de maquettes fonctionnelles.",
-          "testing": "Qualité & Tests unitaires",
-          "testingDescription": "Mise en place d'une couverture de tests rigoureuse et rédaction d'une documentation technique claire.",
-          "skill1": "Java et JavaFX",
-          "skill2": "Implémentation de règles de jeu complexes",
-          "skill3": "Tests unitaires et documentation",
-          "skill4": "Utilisation de patrons de conception (Design Patterns)",
-          "alt1": "Le jeu Monster Hunt lancé à côté de son code Java dans Eclipse",
-          "alt2": "Tests unitaires JUnit du labyrinthe de Monster Hunt"
+          "title": "MonsterHunt Game (JavaFX)",
+          "presentation": "Designing MonsterHunt",
+          "presentationDescription": "Designed a two-player turn-based game (Monster vs. Hunter) from baseline gameplay rules and UI wireframes.",
+          "testing": "Testing & Documentation",
+          "testingDescription": "Emphasized unit testing coverage, architectural design patterns, and clear code documentation.",
+          "skill1": "Java & JavaFX",
+          "skill2": "Game mechanics implementation",
+          "skill3": "Unit testing & technical documentation",
+          "skill4": "Software design patterns",
+          "alt1": "The Monster Hunt game running next to its Java code in Eclipse",
+          "alt2": "JUnit unit tests of the Monster Hunt maze"
         },
         "sae401": {
-          "title": "Développement d'une API REST",
-          "presentation": "Architecture logicielle",
-          "presentationDescription": "Conception et réalisation du backend d'un site de pizzeria ('Pizzeria Mazzorello') selon l'architecture REST.",
-          "ingredients_table": "Ingrédients : ",
-          "ingredients_table_values": "id, nom, prix",
-          "pizza_table": "Pizzas : ",
-          "pizza_table_value": "id, nom, type_pate, ingredients, prix_de_base",
-          "orders_table": "Commandes : ",
-          "orders_table_value": "id, client, date",
-          "security": "Sécurité & Authentification",
-          "security_description": "Mise en place des mécanismes de sécurité par API Token et JSON Web Token (JWT).",
-          "skill1": "Architecture REST : ",
-          "skill1_text": "Montée en compétences sur les bonnes pratiques de conception d'APIs RESTful.",
-          "skill2": "PostgreSQL : ",
-          "skill2_text": "Modélisation et intégration de la base de données relationnelle.",
-          "know_how1": "Autonomie : ",
-          "know_how1_text": "Réalisation du projet individuellement avec une gestion autonome des priorités.",
-          "know_how2": "Gestion des délais : ",
-          "know_how2_text": "Respect strict des livrables et du cahier des charges dans un temps imparti.",
-          "alt1": "Documentation de l'API REST de la pizzeria : exemples de requêtes cURL et codes de retour HTTP",
-          "alt2": "Schéma du processus d'authentification JWT : le client envoie ses identifiants et reçoit un jeton"
+          "title": "RESTful API Development",
+          "presentation": "System Architecture",
+          "presentationDescription": "Designed and implemented a backend REST API for a pizzeria application ('Pizzeria Mazzorello').",
+          "ingredients_table": "Ingredients:",
+          "ingredients_table_values": "id, name, price",
+          "pizza_table": "Pizzas:",
+          "pizza_table_value": "id, name, dough_type, ingredients, base_price",
+          "orders_table": "Orders:",
+          "orders_table_value": "id, customer, date",
+          "security": "Authentication & Security",
+          "security_description": "Integrated authentication mechanisms including API Tokens and JSON Web Tokens (JWT).",
+          "skill1": "REST Architecture:",
+          "skill1_text": "Gained strong hands-on experience designing RESTful webservices.",
+          "skill2": "PostgreSQL:",
+          "skill2_text": "Designed and connected a relational PostgreSQL database.",
+          "know_how1": "Autonomy:",
+          "know_how1_text": "Executed the full project individually, demonstrating strong self-management.",
+          "know_how2": "Deadline Adherence:",
+          "know_how2_text": "Delivered a fully compliant application within tight timeline constraints.",
+          "alt1": "Pizzeria REST API documentation: example cURL requests with their HTTP status codes",
+          "alt2": "Diagram of the JWT authentication process: the client sends its credentials and receives a token"
         },
         "sae402": {
-          "title": "Développement d'une application multijoueur complexe",
-          "presentation": "Game Design & Conception",
-          "presentationDescription": "Élaboration du concept, de l'univers et des fonctionnalités d'une application répondant aux exigences du cahier des charges.",
-          "multiplayer": "Multijoueur temps réel (Node.js / Socket.io)",
-          "multiplayer_description": "Mise en place d'une architecture client-serveur événementielle via Socket.io, gérant plusieurs parties simultanées en salons (rooms).",
-          "skill1": "JavaScript moderne (ES6+) : ",
-          "skill1_text": "Pratique approfondie de JavaScript côté client et serveur.",
-          "skill2": "Node.js & Socket.io : ",
-          "skill2_text": "Gestion de la communication bidirectionnelle en temps réel.",
-          "skill3": "Tooling JS (Babel, Prettier) : ",
-          "skill3_text": "Gestion de dépendances et structuration du projet via npm.",
-          "skill4": "HTML5 Canvas : ",
-          "skill4_text": "Rendu graphique dynamique 2D sur canevas.",
-          "know_how1": "Travail d'équipe & Adaptabilité : ",
-          "know_how1_text": "Projet mené en binôme au lieu d'un trinôme initial, relevé avec succès sans réduction du périmètre.",
-          "know_how2": "Collaboration : ",
-          "know_how2_text": "Excellente répartition du travail permettant la livraison des exigences principales et bonus.",
-          "know_how3": "Rigueur sur Git : ",
-          "know_how3_text": "Suivi rigoureux des règles de commits, des jalons (milestones) et des tickets sur GitLab.",
-          "alt1": "Première version du jeu : des carrés qui se déplacent dans un canvas HTML",
-          "alt2": "Version finale : menu de connexion pour créer ou rejoindre une partie multijoueur"
+          "title": "Complex Real-Time Multiplayer Application",
+          "presentation": "Gameplay & Architecture Concept",
+          "presentationDescription": "Engineered a custom multiplayer application meeting core functional requirements specified in a detailed project brief.",
+          "multiplayer": "Real-time Multiplayer with Node.js & Socket.io",
+          "multiplayer_description": "Implemented client-server synchronization using Socket.io, supporting multiple concurrent game instances using room-based routing.",
+          "skill1": "Modern JavaScript (ES6+):",
+          "skill1_text": "Deepened JS skills through building complex front/back client logic.",
+          "skill2": "Node.js & Socket.io:",
+          "skill2_text": "Built scalable websocket events for real-time game state synchronization.",
+          "skill3": "Tooling (Babel, Prettier):",
+          "skill3_text": "Managed build chains and package dependencies via npm/package.json.",
+          "skill4": "HTML5 Canvas:",
+          "skill4_text": "Rendered 2D graphics and sprites dynamically on canvas elements.",
+          "know_how1": "Adaptability:",
+          "know_how1_text": "Completed the project in a pair instead of a group of three, meeting deadlines without scope reduction.",
+          "know_how2": "Work Distribution:",
+          "know_how2_text": "Maintained structured task allocation to deliver both core and stretch features.",
+          "know_how3": "Git Hygiene & Project Management:",
+          "know_how3_text": "Practiced clean commit conventions, milestone tracking, and issue management in GitLab.",
+          "alt1": "First version of the game: squares moving in an HTML canvas",
+          "alt2": "Final version: login menu to create or join a multiplayer game"
         },
         "sae501": {
-          "title": "Émulateur RISC-V en C",
-          "presentation": "Programmation Bas Niveau",
-          "presentationDescription": "Conception d'un émulateur de processeur basé sur l'architecture matérielle RISC-V.",
-          "programming": "Développement système en langage C",
-          "programmingDescription": "Modélisation des registres, de la mémoire vive et de l'unité arithmétique et logique (UAL) afin d'exécuter des instructions assembleur de manière virtuelle.",
-          "skill1": "Langage C",
-          "skill2": "Apprentissage d'un langage système",
-          "skill3": "Compréhension de l'architecture des processeurs",
-          "skill4": "Rigueur d'implémentation face à une spécification matérielle stricte",
-          "alt1": "Formats d'encodage des instructions RISC-V (types R, I, S et U)",
-          "alt2": "Code C de l'émulateur exécutant une instruction de chargement RISC-V"
+          "title": "RISC-V Hardware Emulator in C",
+          "presentation": "Low-Level Systems Programming",
+          "presentationDescription": "Developed a low-level computer emulator modeling a RISC-V processor architecture.",
+          "programming": "C Language Systems Programming",
+          "programmingDescription": "Simulated hardware registers, ALU operations, and memory instruction execution cycles through structured low-level C programming.",
+          "skill1": "C Programming Language",
+          "skill2": "Systems-level language acquisition",
+          "skill3": "Computer architecture & CPU mechanics",
+          "skill4": "Strict adherence to hardware specifications",
+          "alt1": "RISC-V instruction encoding formats (R, I, S and U types)",
+          "alt2": "C code of the emulator executing a RISC-V load instruction"
         },
         "sae509": {
-          "title": "Développement Web Backend (Spring)",
-          "presentation": "Présentation du projet",
-          "presentationDescription": "Réalisation d'une application web de gestion de rendez-vous multi-utilisateurs.",
-          "spring_framework": "Écosystème Spring",
-          "spring_description": "Exploitation de Spring Boot et de Spring Security pour fournir une architecture sécurisée avec contrôle d'accès basé sur des rôles (User / Admin).",
-          "skill1": "Framework Spring",
+          "title": "Backend Web Development (Spring)",
+          "presentation": "Project Overview",
+          "presentationDescription": "Built a multi-user appointment management platform using Java backend frameworks.",
+          "spring_framework": "Spring Framework & Ecosystem",
+          "spring_description": "Used Spring Boot and Spring Security to build a secure enterprise application featuring Role-Based Access Control (RBAC) for User and Admin roles.",
+          "skill1": "Spring Framework",
           "skill2": "JPA / Hibernate",
           "skill3": "Spring Security",
           "skill4": "Lombok",
-          "alt1": "Page de profil de l'application web OlympicSwim",
-          "alt2": "Calendrier de réservation de l'application web OlympicSwim"
+          "alt1": "Profile page of the OlympicSwim web application",
+          "alt2": "Booking calendar of the OlympicSwim web application"
         }
       }
     },
     "passion": {
-      "page_title": "Ma passion",
-      "page_subtitle": "Mes réalisations personnelles",
-      "page_description": "La programmation est ma passion principale. Je consacre une partie de mon temps libre à créer des projets personnels, notamment des jeux vidéo.",
+      "page_title": "My Passions",
+      "page_subtitle": "Personal projects",
+      "page_description": "Programming is my primary passion. In my spare time, I enjoy building personal software projects and indie games.",
       "other_activities": {
-        "title": "Autres activités",
-        "programming": "Projets de programmation personnels",
-        "member_of_board_game_club": "Membre d'un club de jeux de société et de plateau",
-        "solving_riddles": "Résolution de casse-têtes et d'énigmes",
+        "title": "Other Interests",
+        "programming": "Hobby Programming",
+        "member_of_board_game_club": "Board Games Club Member",
+        "solving_riddles": "Puzzles & Logic Games",
         "escape_games": "Escape Games",
-        "news_monitoring": "Veille technologique",
-        "reading": "Lecture de romans de Fantasy"
+        "news_monitoring": "Tech News & Monitoring",
+        "reading": "Fantasy Novels"
       },
       "projects": {
         "first3dplatformer": {
-          "title": "Création de mon premier jeu 3D : un jeu de plateforme !",
-          "learn_godot_title": "Apprentissage du moteur Godot",
-          "learn_godot_text": "Projet initié pour prendre en main le moteur Godot et la 3D. Prise en main progressive : création du contrôleur joueur puis intégration de mécaniques de plateforme.",
-          "gameplay_elements_title": "Systèmes de jeu",
-          "gameplay_elements_text": "Développement d'interfaces (menus de pause/options) et intégration d'éléments dynamiques (plateformes mobiles, ascenseurs, objets à collecter).",
-          "skills_title": "Compétences acquises",
+          "title": "Creating My First 3D Game: A Platformer!",
+          "learn_godot_title": "Learning Godot Engine",
+          "learn_godot_text": "Started this project to learn Godot and 3D game development, beginning with basic character controller physics before expanding into a full platformer.",
+          "gameplay_elements_title": "Gameplay Systems",
+          "gameplay_elements_text": "Implemented game loop elements including pause menus, settings, moving platforms, elevators, and level collectibles.",
+          "skills_title": "Skills Acquired",
           "skills_list": {
             "godot": "Godot & GDScript",
-            "physics": "Physique 3D",
-            "game_design": "Game Design 3D",
-            "mesh_creation": "Création de maillages 3D et textures"
+            "physics": "3D Physics Engine",
+            "game_design": "3D Game Design",
+            "mesh_creation": "3D Texturing & Meshes"
           },
-          "img_alt": "Niveau du jeu de plateforme 3D réalisé avec Godot"
+          "img_alt": "Level of the 3D platformer made with Godot"
         },
         "firstgamejam": {
-          "title": "Ma première Game Jam !",
-          "title1": "Publication sur Itch.io",
-          "text1": "Participation à la 1-BIT JAM #4 sur Itch.io. Réalisation d'un projet complet classé 114ème sur 338 participants.",
-          "alt1": "Aperçu du jeu de tir en 1 bit réalisé pendant la game jam",
-          "title2": "1-BIT JAM #4",
-          "text2": "Contrainte de la jam : palette limitée à deux couleurs. Développement de 'TheLegendOfKnardWizight', un jeu de tir 2D type Tower Defense.",
-          "play_link": "Jouer au jeu !",
-          "alt2": "Résultats de la game jam : 1er dans la catégorie « Is the graphics 1 bit? »",
-          "skills_title": "Compétences acquises",
+          "title": "My First Game Jam!",
+          "title1": "Publishing on Itch.io",
+          "text1": "Participated in the 1-BIT JAM #4 on Itch.io, finishing 114th out of 338 submissions.",
+          "alt1": "Gameplay of the 1-bit shooter made during the game jam",
+          "title2": "1-BIT JAM #4 Project",
+          "text2": "Designed 'TheLegendOfKnardWizight', a 2D tower defense shooter using a strict two-color palette constraint.",
+          "play_link": "Play the game!",
+          "alt2": "Game jam results: ranked #1 in the \"Is the graphics 1 bit?\" category",
+          "skills_title": "Skills Acquired",
           "skills_list": {
             "godot": "Godot & GDScript",
-            "physics": "Physique 2D",
-            "sprites": "Création de sprites 2D",
-            "time": "Prototypage sous contrainte de temps"
+            "physics": "2D Physics Engine",
+            "sprites": "2D Pixel Art & Sprites",
+            "time": "Rapid Prototyping & Time Management"
           }
         },
         "mazegenerator": {
-          "title": "Générateur de labyrinthes",
-          "title1": "Algorithmique",
-          "text1": "Étude et implémentation de plusieurs algorithmes de génération procédurale de labyrinthes.",
-          "alt1": "Labyrinthe généré par le programme Java",
-          "title2": "Rendu graphique",
-          "text2": "Passage d'un affichage texte en console à un rendu dynamique en JavaFX (réexploité dans la SAÉ 3.02).",
-          "skills_title": "Compétences acquises",
+          "title": "Maze Generation Algorithms",
+          "title1": "Algorithmic Exploration",
+          "text1": "Studied and implemented procedural maze generation algorithms in Java.",
+          "alt1": "Maze generated by the Java program",
+          "title2": "Graphical Rendering",
+          "text2": "Transitioned from CLI string outputs to a graphical UI in JavaFX, which served as a foundation for SAÉ 3.02.",
+          "skills_title": "Skills Acquired",
           "skills_list": {
-            "algo": "Algorithmes de génération procédurale",
-            "javafx": "Rendu JavaFX"
+            "algo": "Procedural Generation Algorithms",
+            "javafx": "JavaFX Rendering"
           }
         },
         "minigames": {
-          "title": "Jeux d'arcade (Pong & Casse-briques)",
-          "title1": "Classiques arcade",
-          "text1": "Développement de clones de Pong et de Casse-Briques, intégrant menus, gestion des scores et sauvegarde des meilleurs scores.",
-          "alt1": "Jeu de Pong réalisé en Java",
-          "title2": "Boucle de jeu",
-          "text2": "Assimilation du fonctionnement des boucles de jeu (Game Loop) et du rendu d'animation JavaFX.",
-          "alt2": "Jeu de casse-briques réalisé en Java",
-          "skills_title": "Compétences acquises",
+          "title": "Arcade Games (Pong & Breakout)",
+          "title1": "Classic Clones",
+          "text1": "Built clones of Pong and Breakout complete with menus, scoring systems, and high-score persistence.",
+          "alt1": "Pong game made in Java",
+          "title2": "Game Loops",
+          "text2": "Gained a solid understanding of frame update loops and JavaFX rendering timers.",
+          "alt2": "Brick breaker game made in Java",
+          "skills_title": "Skills Acquired",
           "skills_list": {
-            "timer": "AnimationTimer en JavaFX",
-            "gameloop": "Architecture de boucle de jeu"
+            "timer": "JavaFX AnimationTimer",
+            "gameloop": "Game Loop Architecture"
           }
         },
         "miscellaneous": {
-          "title": "Autres projets en cours",
+          "title": "Other Projects in Development",
           "list": [
-            "Clone de Flappy Bird",
-            "Clone de Wolfenstein 3D",
-            "Prototype Minecraft 3D",
-            "RPG textuel",
-            "Jeu de survie",
+            "Flappy Bird Clone",
+            "Wolfenstein 3D Clone",
+            "Minecraft Prototype",
+            "Text-Based RPG",
+            "Survival Game",
             "Dungeon Crawler",
-            "RPG 2D",
-            "Projets Shoot 'em up"
+            "2D RPG",
+            "Various Shoot 'em ups"
           ],
-          "text": "J'aime concevoir des interfaces ergonomiques et concrétiser de nouveaux concepts de jeu dès qu'une idée émerge."
+          "text": "I enjoy designing intuitive user experiences and experimenting with novel gameplay mechanics whenever inspiration strikes."
         },
         "matrices": {
-          "title": "Calculateur matriciel",
-          "text": "Développement d'une application web de calculs matriciels réalisée pour me former à la bibliothèque React.",
-          "link": "Voir la page"
+          "title": "Matrix Calculator",
+          "text": "Created a Web tool for linear algebra matrix calculations to practice React state management.",
+          "link": "View the application"
         },
         "textadventure": {
-          "title": "Jeu d'aventure textuelle",
-          "idea_title": "Une aventure à l'ancienne, dans le navigateur",
-          "idea_text": "Un jeu d'aventure textuelle médiéval fantastique jouable sur ce site, en français et en anglais. On écrit ce qu'on veut faire avec ses propres mots et l'histoire répond. Le jeu n'interdit jamais une action, il prévient, raconte l'échec ou laisse les conséquences arriver.",
-          "parser_title": "Comprendre le joueur",
-          "parser_text": "Un analyseur fait maison comprend des phrases libres comme « prends la clé et ouvre la porte », plusieurs commandes à la suite, les questions posées aux personnages, les fautes de frappe et les pronoms, dans les deux langues.",
-          "world_title": "Un monde vivant",
-          "world_text": "Le temps passe, la faim, la soif et la fatigue montent, les blessures saignent et guérissent, la lumière s'épuise et les personnages suivent leur propre emploi du temps. Tout est sauvegardé dans le navigateur.",
-          "scale_title": "Pensé pour grandir",
-          "scale_text": "Le moteur est conçu pour des régions comptant des milliers de lieux, de personnages et d'objets. Il reste rapide avec un demi-million d'entités, et chaque version est testée automatiquement par des dizaines de milliers de tours joués au hasard.",
-          "play_link": "Jouer au jeu",
-          "skills_title": "Compétences acquises",
+          "title": "Text Adventure Game",
+          "idea_title": "An old-school adventure, in the browser",
+          "idea_text": "A medieval fantasy text adventure playable on this site, in French and English. You type what you want to do in your own words and the story answers. The game never forbids an action, it warns you, describes the failure or lets the consequences follow.",
+          "parser_title": "Understanding the player",
+          "parser_text": "A home-made parser reads free sentences such as \"take the key and open the door\", several commands in a row, questions to the characters, typos and pronouns, in both languages.",
+          "world_title": "A living world",
+          "world_text": "Time passes, hunger, thirst and fatigue rise, wounds bleed and heal, light runs out and characters follow their own schedules. Everything is saved in the browser.",
+          "scale_title": "Built to grow",
+          "scale_text": "The engine is designed for regions with thousands of places, characters and items. It stays fast with half a million entities, and every version is tested automatically by tens of thousands of turns played at random.",
+          "play_link": "Play the game",
+          "skills_title": "Skills Acquired",
           "skills_list": {
-            "parser": "Analyse du langage naturel (français et anglais)",
-            "simulation": "Systèmes de jeu et simulation du monde",
-            "performance": "Performances à grande échelle (index et sauvegardes incrémentales)",
-            "a11y": "Accessibilité pour les lecteurs d'écran",
-            "i18n": "Internationalisation d'un moteur de texte qui gère la grammaire"
+            "parser": "Natural language parsing (French and English)",
+            "simulation": "Game systems and world simulation",
+            "performance": "Performance at scale (incremental indexes and saves)",
+            "a11y": "Accessibility for screen readers",
+            "i18n": "Internationalisation of a grammar-aware text engine"
           }
         },
         "onlinepong": {
-          "title": "Pong en ligne",
-          "modes_title": "En local, contre l'ordinateur ou en ligne",
-          "modes_text": "Un Pong jouable sur ce site, au clavier ou au toucher. Deux joueurs peuvent partager un clavier, affronter une IA de quatre niveaux, de débutante à invincible, ou rencontrer un autre joueur en ligne.",
-          "online_title": "Le jeu en ligne",
-          "online_text": "Le serveur Node.js du portfolio fait tourner la partie et chaque joueur n'envoie que sa propre raquette. Le jeu patiente pendant que le serveur gratuit se réveille, et gère le départ d'un joueur.",
-          "play_link": "Jouer à Pong",
-          "skills_title": "Compétences acquises",
+          "title": "Online Pong",
+          "modes_title": "Local, against the computer or online",
+          "modes_text": "A Pong playable on this site, with the keyboard or by touch. Two players can share a keyboard, face an AI of four levels, from beginner to invincible, or meet another player online.",
+          "online_title": "Online play",
+          "online_text": "The portfolio's Node.js server runs the match and each player only sends their own paddle. The game waits while the free server wakes up, and handles a player who leaves.",
+          "play_link": "Play Pong",
+          "skills_title": "Skills Acquired",
           "skills_list": {
-            "canvas": "Rendu 2D avec Canvas",
-            "websocket": "Jeu en temps réel avec les WebSockets",
-            "ai": "Adversaires contrôlés par l'ordinateur sur plusieurs niveaux",
-            "a11y": "Commandes et score accessibles"
+            "canvas": "2D rendering with Canvas",
+            "websocket": "Real-time play over WebSockets",
+            "ai": "Computer opponents with several levels",
+            "a11y": "Accessible controls and score"
           }
         },
         "zomboidmodding": {
-          "title": "Modding de Project Zomboid",
-          "intro_title": "Des mods publiés sur le Steam Workshop",
-          "intro_text": "Je crée des mods pour Project Zomboid (Build 42) et je les publie sur le Steam Workshop, où ils cumulent aujourd'hui plusieurs milliers d'abonnements. Chacun ajoute ce qui me manquait en tant que joueur.",
-          "mods_title": "Mes mods",
+          "title": "Project Zomboid Modding",
+          "intro_title": "Mods published on the Steam Workshop",
+          "intro_text": "I write mods for Project Zomboid (Build 42) and publish them on the Steam Workshop, where they now add up to thousands of subscriptions. Each one adds something I missed as a player.",
+          "mods_title": "My mods",
           "mods": {
             "curtains": {
-              "name": "At Least Close The Damn Curtains : ",
-              "text": "ferme automatiquement les rideaux de la maison de départ, pour que les zombies dehors ne vous repèrent pas tout de suite."
+              "name": "At Least Close The Damn Curtains: ",
+              "text": "closes the curtains of the starting house automatically, so the zombies outside do not spot you right away."
             },
             "teeth": {
-              "name": "Brush Your Damn Teeth : ",
-              "text": "ajoute le brossage des dents et un état de la bouche qui se dégrade si on le néglige, avec une version Light sans les problèmes dentaires."
+              "name": "Brush Your Damn Teeth: ",
+              "text": "adds tooth brushing and a mouth state that worsens when neglected, with a Light version without the dental problems."
             },
             "craft": {
-              "name": "Just Craft The Damn Thing : ",
-              "text": "ajoute des recettes d'artisanat logiques qui manquent au jeu de base."
+              "name": "Just Craft The Damn Thing: ",
+              "text": "adds believable crafting recipes missing from the base game."
             },
             "silent": {
-              "name": "TraitsAsSkills - SilentWeapons Compat : ",
-              "text": "un patch de compatibilité pour que les armes silencieuses ou équipées d'un silencieux n'épuisent plus la compétence Ouïe de Traits As Skills."
+              "name": "TraitsAsSkills - SilentWeapons Compat: ",
+              "text": "a compatibility patch so that silent and suppressed weapons stop draining the Hearing skill of Traits As Skills."
             }
           },
-          "steam_prefix": "Ils sont visibles en direct sur",
-          "steam_link": "ma page Steam",
-          "skills_title": "Compétences acquises",
+          "steam_prefix": "See them live on",
+          "steam_link": "my Steam page",
+          "skills_title": "Skills Acquired",
           "skills_list": {
-            "lua": "Scripts Lua avec l'API du jeu",
-            "workshop": "Publication et suivi de mods sur le Steam Workshop",
-            "compat": "Compatibilité entre mods"
+            "lua": "Lua scripting with the game's API",
+            "workshop": "Publishing and maintaining mods on the Steam Workshop",
+            "compat": "Compatibility between mods"
           }
         },
         "minecraftmodding": {
-          "title": "Datapacks et modding Minecraft",
+          "title": "Minecraft Datapacks and Modding",
           "datapacks_title": "Datapacks",
-          "datapacks_text": "Je crée des datapacks qui modifient Minecraft sans aucun mod. Nouvelles structures, tables de butin et récompenses, le tout écrit en JSON et testé en jeu.",
-          "mod_title": "Premier mod Fabric",
-          "mod_text": "Je suis ensuite passé à Java avec Fabric pour aller plus loin que ce que permettent les datapacks, et je réunis mes créations dans mon propre modpack.",
-          "packs_title": "Créations",
+          "datapacks_text": "I build datapacks that change Minecraft without any mod. New structures, loot tables and drops, all written in JSON and tested in game.",
+          "mod_title": "First Fabric mod",
+          "mod_text": "I then moved to Java with Fabric to go further than datapacks allow, and I gather my creations in my own modpack.",
+          "packs_title": "Creations",
           "packs": {
             "ruins": {
-              "name": "Camille's Small Ruins : ",
-              "text": "des ruines érodées en forêt, en taïga et sous terre, avec un butin qui dépend du biome, archéologie comprise."
+              "name": "Camille's Small Ruins: ",
+              "text": "weathered ruins in forests, taigas and underground, with loot that depends on the biome, archaeology included."
             },
             "sniffer": {
-              "name": "The Sniffer's Treasures : ",
-              "text": "un ensemble modulaire d'environ dix-sept tables de butin, réparties selon la dimension et le biome, avec des raretés conditionnelles."
+              "name": "The Sniffer's Treasures: ",
+              "text": "a modular set of about seventeen loot tables, routed by dimension and biome, with conditional rarities."
             },
             "stones": {
-              "name": "Camille's Resourceful Stones : ",
-              "text": "des minerais bonus qui dépendent du biome et augmentent avec Fortune."
+              "name": "Camille's Resourceful Stones: ",
+              "text": "bonus ore drops that depend on the biome and scale with Fortune."
             },
             "meat": {
-              "name": "Mystery Meat : ",
-              "text": "un mod Fabric où les animaux qui ne donnent pas de viande en lâchent une moins nourrissante. Première de quatre versions prévues."
+              "name": "Mystery Meat: ",
+              "text": "a Fabric mod where animals that drop no meat give a weaker one instead. First of four planned versions."
             }
           },
-          "skills_title": "Compétences acquises",
+          "skills_title": "Skills Acquired",
           "skills_list": {
-            "datapacks": "Datapacks et données JSON",
-            "loot": "Conception de tables de butin et vérification des probabilités",
-            "fabric": "Modding Java avec Fabric"
+            "datapacks": "Datapacks and JSON data",
+            "loot": "Loot table design and probability checks",
+            "fabric": "Java modding with Fabric"
           }
         },
         "online2dengine": {
-          "title": "Moteur de jeu 2D en ligne",
-          "idea_title": "Un moteur pour jeux multijoueurs dans le navigateur",
-          "idea_text": "Un moteur en TypeScript pour des jeux 2D multijoueurs en temps réel, joués dans le navigateur et répartis en trois paquets pour le serveur, le client et le code partagé.",
-          "netcode_title": "Serveur qui fait autorité et prédiction",
-          "netcode_text": "Le serveur est seul juge de l'état du jeu, et chaque client prédit ses propres mouvements pour que les commandes restent réactives. Le moteur gère des mondes qui bouclent sur leurs bords, une caméra décidée par le serveur et les projectiles.",
-          "games_title": "Deux jeux de démonstration, puis une réécriture",
-          "games_text": "Un jeu de tanks et un shoot'em up dans l'esprit de Gradius tournent sur le moteur. La prochaine étape est une réécriture complète, pour en maîtriser chaque partie.",
-          "skills_title": "Compétences acquises",
+          "title": "Online 2D Game Engine",
+          "idea_title": "An engine for multiplayer browser games",
+          "idea_text": "A TypeScript engine for real-time 2D multiplayer games played in the browser, split into three packages for the server, the client and the shared code.",
+          "netcode_title": "Authoritative server and prediction",
+          "netcode_text": "The server alone decides the state of the game, and each client predicts its own moves so that controls stay responsive. The engine handles worlds that wrap around their edges, cameras set by the server and projectiles.",
+          "games_title": "Two demo games, then a rewrite",
+          "games_text": "A tank game and a shooter in the spirit of Gradius run on the engine. The next step is a full rewrite, to master every part of it.",
+          "skills_title": "Skills Acquired",
           "skills_list": {
-            "netcode": "Netcode (serveur qui fait autorité, prédiction côté client)",
-            "architecture": "Architecture d'un moteur en paquets",
-            "socketio": "Socket.IO et Node.js"
+            "netcode": "Netcode (authoritative server, client-side prediction)",
+            "architecture": "Engine architecture split into packages",
+            "socketio": "Socket.IO and Node.js"
           }
         }
       },
       "games": {
         "matrix": {
           "matrices": "Matrices",
-          "size": "Taille : ",
-          "m": "Matrice M",
-          "m_inverse": "Matrice inverse M⁻¹",
-          "transpose": "Transposée M",
-          "det": "Calculer det(M)",
-          "random": "Matrice aléatoire",
-          "not_inversible": "La matrice n'est pas inversible"
+          "size": "Size:",
+          "m": "Matrix M",
+          "m_inverse": "Inverse Matrix M⁻¹",
+          "transpose": "Transpose M",
+          "det": "Calculate det(M)",
+          "random": "Random Matrix",
+          "not_inversible": "Matrix is not invertible"
         }
       },
-      "steam_sentence": "J'aime aussi jouer aux jeux vidéo, jetez un œil à <steamLink>mon compte Steam</steamLink>."
+      "steam_sentence": "I also enjoy playing video games, have a look at <steamLink>my Steam account</steamLink>."
     },
     "tags": {
       "SCRUM": "Scrum",
@@ -1506,188 +1506,238 @@
       "REACT": "React",
       "FRONTEND": "Front-End",
       "BACKEND": "Back-End",
-      "DB": "BDD",
+      "DB": "Database",
       "SPRING": "Spring",
-      "APIREST": "API REST",
-      "INTERNSHIP": "Stage",
-      "INTEGRATION": "Intégration",
+      "APIREST": "REST API",
+      "INTERNSHIP": "Internship",
+      "INTEGRATION": "Integration",
       "JSP": "JSP",
-      "SYSTEMS": "Systèmes embarqués",
+      "SYSTEMS": "Embedded Systems",
       "C": "C",
       "RUST": "Rust",
       "PYTHON": "Python",
       "JAVA": "Java",
       "JSTS": "JS/TS",
-      "VIDEOGAME": "Jeu Vidéo",
-      "SOFTWARE": "Logiciel",
-      "HARDWARE": "Matériel",
-      "MULTIPLAYER": "Multijoueur",
+      "VIDEOGAME": "Video Games",
+      "SOFTWARE": "Software",
+      "HARDWARE": "Hardware",
+      "MULTIPLAYER": "Multiplayer",
       "THREEDIMENSIONAL": "3D",
       "TWODIMENSIONAL": "2D",
       "RPG": "RPG",
-      "SHOOTER": "Jeu de tir",
+      "SHOOTER": "Shooter",
       "ARCADE": "Arcade",
-      "PLATFORMER": "Plateforme",
-      "MAZES": "Labyrinthes",
-      "MATRIX": "Matrices",
-      "AI": "IA",
-      "RL": "Apprentissage par renforcement",
+      "PLATFORMER": "Platformer",
+      "MAZES": "Mazes",
+      "MATRIX": "Matrix",
+      "AI": "AI",
+      "RL": "Reinforcement Learning",
       "MODDING": "Modding",
       "LUA": "Lua"
     }
   },
   "steam": {
-    "title": "Mon compte Steam",
-    "intro": "Ma bibliothèque de jeux et mes succès, récupérés en direct depuis Steam.",
-    "loading": "Chargement des données Steam… Le serveur peut mettre quelques secondes à se réveiller.",
-    "error": "Impossible de charger les données Steam.",
-    "retry": "Réessayer",
-    "percent": "{{value}} %",
+    "title": "My Steam account",
+    "intro": "My game library and achievements, fetched live from Steam.",
+    "loading": "Loading Steam data… The server may take a few seconds to wake up.",
+    "error": "Steam data could not be loaded.",
+    "retry": "Retry",
+    "percent": "{{value}}%",
     "profile": {
-      "level": "Niveau",
-      "view": "Voir le profil sur Steam",
-      "memberSince": "Membre depuis le {{date}}",
-      "playing": "En train de jouer à {{game}}",
+      "level": "Level",
+      "view": "View profile on Steam",
+      "memberSince": "Member since {{date}}",
+      "playing": "Currently playing {{game}}",
       "status": {
-        "0": "Hors ligne",
-        "1": "En ligne",
-        "2": "Occupé",
-        "3": "Absent",
-        "4": "Endormi",
-        "5": "Cherche à échanger",
-        "6": "Cherche à jouer"
+        "0": "Offline",
+        "1": "Online",
+        "2": "Busy",
+        "3": "Away",
+        "4": "Snooze",
+        "5": "Looking to trade",
+        "6": "Looking to play"
       }
     },
     "stats": {
-      "games": "Jeux joués",
-      "hours": "Heures de jeu",
-      "achievements": "Succès débloqués",
-      "ofTotal": "sur {{total}} ({{percent}})",
-      "perfect": "Jeux terminés à 100 %",
-      "recent": "Joués ces 2 dernières semaines"
+      "games": "Games played",
+      "hours": "Hours played",
+      "achievements": "Achievements unlocked",
+      "ofTotal": "out of {{total}} ({{percent}})",
+      "perfect": "Perfect games",
+      "recent": "Played in the last 2 weeks"
     },
     "recent": {
-      "title": "Joués récemment",
-      "none": "Aucun jeu lancé ces deux dernières semaines.",
-      "twoWeeks": "{{hours}} h ces 2 dernières semaines",
-      "total": "{{hours}} h au total"
+      "title": "Recently played",
+      "none": "No games played in the last two weeks.",
+      "twoWeeks": "{{hours}} h in the last 2 weeks",
+      "total": "{{hours}} h total"
     },
     "latest": {
-      "title": "Derniers succès",
-      "none": "Aucun succès pour le moment.",
-      "loading": "Chargement des succès…",
-      "rarity": "{{percent}} % des joueurs",
-      "unavailable": "Les succès ne sont pas disponibles pour le moment."
+      "title": "Latest achievements",
+      "none": "No achievements yet.",
+      "loading": "Loading achievements…",
+      "rarity": "{{percent}}% of players",
+      "unavailable": "Achievements are not available at the moment."
     },
     "library": {
-      "title": "Bibliothèque de jeux",
-      "search": "Rechercher un jeu…",
-      "sort": "Trier par",
-      "sortPlaytime": "Les plus joués",
-      "sortRecent": "Joués récemment",
-      "sortName": "Nom",
-      "sortAchievements": "Progression des succès",
-      "showAll": "Afficher les {{count}} jeux",
-      "showLess": "Afficher moins",
-      "empty": "Aucun jeu ne correspond à votre recherche.",
-      "neverPlayed": "Jamais lancé",
+      "title": "Game library",
+      "search": "Search a game…",
+      "sort": "Sort by",
+      "sortPlaytime": "Most played",
+      "sortRecent": "Recently played",
+      "sortName": "Name",
+      "sortAchievements": "Achievement completion",
+      "showAll": "Show all {{count}} games",
+      "showLess": "Show less",
+      "empty": "No game matches your search.",
+      "neverPlayed": "Never played",
       "hours": "{{hours}} h",
-      "lastPlayed": "joué le {{date}}"
+      "lastPlayed": "last played {{date}}"
     },
     "game": {
-      "progress": "{{unlocked}} / {{total}} succès débloqués",
-      "none": "Ce jeu n'a pas de succès.",
-      "hidden": "Succès caché",
-      "locked": "Verrouillé",
-      "close": "Fermer",
-      "loading": "Chargement des succès…",
-      "error": "Impossible de charger les succès.",
-      "openStore": "Page du magasin"
+      "progress": "{{unlocked}} / {{total}} achievements unlocked",
+      "none": "This game has no achievements.",
+      "hidden": "Hidden achievement",
+      "locked": "Locked",
+      "close": "Close",
+      "loading": "Loading achievements…",
+      "error": "Achievements could not be loaded.",
+      "openStore": "Store page"
     },
-    "back": "Retour à mes passions",
+    "back": "Back to my passions",
     "workshop": {
-      "title": "Mes créations du Workshop",
-      "intro": "Mods et contenus que j'ai publiés sur le Steam Workshop.",
-      "loading": "Chargement des créations du Workshop…",
-      "error": "Impossible de charger les créations du Workshop.",
-      "items_one": "{{value}} création",
-      "items_other": "{{value}} créations",
-      "subscribers_one": "{{value}} abonné",
-      "subscribers_other": "{{value}} abonnés",
-      "favorites_one": "{{value}} favori",
-      "favorites_other": "{{value}} favoris",
-      "views_one": "{{value}} vue",
-      "views_other": "{{value}} vues",
-      "rating": "{{percent}} d'avis positifs",
-      "updated": "Mis à jour le {{date}}"
+      "title": "Workshop items",
+      "intro": "Mods and content I published on the Steam Workshop.",
+      "loading": "Loading Workshop items…",
+      "error": "Workshop items could not be loaded.",
+      "items_one": "{{value}} item",
+      "items_other": "{{value}} items",
+      "subscribers_one": "{{value}} subscriber",
+      "subscribers_other": "{{value}} subscribers",
+      "favorites_one": "{{value}} favorite",
+      "favorites_other": "{{value}} favorites",
+      "views_one": "{{value}} view",
+      "views_other": "{{value}} views",
+      "rating": "{{percent}} positive",
+      "updated": "Updated {{date}}"
     }
   },
   "privacy": {
-    "title": "Confidentialité",
-    "updated": "Dernière mise à jour : 24 novembre 2026",
-    "intro": "Ce site est mon portfolio personnel. Cette page explique quelles données sont collectées quand vous l'utilisez, pourquoi, et ce que vous pouvez demander.",
+    "title": "Privacy",
+    "updated": "Last updated: November 24, 2026",
+    "intro": "This website is my personal portfolio. This page explains what data is collected when you use it, why, and what you can ask for.",
     "who": {
-      "title": "Qui est responsable ?",
-      "text": "Camille Fourmaintraux, auteur du site. Pour toute question sur vos données, vous pouvez m'envoyer un e-mail à : <mailLink>{{email}}</mailLink>."
+      "title": "Who is responsible?",
+      "text": "Camille Fourmaintraux, author of this website. If you have any question about your data, you can send me an email at: <mailLink>{{email}}</mailLink>."
     },
     "contact": {
-      "title": "Formulaire de contact",
-      "text": "Le nom, le prénom, l'entreprise, le poste, l'e-mail, le sujet et le message que vous saisissez me sont envoyés par e-mail via le service EmailJS. Ils servent uniquement à vous répondre."
+      "title": "Contact form",
+      "text": "The last name, first name, company, job title, email, subject and message you enter are sent to me by email through the EmailJS service. They are only used to reply to you."
     },
     "chatbot": {
       "title": "Chatbot",
-      "text": "Le chatbot répond à partir des informations publiques de mon CV et de mon portfolio. Quand vous l'utilisez :",
+      "text": "The chatbot answers using public information from my resume and portfolio. When you use it:",
       "items": {
-        "providers": "vos messages et les échanges précédents de la conversation sont transmis à des services d'IA (Groq, Google Gemini, OpenRouter, Hugging Face) pour générer les réponses. Certains d'entre eux, notamment l'offre gratuite de Google Gemini et certains modèles gratuits d'OpenRouter, peuvent utiliser ces échanges pour améliorer leurs services.",
-        "email": "la conversation, vos éventuels avis 👍/👎 et le contexte de visite décrit plus bas me sont envoyés par e-mail via EmailJS, pour que je puisse améliorer le chatbot.",
-        "recontact": "si vous cliquez sur « Être recontacté par Camille », l'adresse e-mail et le nom que vous indiquez me sont envoyés avec la conversation, uniquement pour vous répondre."
+        "providers": "your messages and the previous exchanges of the conversation are sent to AI services (Groq, Google Gemini, OpenRouter, Hugging Face) to generate the answers. Some of them, including the free tier of Google Gemini and some free OpenRouter models, may use these exchanges to improve their services.",
+        "email": "the conversation, any 👍/👎 feedback and the visit context described below are sent to me by email through EmailJS, so I can improve the chatbot.",
+        "recontact": "if you click \"Be contacted by Camille\", the email address and name you enter are sent to me with the conversation, only to reply to you."
       }
     },
     "context": {
-      "title": "Contexte de visite",
-      "text": "Ces informations sont relevées dans votre navigateur pendant la visite, sans cookie et sans adresse IP. Quand vous quittez le site, elles me sont envoyées par e-mail pour mesurer sa fréquentation et comprendre comment les visiteurs le découvrent. Elles sont aussi jointes aux messages du chatbot et du formulaire de contact :",
+      "title": "Visit context",
+      "text": "This information is collected in your browser during your visit, without cookies and without your IP address. When you leave the website, it is sent to me by email to measure how many people visit it and understand how they find it. It is also attached to chatbot conversations and contact form messages:",
       "items": {
-        "src": "la source du lien suivi, si elle y figure (par exemple ?src=linkedin)",
-        "referrer": "le site d'où vous venez, s'il est transmis par votre navigateur",
-        "pages": "les pages de ce site consultées pendant la visite",
-        "locale": "la langue de votre navigateur et votre fuseau horaire",
-        "device": "le type d'appareil, le système d'exploitation et le navigateur",
-        "time": "l'heure de votre arrivée sur le site",
-        "duration": "le temps passé sur le site, onglet affiché",
-        "actions": "les actions réalisées : nombre de messages envoyés au chatbot, envoi du formulaire de contact ou d'une demande de recontact, documents PDF ouverts"
+        "src": "the source of the link you followed, if it has one (for example ?src=linkedin)",
+        "referrer": "the website you came from, if your browser shares it",
+        "pages": "the pages of this website viewed during your visit",
+        "locale": "your browser language and time zone",
+        "device": "the type of device, operating system and browser",
+        "time": "the time you arrived on the website",
+        "duration": "the time spent on the website, with the tab displayed",
+        "actions": "what you did: number of messages sent to the chatbot, contact form or contact request sent, PDF documents opened"
       },
       "optout": {
-        "enabled": "Vous pouvez désactiver cette mesure des visites sur ce navigateur. Elle est aussi désactivée automatiquement si votre navigateur envoie le signal Global Privacy Control.",
-        "disabled": "La mesure des visites est désactivée sur ce navigateur.",
-        "disable": "Ne pas mesurer mes visites",
-        "enable": "Réactiver la mesure des visites"
+        "enabled": "You can turn off this visit measurement on this browser. It is also turned off automatically if your browser sends the Global Privacy Control signal.",
+        "disabled": "Visit measurement is turned off on this browser.",
+        "disable": "Do not measure my visits",
+        "enable": "Turn visit measurement back on"
       }
     },
     "technical": {
-      "title": "Données techniques",
-      "text": "Comme pour tout site web, certaines données techniques sont traitées pour faire fonctionner le service :",
+      "title": "Technical data",
+      "text": "As with any website, some technical data is processed to run the service:",
       "items": {
-        "ip": "mon serveur garde votre adresse IP en mémoire pendant une heure au maximum pour limiter les abus (nombre de messages par heure). Elle n'est ni enregistrée ni transmise.",
-        "hosting": "le site est hébergé par GitHub Pages et le serveur par Render, qui peuvent conserver des journaux techniques (dont l'adresse IP) pour leur sécurité.",
-        "resources": "votre navigateur charge les images de la page Steam depuis les serveurs de Steam et les miniatures des vidéos (accueil et projets) depuis les serveurs de YouTube. Le lecteur YouTube, en mode de confidentialité renforcée, n'est chargé que si vous cliquez sur une vidéo. Les polices et les icônes sont hébergées sur ce site. Seules les pages de l'ancienne version les chargent encore depuis Google Fonts et cdnjs. Le générateur de QR code n'envoie rien. Le générateur de CV non plus, sauf si vous choisissez d'ouvrir votre CV dans Overleaf, qui le reçoit alors. L'outil pour retirer le fond n'envoie pas vos images. Quand vous lancez un modèle d'IA pour la première fois, votre navigateur le télécharge depuis Hugging Face, qui voit alors votre adresse IP. Le Pong en ligne ne contacte le serveur du site, hébergé chez Render, que si vous choisissez « Joueur en ligne ». Il n'échange alors que la position des raquettes, celle de la balle et le score."
+        "ip": "my server keeps your IP address in memory for at most one hour to limit abuse (number of messages per hour). It is neither stored nor shared.",
+        "hosting": "the website is hosted by GitHub Pages and the server by Render, which may keep technical logs (including IP addresses) for security.",
+        "resources": "your browser loads the images of the Steam page from Steam's servers and video thumbnails (home page and projects) from YouTube's servers. The YouTube player, in privacy-enhanced mode, is only loaded if you click a video. Fonts and icons are hosted on this website. Only the pages of the previous version still load them from Google Fonts and cdnjs. The QR code generator sends nothing. Neither does the CV generator, unless you choose to open your CV in Overleaf, which then receives it. The background remover does not send your pictures. When you run an AI model for the first time, your browser downloads it from Hugging Face, which then sees your IP address. Online Pong only contacts the site server, hosted by Render, when you choose \"Online player\". It then only exchanges the position of the paddles, the position of the ball and the score."
       }
     },
     "storage": {
-      "title": "Stockage dans votre navigateur",
-      "text": "Ce site ne dépose aucun cookie et n'utilise aucun service tiers de mesure d'audience (comme Google Analytics) ni de publicité. Il enregistre seulement dans votre navigateur :",
+      "title": "Storage in your browser",
+      "text": "This website sets no cookies and uses no third-party analytics (such as Google Analytics) or advertising tools. It only stores in your browser:",
       "items": {
-        "local": "votre thème, votre langue, votre éventuel refus de la mesure des visites, les brouillons des générateurs de CV et de QR code, les réglages de l'outil pour retirer le fond et le score du Pong et votre partie de l'aventure textuelle (stockage local), pour les retrouver à votre prochaine visite",
-        "session": "la conversation en cours avec le chatbot, le contexte de visite et un identifiant de visite aléatoire (stockage de session), effacés à la fermeture de l'onglet",
-        "models": "les modèles d'IA de l'outil pour retirer le fond, si vous en téléchargez un (cache du navigateur). Vous pouvez les supprimer depuis cette page."
+        "local": "your theme, your language, your choice to turn off visit measurement, if any, the drafts of the CV and QR code generators, the settings of the background remover, the Pong score and your text adventure game (local storage), to keep them for your next visit",
+        "session": "the current chatbot conversation, the visit context and a random visit identifier (session storage), cleared when you close the tab",
+        "models": "the AI models of the background remover, if you download one (browser cache). You can delete them from that page."
       }
     },
     "retention": {
-      "title": "Conservation et transferts",
-      "text": "Les e-mails reçus (visites, messages, conversations, demandes de recontact) sont conservés au maximum 12 mois, puis supprimés. Les services cités sur cette page peuvent se situer hors de l'Union européenne, notamment aux États-Unis."
+      "title": "Retention and transfers",
+      "text": "The emails I receive (visits, messages, conversations, contact requests) are kept for at most 12 months, then deleted. The services mentioned on this page may be located outside the European Union, notably in the United States."
     },
     "rights": {
-      "title": "Vos droits",
-      "text": "Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression en m'écrivant à <mailLink>{{email}}</mailLink> ou via la <contactLink>page Contact</contactLink>. Vous pouvez aussi adresser une réclamation à la <cnilLink>CNIL</cnilLink>."
+      "title": "Your rights",
+      "text": "You can ask to access, correct or delete your data by writing to <mailLink>{{email}}</mailLink> or through the <contactLink>contact page</contactLink>. You can also file a complaint with the <cnilLink>CNIL</cnilLink> (French data protection authority)."
+    }
+  },
+  "pingu": {
+    "title": "Pingu playground",
+    "lead": "Test courses for Pingu, the penguin that turns any HTML element of a page into a platform.",
+    "controls": {
+      "title": "Controls",
+      "walk": "walk",
+      "jump": "jump, hold for a higher jump",
+      "flap": "again in the air: flap and rise a little (3 flaps per flight)",
+      "glide": "held while falling: glide",
+      "crouch": "crouch, or belly-slide while running",
+      "drop": "drop through the element under Pingu",
+      "toggle": "take or release control"
+    },
+    "actions": {
+      "drop": "Drop Pingu here",
+      "control": "Take control",
+      "release": "Release control",
+      "showPlatforms": "Show platforms",
+      "hidePlatforms": "Hide platforms"
+    },
+    "state": {
+      "position": "Position",
+      "speed": "Speed",
+      "animation": "Animation",
+      "asleep": "asleep",
+      "flaps": "Flaps left",
+      "ground": "Standing on",
+      "floor": "page bottom",
+      "platforms": "Platforms",
+      "missing": "Pingu is not loaded on this page."
+    },
+    "stairs": {
+      "title": "Staircase",
+      "text": "Each step is within reach of a full jump."
+    },
+    "tower": {
+      "title": "Flap tower",
+      "text": "The ledges are too far apart for a jump alone: jump, then press up again in the air to flap."
+    },
+    "glide": {
+      "title": "Glide gap",
+      "text": "Climb the stack on the left, then hold up while falling to glide across to the ledge on the right."
+    },
+    "special": {
+      "title": "Special elements",
+      "clip": "This box hides what overflows it: only the visible part of the bar is a platform.",
+      "moving": "This bar moves with a CSS animation: Pingu is carried along.",
+      "ignored": "This box has data-pingu=\"ignore\": Pingu falls through it."
     }
   }
 }
