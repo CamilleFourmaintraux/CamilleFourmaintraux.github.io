@@ -1,4 +1,10 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { faGamepad } from "@fortawesome/free-solid-svg-icons";
 import Page, { Section } from "@/ui/Page";
@@ -103,6 +109,49 @@ function CourseSection({
       </h2>
       <div className="section-body">{children}</div>
     </section>
+  );
+}
+
+/** A button Pingu can bump or press: counts the hits and shows the last one. */
+function ActionTarget() {
+  const { t } = useTranslation();
+  const [hits, setHits] = useState(0);
+  const [last, setLast] = useState("");
+  const ref = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const button = ref.current;
+    if (!button) return;
+    const onBump = () => setLast(t("pingu.actions.bumped"));
+    const onPress = () => setLast(t("pingu.actions.pressed"));
+    button.addEventListener("pingu:bump", onBump);
+    button.addEventListener("pingu:press", onPress);
+    return () => {
+      button.removeEventListener("pingu:bump", onBump);
+      button.removeEventListener("pingu:press", onPress);
+    };
+  }, [t]);
+
+  // The button hangs above a floor: bump it from the floor, or land on it
+  // and press down.
+  return (
+    <>
+      <div className="pingu-course pingu-target-zone">
+        <button
+          ref={ref}
+          type="button"
+          className="button button-primary pingu-target"
+          data-pingu-action="click"
+          onClick={() => setHits((n) => n + 1)}
+        >
+          {t("pingu.actions.target", { count: hits })}
+        </button>
+        <div className="pingu-floor" aria-hidden="true" />
+      </div>
+      <p className="pingu-target-status" aria-live="polite">
+        {last}
+      </p>
+    </>
   );
 }
 
@@ -245,6 +294,12 @@ export default function PinguPlayground() {
       <CourseSection title={t("pingu.glide.title")}>
         <p>{t("pingu.glide.text")}</p>
         <Course ledges={GLIDE} height={620} />
+      </CourseSection>
+
+      <CourseSection title={t("pingu.interact.title")}>
+        <p>{t("pingu.interact.text")}</p>
+        <ActionTarget />
+        <p>{t("pingu.interact.top")}</p>
       </CourseSection>
 
       <CourseSection title={t("pingu.special.title")}>

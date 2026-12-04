@@ -1708,7 +1708,11 @@
       "control": "Take control",
       "release": "Release control",
       "showPlatforms": "Show platforms",
-      "hidePlatforms": "Hide platforms"
+      "hidePlatforms": "Hide platforms",
+      "bumped": "Bumped from below!",
+      "pressed": "Pressed from above!",
+      "target_one": "Hit {{count}} time",
+      "target_other": "Hit {{count}} times"
     },
     "state": {
       "position": "Position",
@@ -1732,6 +1736,11 @@
     "glide": {
       "title": "Glide gap",
       "text": "Climb the stack on the left, then hold up while falling to glide across to the ledge on the right."
+    },
+    "interact": {
+      "title": "Interactive elements",
+      "text": "Elements with data-pingu-action=\"click\" react to Pingu: bump them from below with a jump, or stand on them and press down.",
+      "top": "The \"back to top\" button at the bottom right is one of them: scroll down until it appears, climb onto it, then bump or press it to ride back to the top of the page."
     },
     "special": {
       "title": "Special elements",

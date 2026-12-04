@@ -95,6 +95,19 @@
     }
   }
 
+  .pingu-target-zone {
+    height: 300px;
+  }
+  /* About 110 px above the floor: Pingu's head reaches it with a jump. */
+  .pingu-target {
+    position: absolute;
+    left: 35%;
+    bottom: 110px;
+  }
+  .pingu-target-status {
+    min-height: 1.5em;
+    color: var(--ink-2);
+  }
   .pingu-ignored {
     max-width: 26rem;
     padding: var(--space-3) var(--space-4);

@@ -21,6 +21,16 @@
  * Optional attributes on page elements:
  *   data-pingu="ignore"     the element and its children are never platforms
  *   data-pingu="platform"   always a platform, even if it looks invisible
+ *   data-pingu-action="click"
+ *                           interactive element: Pingu clicks it when he
+ *                           bumps it from below with his head, or when he
+ *                           presses Down while standing on it. If the click
+ *                           scrolls the page (a "back to top" button for
+ *                           instance), Pingu rides along with the view.
+ *
+ * Events dispatched on interactive elements (they bubble):
+ *   pingu:bump, pingu:press   detail: { action }. Call preventDefault() to
+ *                             cancel the built-in action.
  *
  * Memory / CPU notes:
  *   - One tiny sprite atlas (palette PNG, inlined), one DOM element in a
@@ -89,6 +99,8 @@
     cameraTop: 0.2, // keep Pingu between these fractions of the viewport
     cameraBottom: 0.8,
     cameraLerp: 0.2,
+    rideIdle: 0.25, // a ride ends when the page stops scrolling this long
+    rideStart: 1, // max wait for the scroll to start after an action
     walkFps: 12,
     idleFps: 2,
     flapFps: 14,
@@ -150,6 +162,9 @@
   const NOT_BLANK = /\S/;
 
   const script = document.currentScript;
+  const reducedMotion = !!(
+    window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 
   let cfg = null;
   let host = null,
@@ -180,6 +195,14 @@
     gliding = false,
     flapRequest = false,
     flapsLeft = 0;
+  let pressRequest = false;
+
+  // Riding: after an action, Pingu keeps his place on screen while the page
+  // scrolls (a "back to top" button takes him to the top with the view).
+  let riding = false,
+    rideEnd = 0,
+    rideScroll = 0,
+    rideTotal = 0;
   let coyote = 0,
     buffer = 0,
     lastDownTap = -1e9;
@@ -205,11 +228,14 @@
   let pTop, pLeft, pRight, pFixed, sTop, sLeft, sRight, sFixed, order;
   const pEl = [],
     sEl = [];
+  // Interactive elements (data-pingu-action), usually a handful.
+  const actionEls = [];
 
   // Scanner state.
   let walker = null,
     currentStyle = null,
-    currentAttr = null;
+    currentAttr = null,
+    currentAction = null;
   let dirty = true,
     lastScan = -1e9,
     scanMs = 0;
@@ -231,6 +257,10 @@
     sleepTimer = 0;
   // Reused scroll options: "instant" bypasses a page-wide `scroll-behavior: smooth`.
   const scrollOptions = { left: 0, top: 0, behavior: "instant" };
+  // The camera follows only while the player plays: a game key turns it on,
+  // a scroll made by the user turns it off (the page is never pulled back).
+  let cameraFollow = false,
+    cameraTarget = -1;
 
   // Render cache: only touch the DOM when something visible changed.
   let shownAnim = "",
@@ -320,6 +350,7 @@
       return NodeFilter.FILTER_REJECT;
     currentStyle = cs;
     currentAttr = attr;
+    currentAction = el.getAttribute("data-pingu-action");
     return NodeFilter.FILTER_ACCEPT;
   }
 
@@ -343,12 +374,14 @@
     let n = 0,
       depth = 0;
     hasFixed = false;
+    actionEls.length = 0;
     ensureCapacity(64);
 
     walker.currentNode = document.body;
     for (let el = walker.nextNode(); el; el = walker.nextNode()) {
       while (depth > 0 && !stackEl[depth - 1].contains(el)) depth--;
       const cs = currentStyle;
+      if (currentAction && cs.visibility === "visible") actionEls.push(el);
       const pos = cs.position;
       const ownFixed = pos === "fixed" || pos === "sticky";
       const fixed = ownFixed || (depth > 0 && stackFixed[depth - 1] === 1);
@@ -491,6 +524,94 @@
   // ---------------------------------------------------------------------------
   // Physics
 
+  // Head bump: while rising, did the head cross the bottom edge of an
+  // interactive element? Few elements, so their boxes are read live (fixed
+  // buttons move with the scroll).
+  function bump(prevY) {
+    const head = y - standH,
+      prevHead = prevY - standH;
+    for (let i = 0; i < actionEls.length; i++) {
+      const el = actionEls[i];
+      if (!el.isConnected) continue;
+      const r = el.getBoundingClientRect();
+      const top = r.top + window.scrollY,
+        bottom = r.bottom + window.scrollY;
+      // Hit when the head reaches the bottom edge, or moves up inside the
+      // element (it can start inside when standing just under it).
+      if (head > bottom || prevHead <= top) continue;
+      const left = r.left + window.scrollX;
+      if (x + halfW <= left || x - halfW >= left + r.width) continue;
+      if (prevHead >= bottom) y = bottom + standH;
+      vy = 0;
+      jumping = flapping = false;
+      trigger(el, "bump");
+      return;
+    }
+  }
+
+  function trigger(el, how) {
+    const action = el.getAttribute("data-pingu-action");
+    if (!reducedMotion && el.animate) {
+      // Added to the element's own transform, so hover effects survive.
+      el.animate(
+        [
+          { transform: "none" },
+          {
+            transform: how === "bump" ? "translateY(-6px)" : "translateY(4px)",
+          },
+          { transform: "none" },
+        ],
+        { duration: 180, easing: "ease-out", composite: "add" },
+      );
+    }
+    const event = new CustomEvent("pingu:" + how, {
+      bubbles: true,
+      cancelable: true,
+      detail: { action },
+    });
+    if (el.dispatchEvent(event) && action === "click") {
+      el.click();
+      startRide();
+    }
+  }
+
+  function startRide() {
+    riding = true;
+    rideScroll = window.scrollY;
+    rideTotal = 0;
+    rideEnd = now + cfg.rideStart;
+  }
+
+  // Keep Pingu at the same place on screen while the page scrolls.
+  function ride() {
+    const sy = window.scrollY;
+    const d = sy - rideScroll;
+    rideScroll = sy;
+    if (d !== 0) {
+      rideEnd = now + cfg.rideIdle;
+      rideTotal += d;
+      if (!(grounded && groundFixed)) {
+        // a fixed ground already carries him
+        y += d;
+        if (grounded) {
+          grounded = false;
+          groundEl = null;
+        }
+      }
+    }
+    if (now > rideEnd) {
+      riding = false;
+      // After a long trip (back to top, anchor link), Pingu enters the new
+      // view from its top edge instead of staying where the button was.
+      if (Math.abs(rideTotal) > window.innerHeight) {
+        y = sy + standH;
+        vy = 0;
+        grounded = false;
+        groundEl = null;
+      }
+    }
+  }
+
   function approach(v, target, delta) {
     return v < target
       ? Math.min(v + delta, target)
@@ -515,6 +636,13 @@
     }
 
     crouching = grounded && (keys & KEY_DOWN) !== 0;
+
+    // Press: Down on an interactive element.
+    if (pressRequest) {
+      pressRequest = false;
+      if (grounded && groundEl && groundEl.hasAttribute("data-pingu-action"))
+        trigger(groundEl, "press");
+    }
 
     // Horizontal movement.
     if (crouching) {
@@ -609,6 +737,7 @@
       const prevY = y;
       y += vy * dt;
       if (vy > 0) land(prevY);
+      else if (vy < 0 && actionEls.length > 0) bump(prevY);
       if (!grounded && y >= worldH) {
         y = worldH;
         vy = 0;
@@ -669,7 +798,16 @@
     }
 
     cameraPending = false;
-    if (cfg.camera && controlled) followCamera();
+    // On a fixed element his place on screen does not depend on the scroll:
+    // following him would scroll forever.
+    if (
+      cfg.camera &&
+      controlled &&
+      cameraFollow &&
+      !riding &&
+      !(grounded && groundFixed)
+    )
+      followCamera();
   }
 
   function followCamera() {
@@ -689,6 +827,7 @@
     scrollOptions.left = window.scrollX;
     scrollOptions.top = target;
     window.scrollTo(scrollOptions);
+    cameraTarget = window.scrollY;
     cameraPending = true;
   }
 
@@ -723,6 +862,7 @@
     )
       scan();
     refreshGround();
+    if (riding) ride();
 
     acc += dt;
     while (acc >= STEP) {
@@ -738,6 +878,8 @@
       buffer <= 0 &&
       !dropRequest &&
       !flapRequest &&
+      !pressRequest &&
+      !riding &&
       !cameraPending &&
       !groundMoved
     ) {
@@ -815,6 +957,7 @@
     // Pingu owns the arrows: no page scroll, no other game reacting.
     e.preventDefault();
     e.stopImmediatePropagation();
+    cameraFollow = true;
     if (!e.repeat) {
       if (k === KEY_UP) {
         if (keys & KEY_DOWN && groundEl) dropRequest = true;
@@ -823,6 +966,8 @@
       } else if (k === KEY_DOWN) {
         if (e.timeStamp - lastDownTap < cfg.doubleTap * 1000)
           dropRequest = true;
+        else if (groundEl && groundEl.hasAttribute("data-pingu-action"))
+          pressRequest = true;
         lastDownTap = e.timeStamp;
       }
     }
@@ -844,9 +989,12 @@
   }
 
   function onScroll() {
+    // A scroll that is neither the camera's nor a ride is the user's.
+    if (!riding && Math.abs(window.scrollY - cameraTarget) > 1)
+      cameraFollow = false;
     // Fixed and sticky elements move in document space when the page scrolls.
     if (hasFixed) dirty = true;
-    if (groundFixed) wake();
+    if (groundFixed || riding) wake();
   }
 
   // ---------------------------------------------------------------------------
@@ -935,7 +1083,7 @@
     vx = vy = 0;
     facing = -1;
     grounded = crouching = jumping = dropRequest = false;
-    flapping = gliding = flapRequest = false;
+    flapping = gliding = flapRequest = pressRequest = riding = false;
     flapsLeft = cfg.maxFlaps;
     groundEl = null;
 
@@ -976,6 +1124,7 @@
     host.remove();
     host = sprite = debugLayer = groundEl = null;
     pEl.length = 0;
+    actionEls.length = 0;
     count = 0;
     keys = 0;
     controlled = debugOn = false;
@@ -987,6 +1136,7 @@
 
   function setControl(on) {
     controlled = !!on && !!host;
+    cameraFollow = false;
     keys = 0;
     wake();
     return api;
@@ -1040,6 +1190,8 @@
         scanMs,
         ground: describe(groundEl),
         groundFixed,
+        riding,
+        actions: actionEls.length,
       };
     },
   };
