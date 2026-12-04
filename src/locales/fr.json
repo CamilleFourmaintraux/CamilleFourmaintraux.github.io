@@ -1701,7 +1701,9 @@
       "glide": "maintenu pendant une chute : planer",
       "crouch": "s'accroupir, ou glisser sur le ventre en courant",
       "drop": "descendre à travers l'élément sous Pingu",
-      "toggle": "prendre ou rendre le contrôle"
+      "toggle": "prendre ou rendre le contrôle",
+      "mouse": "Souris",
+      "drag": "attraper Pingu et le déplacer, le lâcher en mouvement pour le lancer"
     },
     "actions": {
       "drop": "Lâcher Pingu ici",

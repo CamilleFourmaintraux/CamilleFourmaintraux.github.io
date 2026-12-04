@@ -236,6 +236,9 @@ export default function PinguPlayground() {
           <li>
             <kbd>P</kbd> / <kbd>Esc</kbd> {t("pingu.controls.toggle")}
           </li>
+          <li>
+            <kbd>{t("pingu.controls.mouse")}</kbd> {t("pingu.controls.drag")}
+          </li>
         </ul>
         <div className="pingu-actions">
           <button

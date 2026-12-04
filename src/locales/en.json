@@ -1701,7 +1701,9 @@
       "glide": "held while falling: glide",
       "crouch": "crouch, or belly-slide while running",
       "drop": "drop through the element under Pingu",
-      "toggle": "take or release control"
+      "toggle": "take or release control",
+      "mouse": "Mouse",
+      "drag": "drag Pingu anywhere, release while moving to throw him"
     },
     "actions": {
       "drop": "Drop Pingu here",

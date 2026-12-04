@@ -13,6 +13,8 @@
  *   Down x2, Down+Up   drop through the element Pingu stands on
  *   P                  take / release control (arrows go back to the page)
  *   Escape             release control
+ *   Mouse / touch      drag Pingu anywhere (he panics); release while moving
+ *                      to throw him
  *
  * Any visible HTML element is a one-way platform: Pingu can jump through it
  * from below and land on its top edge. Nothing is hard-coded: the page is
@@ -107,10 +109,13 @@
     cameraLerp: 0.2,
     rideIdle: 0.25, // a ride ends when the page stops scrolling this long
     rideStart: 1, // max wait for the scroll to start after an action
+    draggable: true, // grab Pingu with the mouse or a finger
+    maxThrow: 1400, // max speed when thrown (px/s)
     walkFps: 12,
     idleFps: 2,
     flapFps: 14,
     glideFps: 8,
+    panicFps: 24,
     toggleKey: "p",
   };
 
@@ -136,6 +141,7 @@
     walk: ["walk", "walkFps"],
     flap: ["flap", "flapFps"],
     glide: ["flap", "glideFps"],
+    panic: ["flap", "panicFps"],
   };
 
   // Elements that are platforms whatever their style.
@@ -236,6 +242,20 @@
     rideEnd = 0,
     rideScroll = 0,
     rideTotal = 0;
+
+  // Drag: Pingu follows the pointer (client coordinates are kept, so he also
+  // follows when the page scrolls under the pointer).
+  let dragging = false,
+    dragPointer = -1,
+    dragOffX = 0,
+    dragOffY = 0;
+  let dragClientX = 0,
+    dragClientY = 0,
+    throwVx = 0,
+    throwVy = 0;
+  let lastMoveT = 0,
+    lastDocX = 0,
+    lastDocY = 0;
   let coyote = 0,
     buffer = 0,
     lastDownTap = -1e9;
@@ -925,7 +945,8 @@
   function render() {
     let anim,
       frame = 0;
-    if (!grounded) {
+    if (dragging) anim = "panic";
+    else if (!grounded) {
       if (flapping) anim = "flap";
       else if (gliding) anim = "glide";
       else if (vy < 0) {
@@ -951,7 +972,11 @@
 
     // The native sprite faces left; facing right mirrors it around the cell
     // center, so the anchor has to be mirrored too.
-    const tx = Math.round(facing === 1 ? x - cellW + anchorX : x - anchorX);
+    // Held Pingu trembles: one pixel left and right, 30 times per second.
+    const jitter =
+      dragging && !reducedMotion ? (((now * 30) | 0) & 1 ? 1 : -1) : 0;
+    const tx =
+      Math.round(facing === 1 ? x - cellW + anchorX : x - anchorX) + jitter;
     const ty = Math.round(y - anchorY);
     if (tx !== shownTx || ty !== shownTy || facing !== shownFacing) {
       sprite.style.transform =
@@ -974,6 +999,7 @@
       controlled &&
       cameraFollow &&
       !riding &&
+      !dragging &&
       !(grounded && groundFixed)
     )
       followCamera();
@@ -1033,14 +1059,20 @@
     refreshGround();
     if (riding) ride();
 
-    acc += dt;
-    while (acc >= STEP) {
-      step(STEP);
-      acc -= STEP;
+    if (dragging) {
+      followPointer();
+      acc = 0;
+    } else {
+      acc += dt;
+      while (acc >= STEP) {
+        step(STEP);
+        acc -= STEP;
+      }
     }
     render();
 
     if (
+      !dragging &&
       grounded &&
       vx === 0 &&
       keys === 0 &&
@@ -1092,6 +1124,77 @@
   function invalidate() {
     dirty = true;
     wake();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Drag and throw
+
+  function followPointer() {
+    x = dragClientX + window.scrollX + dragOffX;
+    y = dragClientY + window.scrollY + dragOffY;
+    if (x < wallW) x = wallW;
+    else if (x > worldW - wallW) x = worldW - wallW;
+    if (y > worldH) y = worldH;
+  }
+
+  function onPointerDown(e) {
+    if (dragging || e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    sprite.setPointerCapture(e.pointerId);
+    dragging = true;
+    dragPointer = e.pointerId;
+    dragClientX = e.clientX;
+    dragClientY = e.clientY;
+    lastDocX = e.clientX + window.scrollX;
+    lastDocY = e.clientY + window.scrollY;
+    dragOffX = x - lastDocX;
+    dragOffY = y - lastDocY;
+    lastMoveT = e.timeStamp;
+    throwVx = throwVy = vx = vy = 0;
+    grounded = crouching = jumping = flapping = gliding = false;
+    groundEl = null;
+    pressTarget = null;
+    wake();
+  }
+
+  function onPointerMove(e) {
+    if (!dragging || e.pointerId !== dragPointer) return;
+    const px = e.clientX + window.scrollX,
+      py = e.clientY + window.scrollY;
+    const dt = e.timeStamp - lastMoveT;
+    if (dt > 0) {
+      // Smoothed pointer speed, used for the throw.
+      throwVx = throwVx * 0.6 + ((px - lastDocX) / dt) * 400;
+      throwVy = throwVy * 0.6 + ((py - lastDocY) / dt) * 400;
+      if (throwVx > 50) facing = 1;
+      else if (throwVx < -50) facing = -1;
+    }
+    lastMoveT = e.timeStamp;
+    lastDocX = px;
+    lastDocY = py;
+    dragClientX = e.clientX;
+    dragClientY = e.clientY;
+  }
+
+  function onPointerUp(e) {
+    if (!dragging || e.pointerId !== dragPointer) return;
+    dragging = false;
+    dragPointer = -1;
+    // A pointer that stopped before the release drops Pingu, a moving one throws him.
+    if (e.type === "pointercancel" || e.timeStamp - lastMoveT > 100)
+      throwVx = throwVy = 0;
+    const max = cfg.maxThrow;
+    vx = Math.max(-max, Math.min(max, throwVx));
+    vy = Math.max(-max, Math.min(cfg.maxFall, throwVy));
+    if (vx > 50) facing = 1;
+    else if (vx < -50) facing = -1;
+    wake();
+  }
+
+  // A drag ends with a click on Pingu: keep it away from the page.
+  function stopEvent(e) {
+    e.stopPropagation();
   }
 
   // ---------------------------------------------------------------------------
@@ -1190,7 +1293,10 @@
       "px " +
       h +
       "px no-repeat;" +
-      "image-rendering:pixelated;will-change:transform;pointer-events:none}" +
+      "image-rendering:pixelated;will-change:transform;" +
+      (cfg.draggable
+        ? "pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.panic{cursor:grabbing}"
+        : "pointer-events:none}") +
       ".d i{position:absolute;height:2px;background:#ef4444;opacity:.8}";
     for (const name in LOOPING) {
       const a = ATLAS.anims[LOOPING[name][0]];
@@ -1244,6 +1350,14 @@
     style.textContent = buildStyle();
     sprite = document.createElement("div");
     sprite.className = "p";
+    if (cfg.draggable) {
+      sprite.addEventListener("pointerdown", onPointerDown);
+      sprite.addEventListener("pointermove", onPointerMove);
+      sprite.addEventListener("pointerup", onPointerUp);
+      sprite.addEventListener("pointercancel", onPointerUp);
+      sprite.addEventListener("click", stopEvent);
+      sprite.addEventListener("contextmenu", stopEvent);
+    }
     debugLayer = document.createElement("div");
     debugLayer.className = "d";
     root.append(style, debugLayer, sprite);
@@ -1256,7 +1370,7 @@
     vx = vy = 0;
     facing = -1;
     grounded = crouching = jumping = dropRequest = false;
-    flapping = gliding = flapRequest = riding = false;
+    flapping = gliding = flapRequest = riding = dragging = false;
     pressTarget = null;
     flapsLeft = cfg.maxFlaps;
     groundEl = null;
@@ -1366,6 +1480,7 @@
         ground: describe(groundEl),
         groundFixed,
         riding,
+        dragging,
         actions: actionCount,
       };
     },
