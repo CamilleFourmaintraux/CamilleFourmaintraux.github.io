@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { faGamepad } from "@fortawesome/free-solid-svg-icons";
 import Page, { Section } from "@/ui/Page";
-import "public/css/pingu.css";
+import "./pingu.css";
 
 /** Subset of the API exposed by public/js/pingu.js (loaded from index.html). */
 type PinguState = {
