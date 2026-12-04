@@ -101,8 +101,21 @@
   /* About 110 px above the floor: Pingu's head reaches it with a jump. */
   .pingu-target {
     position: absolute;
-    left: 35%;
+    left: 6%;
     bottom: 110px;
+  }
+  .pingu-target-check {
+    left: 42%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+  }
+  .pingu-target-off {
+    left: 66%;
   }
   .pingu-target-status {
     min-height: 1.5em;

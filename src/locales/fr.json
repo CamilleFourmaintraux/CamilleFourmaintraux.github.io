@@ -1712,7 +1712,10 @@
       "bumped": "Frappé par en dessous !",
       "pressed": "Pressé par au-dessus !",
       "target_one": "Touché {{count}} fois",
-      "target_other": "Touché {{count}} fois"
+      "target_other": "Touché {{count}} fois",
+      "checkbox": "Une case à cocher",
+      "ignored": "data-pingu-action=\"none\"",
+      "mouseOnly": "Cliqué à la souris : Pingu laisse celui-ci tranquille."
     },
     "state": {
       "position": "Position",
@@ -1739,7 +1742,7 @@
     },
     "interact": {
       "title": "Éléments interactifs",
-      "text": "Les éléments avec data-pingu-action=\"click\" réagissent à Pingu : frappez-les par en dessous en sautant, ou posez-vous dessus et appuyez sur bas.",
+      "text": "Tous les liens et boutons réagissent à Pingu, sans rien changer à la page : frappez-les par en dessous en sautant, ou posez-vous dessus et appuyez sur bas. Ça fonctionne comme un clic de souris. Ajoutez data-pingu-action=\"none\" pour qu'un élément lui échappe, ou data-pingu-action=\"click\" pour rendre cliquable n'importe quel autre élément.",
       "top": "Le bouton « Revenir en haut » en bas à droite en fait partie : descendez jusqu'à ce qu'il apparaisse, grimpez dessus, puis frappez-le ou appuyez dessus pour remonter en haut de la page."
     },
     "special": {

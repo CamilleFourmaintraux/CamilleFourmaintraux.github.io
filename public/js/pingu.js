@@ -22,15 +22,21 @@
  *   data-pingu="ignore"     the element and its children are never platforms
  *   data-pingu="platform"   always a platform, even if it looks invisible
  *   data-pingu-action="click"
- *                           interactive element: Pingu clicks it when he
- *                           bumps it from below with his head, or when he
- *                           presses Down while standing on it. If the click
- *                           scrolls the page (a "back to top" button for
- *                           instance), Pingu rides along with the view.
+ *                           make any element interactive (a div with a click
+ *                           handler for instance)
+ *   data-pingu-action="none"
+ *                           never interactive (on the element or an ancestor)
  *
- * Events dispatched on interactive elements (they bubble):
+ * Interactive elements: every link, button, summary, clickable input and
+ * element with a clickable ARIA role, with no change to the page. Pingu
+ * clicks one when he bumps it from below with his head, or when he presses
+ * Down while standing on it: the page receives the same pointer, mouse and
+ * click events as with a real mouse click. If the click scrolls the page
+ * (a "back to top" button, an anchor link), Pingu rides along with the view.
+ *
+ * Events dispatched on the element before the click (they bubble):
  *   pingu:bump, pingu:press   detail: { action }. Call preventDefault() to
- *                             cancel the built-in action.
+ *                             cancel the click.
  *
  * Memory / CPU notes:
  *   - One tiny sprite atlas (palette PNG, inlined), one DOM element in a
@@ -158,6 +164,30 @@
     BR: 1,
     WBR: 1,
   };
+  // What a mouse user can click.
+  const CLICKABLE_INPUTS = {
+    button: 1,
+    submit: 1,
+    reset: 1,
+    checkbox: 1,
+    radio: 1,
+    image: 1,
+    file: 1,
+    color: 1,
+  };
+  const CLICKABLE_ROLES = {
+    button: 1,
+    link: 1,
+    tab: 1,
+    menuitem: 1,
+    menuitemcheckbox: 1,
+    menuitemradio: 1,
+    checkbox: 1,
+    radio: 1,
+    switch: 1,
+    option: 1,
+    treeitem: 1,
+  };
   const TRANSPARENT = /(?:,\s*|\/\s*)0(?:\.0*)?\)$/;
   const NOT_BLANK = /\S/;
 
@@ -195,7 +225,10 @@
     gliding = false,
     flapRequest = false,
     flapsLeft = 0;
-  let pressRequest = false;
+  // A press waits for the double-tap delay: a second Down drops through the
+  // element instead of clicking it.
+  let pressTarget = null,
+    pressAt = 0;
 
   // Riding: after an action, Pingu keeps his place on screen while the page
   // scrolls (a "back to top" button takes him to the top with the view).
@@ -228,8 +261,11 @@
   let pTop, pLeft, pRight, pFixed, sTop, sLeft, sRight, sFixed, order;
   const pEl = [],
     sEl = [];
-  // Interactive elements (data-pingu-action), usually a handful.
-  const actionEls = [];
+  // Interactive elements, document px (live boxes are read for fixed ones).
+  let actionCount = 0,
+    actionCapacity = 0;
+  let aTop, aBottom, aLeft, aRight, aFixed;
+  const aEl = [];
 
   // Scanner state.
   let walker = null,
@@ -298,6 +334,67 @@
     sRight = grow(sRight, Float32Array);
     sFixed = grow(sFixed, Uint8Array);
     order = new Uint32Array(capacity);
+  }
+
+  function ensureActionCapacity(n) {
+    if (n <= actionCapacity) return;
+    actionCapacity = Math.max(64, Math.ceil(n * 1.5));
+    const grow2 = (arr, Type) => {
+      const next = new Type(actionCapacity);
+      if (arr) next.set(arr);
+      return next;
+    };
+    aTop = grow2(aTop, Float32Array);
+    aBottom = grow2(aBottom, Float32Array);
+    aLeft = grow2(aLeft, Float32Array);
+    aRight = grow2(aRight, Float32Array);
+    aFixed = grow2(aFixed, Uint8Array);
+  }
+
+  // Can a mouse user click this element? (styles are checked by the caller)
+  function isActionable(el, action) {
+    if (action === "none") return false;
+    if (action) return true;
+    if (el.disabled || el.getAttribute("aria-disabled") === "true")
+      return false;
+    switch (el.tagName) {
+      case "A":
+      case "AREA":
+        if (!el.hasAttribute("href")) return false;
+        break;
+      case "BUTTON":
+      case "SUMMARY":
+        break;
+      case "LABEL": // clicking a label clicks its checkbox, radio...
+        if (!el.control) return false;
+        break;
+      case "INPUT":
+        if (CLICKABLE_INPUTS[el.type] !== 1) return false;
+        break;
+      default: {
+        const role = el.getAttribute("role");
+        if (role === null || CLICKABLE_ROLES[role] !== 1) return false;
+      }
+    }
+    return !el.closest('[data-pingu-action="none"]');
+  }
+
+  // The interactive element at or above `el` (Pingu may stand on the icon
+  // inside a link), or null.
+  function actionTargetOf(el) {
+    for (
+      let e = el, depth = 0;
+      e && e !== document.body && depth < 8;
+      e = e.parentElement, depth++
+    ) {
+      if (isActionable(e, e.getAttribute("data-pingu-action"))) {
+        const cs = getComputedStyle(e);
+        return cs.pointerEvents !== "none" && cs.visibility === "visible"
+          ? e
+          : null;
+      }
+    }
+    return null;
   }
 
   function visibleColor(c) {
@@ -374,20 +471,24 @@
     let n = 0,
       depth = 0;
     hasFixed = false;
-    actionEls.length = 0;
+    let na = 0;
+    ensureActionCapacity(16);
     ensureCapacity(64);
 
     walker.currentNode = document.body;
     for (let el = walker.nextNode(); el; el = walker.nextNode()) {
       while (depth > 0 && !stackEl[depth - 1].contains(el)) depth--;
       const cs = currentStyle;
-      if (currentAction && cs.visibility === "visible") actionEls.push(el);
+      const interactive =
+        cs.visibility === "visible" &&
+        cs.pointerEvents !== "none" &&
+        isActionable(el, currentAction);
       const pos = cs.position;
       const ownFixed = pos === "fixed" || pos === "sticky";
       const fixed = ownFixed || (depth > 0 && stackFixed[depth - 1] === 1);
       const clips = cs.overflowX !== "visible" || cs.overflowY !== "visible";
       const solid = n < max && looksSolid(el, cs);
-      if (!solid && !clips && !ownFixed) continue;
+      if (!solid && !clips && !ownFixed && !interactive) continue;
 
       const r = el.getBoundingClientRect();
       let left = r.left + sx,
@@ -400,6 +501,17 @@
         if (left < stackL[d]) left = stackL[d];
         if (right > stackR[d]) right = stackR[d];
         if (top < stackT[d] || top > stackB[d]) visible = false;
+      }
+
+      if (interactive && visible && right > left && r.height > 0) {
+        if (na >= actionCapacity) ensureActionCapacity(na + 1);
+        aEl[na] = el;
+        aTop[na] = top;
+        aBottom[na] = bottom;
+        aLeft[na] = left;
+        aRight[na] = right;
+        aFixed[na] = fixed ? 1 : 0;
+        na++;
       }
 
       if (
@@ -458,6 +570,8 @@
     pEl.length = n;
     sEl.length = 0;
     count = n;
+    aEl.length = na;
+    actionCount = na;
     scanMs = performance.now() - t0;
     if (debugOn) drawDebug();
   }
@@ -524,23 +638,30 @@
   // ---------------------------------------------------------------------------
   // Physics
 
-  // Head bump: while rising, did the head cross the bottom edge of an
-  // interactive element? Few elements, so their boxes are read live (fixed
-  // buttons move with the scroll).
+  // Head bump: while rising, did the head hit an interactive element?
+  // Boxes come from the last scan, except fixed ones which move with the
+  // scroll and are read live.
   function bump(prevY) {
     const head = y - standH,
       prevHead = prevY - standH;
-    for (let i = 0; i < actionEls.length; i++) {
-      const el = actionEls[i];
-      if (!el.isConnected) continue;
-      const r = el.getBoundingClientRect();
-      const top = r.top + window.scrollY,
+    for (let i = 0; i < actionCount; i++) {
+      let top = aTop[i],
+        bottom = aBottom[i],
+        left = aLeft[i],
+        right = aRight[i];
+      const el = aEl[i];
+      if (aFixed[i] === 1) {
+        const r = el.getBoundingClientRect();
+        top = r.top + window.scrollY;
         bottom = r.bottom + window.scrollY;
+        left = r.left + window.scrollX;
+        right = r.right + window.scrollX;
+      }
       // Hit when the head reaches the bottom edge, or moves up inside the
       // element (it can start inside when standing just under it).
       if (head > bottom || prevHead <= top) continue;
-      const left = r.left + window.scrollX;
-      if (x + halfW <= left || x - halfW >= left + r.width) continue;
+      if (x + halfW <= left || x - halfW >= right) continue;
+      if (!el.isConnected) continue;
       if (prevHead >= bottom) y = bottom + standH;
       vy = 0;
       jumping = flapping = false;
@@ -549,8 +670,50 @@
     }
   }
 
+  // The event sequence of a real mouse click, at the element's center.
+  function simulateClick(el) {
+    const r = el.getBoundingClientRect();
+    const init = {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      view: window,
+      clientX: r.left + r.width / 2,
+      clientY: r.top + r.height / 2,
+      button: 0,
+      buttons: 1,
+    };
+    const pointer = typeof PointerEvent === "function";
+    if (pointer)
+      el.dispatchEvent(
+        new PointerEvent(
+          "pointerdown",
+          Object.assign(
+            { pointerId: 1, pointerType: "mouse", isPrimary: true },
+            init,
+          ),
+        ),
+      );
+    el.dispatchEvent(new MouseEvent("mousedown", init));
+    init.buttons = 0;
+    if (pointer)
+      el.dispatchEvent(
+        new PointerEvent(
+          "pointerup",
+          Object.assign(
+            { pointerId: 1, pointerType: "mouse", isPrimary: true },
+            init,
+          ),
+        ),
+      );
+    el.dispatchEvent(new MouseEvent("mouseup", init));
+    // click() also runs the default action: follow a link, submit a form,
+    // toggle a checkbox or a <details>.
+    el.click();
+  }
+
   function trigger(el, how) {
-    const action = el.getAttribute("data-pingu-action");
+    const action = el.getAttribute("data-pingu-action") || "click";
     if (!reducedMotion && el.animate) {
       // Added to the element's own transform, so hover effects survive.
       el.animate(
@@ -570,7 +733,7 @@
       detail: { action },
     });
     if (el.dispatchEvent(event) && action === "click") {
-      el.click();
+      simulateClick(el);
       startRide();
     }
   }
@@ -625,6 +788,7 @@
     // Drop through the current element.
     if (dropRequest) {
       dropRequest = false;
+      pressTarget = null;
       if (grounded && groundEl) {
         y += DROP_PX;
         vy = 0;
@@ -637,11 +801,16 @@
 
     crouching = grounded && (keys & KEY_DOWN) !== 0;
 
-    // Press: Down on an interactive element.
-    if (pressRequest) {
-      pressRequest = false;
-      if (grounded && groundEl && groundEl.hasAttribute("data-pingu-action"))
-        trigger(groundEl, "press");
+    // Press: Down on an interactive element (or on something inside it).
+    if (pressTarget && now >= pressAt) {
+      const target = pressTarget;
+      pressTarget = null;
+      if (
+        grounded &&
+        groundEl &&
+        (groundEl === target || target.contains(groundEl))
+      )
+        trigger(target, "press");
     }
 
     // Horizontal movement.
@@ -737,7 +906,7 @@
       const prevY = y;
       y += vy * dt;
       if (vy > 0) land(prevY);
-      else if (vy < 0 && actionEls.length > 0) bump(prevY);
+      else if (vy < 0 && actionCount > 0) bump(prevY);
       if (!grounded && y >= worldH) {
         y = worldH;
         vy = 0;
@@ -878,7 +1047,7 @@
       buffer <= 0 &&
       !dropRequest &&
       !flapRequest &&
-      !pressRequest &&
+      !pressTarget &&
       !riding &&
       !cameraPending &&
       !groundMoved
@@ -928,13 +1097,15 @@
   // ---------------------------------------------------------------------------
   // Input
 
+  // Keys belong to the page only while the user types (or moves a slider):
+  // a focused checkbox or button must not freeze Pingu.
   function isTyping(el) {
+    if (!el) return false;
+    if (el.tagName === "INPUT") return CLICKABLE_INPUTS[el.type] !== 1;
     return (
-      !!el &&
-      (el.isContentEditable ||
-        el.tagName === "INPUT" ||
-        el.tagName === "TEXTAREA" ||
-        el.tagName === "SELECT")
+      el.isContentEditable ||
+      el.tagName === "TEXTAREA" ||
+      el.tagName === "SELECT"
     );
   }
 
@@ -964,10 +1135,12 @@
         else if (!grounded && coyote <= 0 && flapsLeft > 0) flapRequest = true;
         else buffer = cfg.jumpBuffer;
       } else if (k === KEY_DOWN) {
-        if (e.timeStamp - lastDownTap < cfg.doubleTap * 1000)
+        if (e.timeStamp - lastDownTap < cfg.doubleTap * 1000) {
           dropRequest = true;
-        else if (groundEl && groundEl.hasAttribute("data-pingu-action"))
-          pressRequest = true;
+        } else if (groundEl) {
+          pressTarget = actionTargetOf(groundEl);
+          pressAt = performance.now() / 1000 + cfg.doubleTap;
+        }
         lastDownTap = e.timeStamp;
       }
     }
@@ -1083,7 +1256,8 @@
     vx = vy = 0;
     facing = -1;
     grounded = crouching = jumping = dropRequest = false;
-    flapping = gliding = flapRequest = pressRequest = riding = false;
+    flapping = gliding = flapRequest = riding = false;
+    pressTarget = null;
     flapsLeft = cfg.maxFlaps;
     groundEl = null;
 
@@ -1124,8 +1298,9 @@
     host.remove();
     host = sprite = debugLayer = groundEl = null;
     pEl.length = 0;
-    actionEls.length = 0;
-    count = 0;
+    aEl.length = 0;
+    count = actionCount = 0;
+    pressTarget = null;
     keys = 0;
     controlled = debugOn = false;
     shownAnim = "";
@@ -1191,7 +1366,7 @@
         ground: describe(groundEl),
         groundFixed,
         riding,
-        actions: actionEls.length,
+        actions: actionCount,
       };
     },
   };

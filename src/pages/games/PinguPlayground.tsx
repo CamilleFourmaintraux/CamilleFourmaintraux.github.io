@@ -137,14 +137,25 @@ function ActionTarget() {
   return (
     <>
       <div className="pingu-course pingu-target-zone">
+        {/* A plain button: no attribute, Pingu finds it on his own. */}
         <button
           ref={ref}
           type="button"
           className="button button-primary pingu-target"
-          data-pingu-action="click"
           onClick={() => setHits((n) => n + 1)}
         >
           {t("pingu.actions.target", { count: hits })}
+        </button>
+        <label className="pingu-target pingu-target-check">
+          <input type="checkbox" /> {t("pingu.actions.checkbox")}
+        </label>
+        <button
+          type="button"
+          className="button pingu-target pingu-target-off"
+          data-pingu-action="none"
+          onClick={() => setLast(t("pingu.actions.mouseOnly"))}
+        >
+          {t("pingu.actions.ignored")}
         </button>
         <div className="pingu-floor" aria-hidden="true" />
       </div>

@@ -1712,7 +1712,10 @@
       "bumped": "Bumped from below!",
       "pressed": "Pressed from above!",
       "target_one": "Hit {{count}} time",
-      "target_other": "Hit {{count}} times"
+      "target_other": "Hit {{count}} times",
+      "checkbox": "A plain checkbox",
+      "ignored": "data-pingu-action=\"none\"",
+      "mouseOnly": "Clicked with the mouse: Pingu leaves this one alone."
     },
     "state": {
       "position": "Position",
@@ -1739,7 +1742,7 @@
     },
     "interact": {
       "title": "Interactive elements",
-      "text": "Elements with data-pingu-action=\"click\" react to Pingu: bump them from below with a jump, or stand on them and press down.",
+      "text": "Every link and button reacts to Pingu, with no change to the page: bump it from below with a jump, or stand on it and press down. It works like a mouse click. Add data-pingu-action=\"none\" to keep an element out of reach, or data-pingu-action=\"click\" to make any other element clickable.",
       "top": "The \"back to top\" button at the bottom right is one of them: scroll down until it appears, climb onto it, then bump or press it to ride back to the top of the page."
     },
     "special": {

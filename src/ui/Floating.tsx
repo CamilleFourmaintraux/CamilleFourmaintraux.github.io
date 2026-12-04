@@ -26,8 +26,6 @@ export default function Floating() {
           type="button"
           className="floating-button"
           onClick={() => window.scrollTo({ top: 0 })}
-          // Pingu (public/js/pingu.js) can bump or press it to ride back up.
-          data-pingu-action="click"
           aria-label={t("topOfPage")}
           title={t("topOfPage")}
         >
