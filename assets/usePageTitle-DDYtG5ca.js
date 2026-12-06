@@ -1,0 +1,1 @@
+import{b as t}from"./react-2ARa34aR.js";import{ba as a}from"./index-BGNUJuaG.js";const r="Camille Fourmaintraux";function s(e){const o=t.useRef(null);return t.useEffect(()=>{document.title=e?`${e} | ${r}`:r},[e]),t.useEffect(()=>{a()&&!window.location.hash.includes("#",1)&&o.current?.focus({preventScroll:!0})},[]),o}export{s as u};
