@@ -134,6 +134,11 @@ const NEW_PAGES: { paths: string[]; page: Page }[] = [
     paths: ["ocean", "sea", "mer"],
     page: lazy(() => import("./pages/games/Ocean")),
   },
+  {
+    // The app has its own addresses after /english (part/3, rush, save...).
+    paths: ["english", "english/*", "anglais", "anglais/*"],
+    page: lazy(() => import("./pages/english/English")),
+  },
 ];
 
 const NotFound = lazy(() => import("./pages/NotFound"));

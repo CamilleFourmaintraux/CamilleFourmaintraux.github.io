@@ -7,6 +7,7 @@ import {
   faFilePdf,
   faEraser,
   faFolderOpen,
+  faLanguage,
   faQrcode,
   faShieldHalved,
 } from "@fortawesome/free-solid-svg-icons";
@@ -58,6 +59,11 @@ export default function Footer() {
             <li>
               <NavLink to="/qr-code-generator">
                 <Icon icon={faQrcode} /> {t("ui.qrGenerator")}
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/english">
+                <Icon icon={faLanguage} /> {t("ui.englishTraining")}
               </NavLink>
             </li>
             <li>

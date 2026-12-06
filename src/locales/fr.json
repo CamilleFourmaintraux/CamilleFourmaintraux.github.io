@@ -52,7 +52,8 @@
     "resetFilters": "Réinitialiser les filtres",
     "cvGenerator": "Générateur de CV",
     "qrGenerator": "Générateur de QR code",
-    "backgroundRemover": "Retirer le fond d'une image"
+    "backgroundRemover": "Retirer le fond d'une image",
+    "englishTraining": "English Training"
   },
   "miku": {
     "title": "Miku",
@@ -1293,6 +1294,23 @@
         "reading": "Lecture de romans de Fantasy"
       },
       "projects": {
+        "englishtraining": {
+          "title": "English Training, préparation au Cambridge C1",
+          "idea_title": "S'entraîner pour un vrai examen",
+          "idea_text": "Je prépare le Cambridge C1 Advanced. Plutôt que d'enchaîner les annales, j'ai construit une application d'entraînement façon Duolingo, directement sur ce site. Elle reprend le format des 8 parties de l'épreuve Reading and Use of English, avec des textes et des questions originaux.",
+          "game_title": "Ludique et motivant",
+          "game_text": "Un mini-jeu chronométré fait gagner du temps aux réponses rapides et en fait perdre aux erreurs. Une série de jours, un objectif quotidien d'XP et des badges donnent envie de revenir chaque jour.",
+          "save_title": "Sans compte ni serveur",
+          "save_text": "Toute la progression est gardée dans le navigateur, dans une sauvegarde versionnée qu'on peut exporter, réimporter ou fusionner avec celle d'un autre appareil. Les prochaines étapes prévoient une correction des écrits par IA, puis l'écoute et l'oral.",
+          "play_link": "Essayer English Training",
+          "skills_title": "Compétences acquises",
+          "skills_list": {
+            "engine": "Moteur d'exercices piloté par les données et correction tolérante",
+            "save": "Sauvegarde locale versionnée, migration, import et fusion",
+            "game": "Logique de jeu testable indépendante du rendu",
+            "a11y": "Formulaires et exercices accessibles au clavier et aux lecteurs d'écran"
+          }
+        },
         "first3dplatformer": {
           "title": "Création de mon premier jeu 3D : un jeu de plateforme !",
           "learn_godot_title": "Apprentissage du moteur Godot",
@@ -1821,5 +1839,229 @@
     "control": "Un petit pingouin habite ce site, Pingu ! Cliquez dessus pour le contrôler avec les flèches du clavier, puis cliquez de nouveau ou appuyez sur Échap pour le lâcher. Vous pouvez aussi l'attraper à la souris et le lancer.",
     "tutorial": "Chaque élément de la page lui sert de plateforme, et il peut même appuyer sur les boutons et les liens. La <tutorial>page de Pingu</tutorial> détaille tous ses mouvements.",
     "help": "Pingu a faim et a besoin de votre aide. <quest>Retrouvez ses poissons</quest> !"
+  },
+  "english": {
+    "title": "English Training",
+    "lead": "Une application d'entraînement à l'anglais, pensée pour préparer le Cambridge C1 Advanced. Exercices au format de l'examen, mini-jeu chronométré, série de jours à entretenir et badges à débloquer.",
+    "privacy": "Votre progression reste dans ce navigateur. Elle peut être exportée dans un fichier et réimportée sur un autre appareil. Les exercices sont originaux, écrits pour cette application dans le format de l'examen.",
+    "partTitle": "Part {{part}} · {{name}}",
+    "tip": "Conseil.",
+    "noExercise": "Pas encore d'exercice à ce niveau pour cette partie.",
+    "items_one": "{{count}} question",
+    "items_other": "{{count}} questions",
+    "best": "meilleur score {{score}} %, {{attempts}} essai(s)",
+    "storageError": "La progression n'a pas pu être enregistrée sur cet appareil (navigation privée ou stockage plein). Exportez votre sauvegarde pour ne pas la perdre.",
+    "nav": {
+      "label": "Navigation de l'application",
+      "home": "Accueil de l'application",
+      "backPart": "Retour à la Part {{part}}"
+    },
+    "stats": {
+      "label": "Votre progression",
+      "streak_one": "jour de série",
+      "streak_other": "jours de série",
+      "freezes_one": "{{count}} joker",
+      "freezes_other": "{{count}} jokers",
+      "today": "{{xp}} / {{goal}} XP aujourd'hui",
+      "goalDone": "Objectif du jour atteint",
+      "goalLeft": "Encore {{xp}} XP pour l'objectif",
+      "totalXp": "XP au total",
+      "bestRush": "Record au C1 Rush"
+    },
+    "calendar": {
+      "title_one": "{{count}} jour d'entraînement sur les {{weeks}} dernières semaines",
+      "title_other": "{{count}} jours d'entraînement sur les {{weeks}} dernières semaines",
+      "xp": "{{xp}} XP"
+    },
+    "settings": {
+      "title": "Réglages",
+      "level": "Niveau",
+      "soon": "bientôt",
+      "goal": "Objectif quotidien",
+      "goalValue": "{{xp}} XP"
+    },
+    "paper": {
+      "title": "Reading and Use of English",
+      "lead": "L'épreuve compte 8 parties et 56 questions en 1 h 30. Entraînez-vous partie par partie.",
+      "done": "{{done}} / {{total}} exercices faits",
+      "rate": "{{rate}} % de réussite"
+    },
+    "parts": {
+      "1": {
+        "name": "Multiple-choice cloze",
+        "desc": "Texte à trous, 4 choix par trou",
+        "long": "Un texte de 8 trous. Pour chaque trou, choisissez le mot qui convient parmi quatre propositions. Cette partie teste surtout le vocabulaire, comme les collocations, expressions figées, nuances de sens et mots suivis d'une préposition précise.",
+        "tip": "Lisez la phrase entière autour du trou. Les mauvaises réponses ont souvent un sens proche mais ne se construisent pas avec le mot qui suit."
+      },
+      "2": {
+        "name": "Open cloze",
+        "desc": "Texte à trous, un mot à trouver",
+        "long": "Un texte de 8 trous, sans propositions. Écrivez un seul mot par trou. Ce sont surtout des mots grammaticaux, comme les prépositions, articles, pronoms relatifs, auxiliaires, mots de liaison.",
+        "tip": "Demandez-vous d'abord quelle nature de mot manque (verbe, préposition, pronom…) avant de chercher le mot lui-même."
+      },
+      "3": {
+        "name": "Word formation",
+        "desc": "Transformer le mot en majuscules",
+        "long": "Un texte de 8 trous. Chaque trou donne un mot racine en majuscules qu'il faut transformer (nom, adjectif, adverbe, forme négative, pluriel) pour qu'il s'intègre à la phrase.",
+        "tip": "Repérez la fonction du mot dans la phrase, puis vérifiez le sens. Beaucoup de pièges demandent un préfixe négatif (un-, in-, dis-) ou un pluriel."
+      },
+      "4": {
+        "name": "Key word transformation",
+        "desc": "Reformuler avec un mot imposé",
+        "long": "Six phrases à reformuler. Complétez la seconde phrase pour qu'elle ait le même sens que la première, en utilisant le mot donné sans le modifier, et en 3 à 6 mots. Chaque phrase vaut 2 points, un par partie de la réponse.",
+        "tip": "Le mot imposé doit apparaître tel quel. Une contraction comme didn't compte pour deux mots."
+      },
+      "5": {
+        "name": "Multiple choice",
+        "desc": "Long texte, questions à 4 choix",
+        "long": "Un long texte suivi de 6 questions à quatre choix. Les questions portent sur le détail, l'opinion de l'auteur, le ton, le sens d'une expression ou le but d'un passage.",
+        "tip": "Les questions suivent l'ordre du texte. Trouvez le passage concerné et éliminez les réponses qui disent plus ou autre chose que le texte."
+      },
+      "6": {
+        "name": "Cross-text multiple matching",
+        "desc": "Quatre avis à comparer",
+        "long": "Quatre courts textes de quatre auteurs sur le même sujet, puis 4 questions. Il faut repérer quel auteur partage ou contredit l'opinion d'un autre sur un point précis.",
+        "tip": "Pour chaque question, notez en une phrase l'avis de chaque auteur sur le point demandé avant de comparer."
+      },
+      "7": {
+        "name": "Gapped text",
+        "desc": "Replacer les paragraphes retirés",
+        "long": "Six paragraphes ont été retirés d'un texte. Remettez chacun à sa place. Un paragraphe en trop ne va nulle part.",
+        "tip": "Appuyez-vous sur les pronoms, les mots de liaison, les noms propres et la chronologie au début et à la fin de chaque trou."
+      },
+      "8": {
+        "name": "Multiple matching",
+        "desc": "Quelle section dit quoi ?",
+        "long": "Un texte en plusieurs sections ou plusieurs courts textes, et 10 affirmations. Pour chaque affirmation, indiquez la section qui correspond. Une section peut être choisie plusieurs fois.",
+        "tip": "Lisez d'abord les affirmations, puis parcourez les textes en cherchant des reformulations plutôt que les mêmes mots."
+      }
+    },
+    "mode": {
+      "question": "Comment voulez-vous faire cet exercice ?",
+      "practice": "Entraînement",
+      "practiceText": "Vérifiez vos réponses autant de fois que vous voulez avant d'afficher la correction.",
+      "exam": "Conditions d'examen",
+      "examText": "Un chronomètre indique le temps conseillé, la correction n'arrive qu'à la fin."
+    },
+    "instructions": {
+      "mcCloze": "For questions 1 to 8, read the text and decide which answer (A, B, C or D) best fits each gap.",
+      "openCloze": "For questions 1 to 8, read the text and think of the word which best fits each gap. Use only one word in each gap.",
+      "wordFormation": "For questions 1 to 8, read the text. Use the word given in capitals to form a word that fits in the gap.",
+      "transformation": "Complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between three and six words, including the word given.",
+      "readingMc": "Read the text and choose the answer (A, B, C or D) which you think fits best according to the text.",
+      "crossText": "Read the four extracts. For each question, choose from the writers A to D. The writers may be chosen more than once.",
+      "gappedText": "Paragraphs have been removed from the text. Choose from the paragraphs A to G the one which fits each gap. There is one extra paragraph which you do not need to use.",
+      "multipleMatching": "Read the text. For each statement, choose the section A to D. The sections may be chosen more than once."
+    },
+    "player": {
+      "check": "Vérifier",
+      "reveal": "Afficher la correction",
+      "finish": "Terminer et corriger",
+      "again": "Recommencer",
+      "score": "{{points}} / {{max}} points",
+      "perfect": "Sans faute !",
+      "retryHint": "Les marques montrent ce qui est juste ou faux. Corrigez puis vérifiez à nouveau, ou affichez la correction.",
+      "right": "juste",
+      "wrong": "faux",
+      "points": "({{points}} / {{max}})",
+      "gap": "Trou {{n}}",
+      "question": "Question {{n}}",
+      "rewrite": "Phrase {{n}}, à compléter avec {{keyword}}",
+      "whichSection": "Which section mentions…",
+      "removed": "Paragraphes retirés",
+      "pickParagraph": "Choisir…",
+      "paragraph": "Paragraphe {{letter}}",
+      "clock": "Temps écoulé {{time}} (conseillé {{minutes}} min)",
+      "note": {
+        "keyword": "Le mot imposé doit apparaître sans être modifié.",
+        "length": "La réponse doit faire de 3 à 6 mots."
+      }
+    },
+    "rush": {
+      "title": "C1 Rush",
+      "teaser": "Répondez au plus de questions possible avant la fin du chrono.",
+      "rules": "Vous partez avec 60 secondes. Collocations, phrasal verbs, grammaire et formation des mots, de plus en plus difficiles.",
+      "ruleFast": "Bonne réponse en moins de {{within}} s, +{{seconds}} s.",
+      "ruleMedium": "Bonne réponse en moins de {{within}} s, +{{seconds}} s, sinon +1 s.",
+      "ruleWrong": "Mauvaise réponse, −{{seconds}} s et le combo retombe.",
+      "ruleCombo": "Les bonnes réponses d'affilée multiplient les points (×1,5, ×2 puis ×3).",
+      "ruleKeys": "Au clavier, répondez avec les touches 1, 2 et 3. Le chrono s'arrête si vous changez d'onglet.",
+      "start": "Lancer une partie",
+      "again": "Rejouer",
+      "timeLeft": "Temps restant",
+      "score": "{{score}} pts",
+      "over": "Temps écoulé !",
+      "finalScore": "{{score}} points",
+      "record": "Nouveau record",
+      "summary": "{{correct}} bonnes réponses sur {{total}}, meilleur combo {{combo}}.",
+      "mistakes": "À revoir",
+      "best": "Meilleurs scores",
+      "bestLine": "{{correct}} bonnes réponses, combo {{combo}}, {{date}}"
+    },
+    "saveView": {
+      "title": "Sauvegarde",
+      "teaser": "Exporter, importer ou effacer votre progression.",
+      "lead": "Toute votre progression est enregistrée dans ce navigateur. Exportez-la dans un fichier pour la garder en sécurité ou la reprendre sur un autre appareil.",
+      "exercises": "Exercices faits",
+      "xp": "XP au total",
+      "longest": "Plus longue série",
+      "games": "Parties de C1 Rush",
+      "export": "Exporter la sauvegarde",
+      "import": "Importer une sauvegarde",
+      "reset": "Tout effacer",
+      "importTitle": "Importer cette sauvegarde ?",
+      "importSummary": "Ce fichier contient {{exercises}} exercice(s) fait(s), {{xp}} XP et une série de {{streak}} jour(s).",
+      "importChoice": "Fusionner garde le meilleur des deux sauvegardes. Remplacer efface la progression actuelle.",
+      "merge": "Fusionner",
+      "replace": "Remplacer",
+      "cancel": "Annuler",
+      "merged": "Sauvegarde fusionnée.",
+      "replaced": "Sauvegarde remplacée.",
+      "resetTitle": "Effacer toute la progression ?",
+      "resetText": "La série, l'XP, les scores et les badges seront effacés de ce navigateur. Pensez à exporter votre sauvegarde avant.",
+      "resetConfirm": "Effacer",
+      "resetDone": "Progression effacée.",
+      "error": {
+        "format": "Ce fichier n'est pas une sauvegarde English Training valide. Rien n'a été modifié.",
+        "future": "Cette sauvegarde vient d'une version plus récente de l'application. Rechargez la page puis réessayez."
+      }
+    },
+    "badges": {
+      "title": "Badges",
+      "unlocked": "débloqué",
+      "locked": "à débloquer",
+      "first": {
+        "name": "Premier pas",
+        "desc": "Terminer un exercice"
+      },
+      "perfect": {
+        "name": "Sans faute",
+        "desc": "Obtenir tous les points d'un exercice"
+      },
+      "allParts": {
+        "name": "Tour complet",
+        "desc": "S'entraîner sur les 8 parties"
+      },
+      "streak7": {
+        "name": "Une semaine",
+        "desc": "Tenir une série de 7 jours"
+      },
+      "streak30": {
+        "name": "Un mois",
+        "desc": "Tenir une série de 30 jours"
+      },
+      "rush100": {
+        "name": "Échauffement",
+        "desc": "Marquer 100 points au C1 Rush"
+      },
+      "rush500": {
+        "name": "Éclair",
+        "desc": "Marquer 500 points au C1 Rush"
+      },
+      "xp1000": {
+        "name": "Assidu",
+        "desc": "Gagner 1 000 XP"
+      }
+    }
   }
 }

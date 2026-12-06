@@ -48,8 +48,14 @@ const WITHOUT_LEGACY = [
   "/ocean",
   "/sea",
   "/mer",
+  "/english",
+  "/anglais",
 ];
 
+/** False for the pages above and for the addresses inside them. */
 export function hasLegacyVersion(pathname: string): boolean {
-  return !WITHOUT_LEGACY.includes(pathname.replace(/\/+$/, ""));
+  const clean = pathname.replace(/\/+$/, "");
+  return !WITHOUT_LEGACY.some(
+    (path) => clean === path || clean.startsWith(`${path}/`),
+  );
 }

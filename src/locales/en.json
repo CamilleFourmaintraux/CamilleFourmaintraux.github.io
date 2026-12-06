@@ -52,7 +52,8 @@
     "resetFilters": "Reset filters",
     "cvGenerator": "CV generator",
     "qrGenerator": "QR code generator",
-    "backgroundRemover": "Background remover"
+    "backgroundRemover": "Background remover",
+    "englishTraining": "English Training"
   },
   "miku": {
     "title": "Miku",
@@ -1293,6 +1294,23 @@
         "reading": "Fantasy Novels"
       },
       "projects": {
+        "englishtraining": {
+          "title": "English Training, Cambridge C1 preparation",
+          "idea_title": "Practising for a real exam",
+          "idea_text": "I am preparing for the Cambridge C1 Advanced exam. Rather than working through past papers alone, I built a Duolingo-style practice app right on this site. It follows the format of the 8 parts of the Reading and Use of English paper, with original texts and questions.",
+          "game_title": "Playful and motivating",
+          "game_text": "A timed mini-game gives time back for quick answers and takes it away for mistakes. A daily streak, an XP goal and badges make you want to come back every day.",
+          "save_title": "No account, no server",
+          "save_text": "All progress lives in the browser, in a versioned save that can be exported, imported again or merged with the one from another device. Next steps include AI feedback on writing, then listening and speaking.",
+          "play_link": "Try English Training",
+          "skills_title": "Skills gained",
+          "skills_list": {
+            "engine": "Data-driven exercise engine with tolerant marking",
+            "save": "Versioned local save, migration, import and merge",
+            "game": "Game logic that can be tested apart from rendering",
+            "a11y": "Exercises and forms accessible with a keyboard and screen readers"
+          }
+        },
         "first3dplatformer": {
           "title": "Creating My First 3D Game: A Platformer!",
           "learn_godot_title": "Learning Godot Engine",
@@ -1821,5 +1839,229 @@
     "control": "A little penguin lives on this website, Pingu! Click him to take control and move him with the arrow keys, then click him again or press Escape to let him go. You can also grab him with the mouse and throw him.",
     "tutorial": "Every element of the page is a platform for him, and he can even press buttons and links. The <tutorial>Pingu page</tutorial> explains all his moves in detail.",
     "help": "Pingu is hungry and needs your help. <quest>Find his fish</quest>!"
+  },
+  "english": {
+    "title": "English Training",
+    "lead": "An English practice app, built to prepare for the Cambridge C1 Advanced exam. Exam-format exercises, a timed mini-game, a daily streak to keep up and badges to unlock.",
+    "privacy": "Your progress stays in this browser. You can export it to a file and import it on another device. The exercises are original, written for this app in the format of the exam.",
+    "partTitle": "Part {{part}} · {{name}}",
+    "tip": "Tip.",
+    "noExercise": "No exercise at this level for this part yet.",
+    "items_one": "{{count}} question",
+    "items_other": "{{count}} questions",
+    "best": "best score {{score}}%, {{attempts}} attempt(s)",
+    "storageError": "Your progress could not be saved on this device (private browsing or full storage). Export your save so you do not lose it.",
+    "nav": {
+      "label": "App navigation",
+      "home": "App home",
+      "backPart": "Back to Part {{part}}"
+    },
+    "stats": {
+      "label": "Your progress",
+      "streak_one": "day streak",
+      "streak_other": "day streak",
+      "freezes_one": "{{count}} streak freeze",
+      "freezes_other": "{{count}} streak freezes",
+      "today": "{{xp}} / {{goal}} XP today",
+      "goalDone": "Daily goal reached",
+      "goalLeft": "{{xp}} XP to go",
+      "totalXp": "total XP",
+      "bestRush": "C1 Rush record"
+    },
+    "calendar": {
+      "title_one": "{{count}} day of practice in the last {{weeks}} weeks",
+      "title_other": "{{count}} days of practice in the last {{weeks}} weeks",
+      "xp": "{{xp}} XP"
+    },
+    "settings": {
+      "title": "Settings",
+      "level": "Level",
+      "soon": "coming soon",
+      "goal": "Daily goal",
+      "goalValue": "{{xp}} XP"
+    },
+    "paper": {
+      "title": "Reading and Use of English",
+      "lead": "The paper has 8 parts and 56 questions in 1 hour 30 minutes. Practise one part at a time.",
+      "done": "{{done}} / {{total}} exercises done",
+      "rate": "{{rate}}% correct"
+    },
+    "parts": {
+      "1": {
+        "name": "Multiple-choice cloze",
+        "desc": "Gapped text, 4 options per gap",
+        "long": "A text with 8 gaps. For each gap, choose the word that fits from four options. This part mostly tests vocabulary, such as collocations, fixed phrases, shades of meaning and words that need a particular preposition.",
+        "tip": "Read the whole sentence around the gap. Wrong options often have a similar meaning but do not go with the word that follows."
+      },
+      "2": {
+        "name": "Open cloze",
+        "desc": "Gapped text, find the word",
+        "long": "A text with 8 gaps and no options. Write one word in each gap. Most answers are grammar words, such as prepositions, articles, relative pronouns, auxiliaries, linking words.",
+        "tip": "First ask what kind of word is missing (verb, preposition, pronoun…), then look for the word itself."
+      },
+      "3": {
+        "name": "Word formation",
+        "desc": "Change the word in capitals",
+        "long": "A text with 8 gaps. Each gap gives a stem word in capitals that you must change (noun, adjective, adverb, negative form, plural) so that it fits the sentence.",
+        "tip": "Work out the job of the word in the sentence, then check the meaning. Many traps need a negative prefix (un-, in-, dis-) or a plural."
+      },
+      "4": {
+        "name": "Key word transformation",
+        "desc": "Rewrite with a given word",
+        "long": "Six sentences to rewrite. Complete the second sentence so that it means the same as the first, using the given word without changing it, in 3 to 6 words. Each sentence is worth 2 marks, one for each part of the answer.",
+        "tip": "The key word must appear unchanged. A contraction such as didn't counts as two words."
+      },
+      "5": {
+        "name": "Multiple choice",
+        "desc": "Long text, 4-option questions",
+        "long": "A long text followed by 6 four-option questions. They test detail, the writer's opinion, tone, the meaning of a phrase or the purpose of a passage.",
+        "tip": "Questions follow the order of the text. Find the right passage, then rule out options that say more than, or something other than, the text."
+      },
+      "6": {
+        "name": "Cross-text multiple matching",
+        "desc": "Compare four opinions",
+        "long": "Four short texts by four writers on the same subject, then 4 questions. You must find which writer shares or contradicts another writer's opinion on a specific point.",
+        "tip": "For each question, sum up each writer's view on that point in a few words before comparing."
+      },
+      "7": {
+        "name": "Gapped text",
+        "desc": "Put the missing paragraphs back",
+        "long": "Six paragraphs have been removed from a text. Put each one back in its place. One extra paragraph does not fit anywhere.",
+        "tip": "Use pronouns, linking words, names and the order of events at the start and end of each gap."
+      },
+      "8": {
+        "name": "Multiple matching",
+        "desc": "Which section says what?",
+        "long": "A text in several sections, or several short texts, and 10 statements. For each statement, choose the matching section. A section may be chosen more than once.",
+        "tip": "Read the statements first, then scan the texts for paraphrases rather than the same words."
+      }
+    },
+    "mode": {
+      "question": "How do you want to do this exercise?",
+      "practice": "Practice",
+      "practiceText": "Check your answers as often as you like before showing the answers.",
+      "exam": "Exam conditions",
+      "examText": "A clock shows the suggested time, and the answers only come at the end."
+    },
+    "instructions": {
+      "mcCloze": "For questions 1 to 8, read the text and decide which answer (A, B, C or D) best fits each gap.",
+      "openCloze": "For questions 1 to 8, read the text and think of the word which best fits each gap. Use only one word in each gap.",
+      "wordFormation": "For questions 1 to 8, read the text. Use the word given in capitals to form a word that fits in the gap.",
+      "transformation": "Complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between three and six words, including the word given.",
+      "readingMc": "Read the text and choose the answer (A, B, C or D) which you think fits best according to the text.",
+      "crossText": "Read the four extracts. For each question, choose from the writers A to D. The writers may be chosen more than once.",
+      "gappedText": "Paragraphs have been removed from the text. Choose from the paragraphs A to G the one which fits each gap. There is one extra paragraph which you do not need to use.",
+      "multipleMatching": "Read the text. For each statement, choose the section A to D. The sections may be chosen more than once."
+    },
+    "player": {
+      "check": "Check",
+      "reveal": "Show answers",
+      "finish": "Finish and mark",
+      "again": "Try again",
+      "score": "{{points}} / {{max}} marks",
+      "perfect": "Full marks!",
+      "retryHint": "The marks show what is right or wrong. Change your answers and check again, or show the answers.",
+      "right": "right",
+      "wrong": "wrong",
+      "points": "({{points}} / {{max}})",
+      "gap": "Gap {{n}}",
+      "question": "Question {{n}}",
+      "rewrite": "Sentence {{n}}, to complete with {{keyword}}",
+      "whichSection": "Which section mentions…",
+      "removed": "Removed paragraphs",
+      "pickParagraph": "Choose…",
+      "paragraph": "Paragraph {{letter}}",
+      "clock": "Time {{time}} (suggested {{minutes}} min)",
+      "note": {
+        "keyword": "The key word must appear unchanged.",
+        "length": "The answer must be 3 to 6 words long."
+      }
+    },
+    "rush": {
+      "title": "C1 Rush",
+      "teaser": "Answer as many questions as you can before the clock runs out.",
+      "rules": "You start with 60 seconds. Collocations, phrasal verbs, grammar and word formation, harder and harder.",
+      "ruleFast": "Right answer within {{within}} s, +{{seconds}} s.",
+      "ruleMedium": "Right answer within {{within}} s, +{{seconds}} s, otherwise +1 s.",
+      "ruleWrong": "Wrong answer, −{{seconds}} s and the combo is lost.",
+      "ruleCombo": "Right answers in a row multiply your points (×1.5, ×2, then ×3).",
+      "ruleKeys": "On a keyboard, answer with keys 1, 2 and 3. The clock stops if you switch tabs.",
+      "start": "Start a game",
+      "again": "Play again",
+      "timeLeft": "Time left",
+      "score": "{{score}} pts",
+      "over": "Time's up!",
+      "finalScore": "{{score}} points",
+      "record": "New record",
+      "summary": "{{correct}} right answers out of {{total}}, best combo {{combo}}.",
+      "mistakes": "To review",
+      "best": "Best scores",
+      "bestLine": "{{correct}} right answers, combo {{combo}}, {{date}}"
+    },
+    "saveView": {
+      "title": "Save",
+      "teaser": "Export, import or erase your progress.",
+      "lead": "All your progress is stored in this browser. Export it to a file to keep it safe or to carry on on another device.",
+      "exercises": "Exercises done",
+      "xp": "Total XP",
+      "longest": "Longest streak",
+      "games": "C1 Rush games",
+      "export": "Export save",
+      "import": "Import a save",
+      "reset": "Erase everything",
+      "importTitle": "Import this save?",
+      "importSummary": "This file holds {{exercises}} exercise(s) done, {{xp}} XP and a {{streak}}-day streak.",
+      "importChoice": "Merge keeps the best of both saves. Replace erases the current progress.",
+      "merge": "Merge",
+      "replace": "Replace",
+      "cancel": "Cancel",
+      "merged": "Save merged.",
+      "replaced": "Save replaced.",
+      "resetTitle": "Erase all progress?",
+      "resetText": "The streak, XP, scores and badges will be erased from this browser. Consider exporting your save first.",
+      "resetConfirm": "Erase",
+      "resetDone": "Progress erased.",
+      "error": {
+        "format": "This file is not a valid English Training save. Nothing was changed.",
+        "future": "This save comes from a newer version of the app. Reload the page and try again."
+      }
+    },
+    "badges": {
+      "title": "Badges",
+      "unlocked": "unlocked",
+      "locked": "locked",
+      "first": {
+        "name": "First step",
+        "desc": "Finish an exercise"
+      },
+      "perfect": {
+        "name": "Flawless",
+        "desc": "Get full marks on an exercise"
+      },
+      "allParts": {
+        "name": "Full tour",
+        "desc": "Practise all 8 parts"
+      },
+      "streak7": {
+        "name": "One week",
+        "desc": "Keep a 7-day streak"
+      },
+      "streak30": {
+        "name": "One month",
+        "desc": "Keep a 30-day streak"
+      },
+      "rush100": {
+        "name": "Warm-up",
+        "desc": "Score 100 points in C1 Rush"
+      },
+      "rush500": {
+        "name": "Lightning",
+        "desc": "Score 500 points in C1 Rush"
+      },
+      "xp1000": {
+        "name": "Dedicated",
+        "desc": "Earn 1,000 XP"
+      }
+    }
   }
 }

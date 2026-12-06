@@ -1,0 +1,242 @@
+import { useCallback, useState, type ReactNode } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+  faArrowLeft,
+  faBookOpen,
+  faCircleCheck,
+  faFire,
+  faLanguage,
+  faTriangleExclamation,
+} from "@fortawesome/free-solid-svg-icons";
+import Icon from "@/ui/Icon";
+import Page from "@/ui/Page";
+import { exercisesOf, findExercise } from "./content";
+import { itemCount } from "./engine/grade";
+import type { RushState } from "./engine/rush";
+import { PARTS, type Exercise, type PartId, type Result } from "./engine/types";
+import { recordExercise, recordRush } from "./save/progress";
+import type { Save } from "./save/schema";
+import { streakStatus } from "./save/streak";
+import { useSave, useToday } from "./save/useSave";
+import Dashboard from "./ui/Dashboard";
+import Player, { type Mode } from "./ui/Player";
+import Rush from "./ui/Rush";
+import SaveManager from "./ui/SaveManager";
+import "./english.css";
+
+/**
+ * English Training: exam practice that keeps its progress in the browser.
+ * Addresses: /english, /english/part/3, /english/exercise/<id>,
+ * /english/rush and /english/save.
+ */
+export default function English() {
+  const { t } = useTranslation();
+  const { save, update, stored } = useSave();
+  const today = useToday();
+  const path = (useParams()["*"] ?? "").split("/").filter(Boolean);
+
+  const onResult = useCallback(
+    (exercise: Exercise, result: Result) =>
+      update((current) =>
+        recordExercise(current, exercise, result, new Date(), today),
+      ),
+    [update, today],
+  );
+  const onRush = useCallback(
+    (state: RushState) =>
+      update((current) => recordRush(current, state, new Date(), today)),
+    [update, today],
+  );
+
+  let title = t("english.title");
+  let body: ReactNode;
+  let isHome = false;
+  const [view, param] = path;
+  const part = Number(param) as PartId;
+  const exercise = view === "exercise" ? findExercise(param ?? "") : undefined;
+
+  if (view === "part" && PARTS.includes(part)) {
+    title = t("english.partTitle", {
+      part,
+      name: t(`english.parts.${part}.name`),
+    });
+    body = <PartView part={part} save={save} />;
+  } else if (exercise) {
+    title = exercise.title;
+    body = (
+      <ExerciseView key={exercise.id} exercise={exercise} onResult={onResult} />
+    );
+  } else if (view === "rush") {
+    title = t("english.rush.title");
+    body = <Rush best={save.rush.best} onFinish={onRush} />;
+  } else if (view === "save") {
+    title = t("english.saveView.title");
+    body = (
+      <SaveManager
+        save={save}
+        today={today}
+        replace={(next) => update(() => next)}
+      />
+    );
+  } else {
+    isHome = true;
+    body = (
+      <Dashboard
+        save={save}
+        today={today}
+        setLevel={(level) =>
+          update((current) => ({
+            ...current,
+            settings: { ...current.settings, level },
+          }))
+        }
+        setGoal={(dailyGoal) =>
+          update((current) => ({
+            ...current,
+            settings: { ...current.settings, dailyGoal },
+          }))
+        }
+      />
+    );
+  }
+
+  const streak = streakStatus(save, today);
+
+  return (
+    <Page
+      title={title}
+      icon={faLanguage}
+      lead={
+        isHome ? (
+          <>
+            <p>{t("english.lead")}</p>
+            <p className="form-note">{t("english.privacy")}</p>
+          </>
+        ) : undefined
+      }
+    >
+      <div className="english">
+        {!isHome && (
+          <nav className="en-topline" aria-label={t("english.nav.label")}>
+            <Link
+              to={exercise ? `/english/part/${exercise.part}` : "/english"}
+              className="link-button"
+            >
+              <Icon icon={faArrowLeft} />
+              {exercise
+                ? t("english.nav.backPart", { part: exercise.part })
+                : t("english.nav.home")}
+            </Link>
+            <span
+              className={`en-mini-streak${streak.doneToday ? " is-done" : ""}`}
+            >
+              <Icon icon={faFire} /> {streak.days}{" "}
+              {t("english.stats.streak", { count: streak.days })}
+            </span>
+          </nav>
+        )}
+        {!stored && (
+          <p className="en-warning" role="alert">
+            <Icon icon={faTriangleExclamation} /> {t("english.storageError")}
+          </p>
+        )}
+        {body}
+      </div>
+    </Page>
+  );
+}
+
+function PartView({ part, save }: { part: PartId; save: Save }) {
+  const { t } = useTranslation();
+  const exercises = exercisesOf(part, save.settings.level);
+  return (
+    <div className="en-part-view">
+      <p className="en-section-lead">{t(`english.parts.${part}.long`)}</p>
+      <p className="en-tip">
+        <strong>{t("english.tip")}</strong> {t(`english.parts.${part}.tip`)}
+      </p>
+      {exercises.length === 0 ? (
+        <p>{t("english.noExercise")}</p>
+      ) : (
+        <ul className="en-exercises">
+          {exercises.map((exercise) => {
+            const record = save.exercises[exercise.id];
+            return (
+              <li key={exercise.id}>
+                <Link
+                  to={`/english/exercise/${exercise.id}`}
+                  className="en-exercise"
+                >
+                  <Icon
+                    icon={record ? faCircleCheck : faBookOpen}
+                    className="en-exercise-icon"
+                  />
+                  <span className="en-exercise-title">{exercise.title}</span>
+                  <span className="en-exercise-meta">
+                    {exercise.level} ·{" "}
+                    {t("english.items", { count: itemCount(exercise) })}
+                    {record &&
+                      ` · ${t("english.best", { score: Math.round(record.bestScore * 100), attempts: record.attempts })}`}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function ExerciseView({
+  exercise,
+  onResult,
+}: {
+  exercise: Exercise;
+  onResult: (exercise: Exercise, result: Result) => void;
+}) {
+  const { t } = useTranslation();
+  const [mode, setMode] = useState<Mode | null>(null);
+
+  if (!mode) {
+    return (
+      <div className="en-mode">
+        <p className="en-section-lead">
+          {t("english.partTitle", {
+            part: exercise.part,
+            name: t(`english.parts.${exercise.part}.name`),
+          })}
+          {" · "}
+          {t("english.items", { count: itemCount(exercise) })}
+        </p>
+        <p>{t("english.mode.question")}</p>
+        <div className="en-cards">
+          <button
+            type="button"
+            className="en-card"
+            onClick={() => setMode("practice")}
+          >
+            <span className="en-card-title">{t("english.mode.practice")}</span>
+            <span>{t("english.mode.practiceText")}</span>
+          </button>
+          <button
+            type="button"
+            className="en-card"
+            onClick={() => setMode("exam")}
+          >
+            <span className="en-card-title">{t("english.mode.exam")}</span>
+            <span>{t("english.mode.examText")}</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <Player
+      exercise={exercise}
+      mode={mode}
+      onResult={(result) => onResult(exercise, result)}
+    />
+  );
+}

@@ -113,6 +113,15 @@ src/legacy/           Previous design
   that the player must not read yet stays out of the game texts. To play in a terminal
   without the browser, run `npm run play:text` (add `-- en` for English), or pipe commands into
   it. The full design is in the "Jeu textuel médiéval fantastique" document.
+- **English Training.** `#/english` lives in `src/pages/english/`. It prepares for the Cambridge
+  C1 Advanced exam and keeps all progress in the browser. The exercises are data in `content/`
+  (original texts in the format of the 8 parts of Reading and Use of English); each one has a
+  stable id, a CEFR level and a kind, and the gaps are written `[[1]]` in the text. `engine/`
+  holds the marking (`grade.ts`, with the Part 4 rules) and the timed game (`rush.ts`), with no
+  React and no real clock. `save/` holds the versioned save (`schema.ts` reads any value back
+  into a valid save and runs the migrations), the streak (`streak.ts`), the records and badges
+  (`progress.ts`) and the export, import and merge. After a change to the save format, raise
+  `SAVE_VERSION` and add a migration.
 
 ## Accessibility
 
