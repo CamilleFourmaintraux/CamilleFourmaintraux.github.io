@@ -43,4 +43,4 @@ export const order = (
   steps: string[],
   why: string,
   context?: Context,
-): OrderItem => ({ kind: "order", prompt, steps, why, context });
+): OrderItem => ({ kind: "order", prompt, order: steps, why, context });

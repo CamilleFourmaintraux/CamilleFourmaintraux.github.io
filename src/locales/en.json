@@ -2084,7 +2084,10 @@
       "systems": "Networks and systems",
       "programming": "Programming",
       "web": "Web and interfaces",
-      "data": "Data"
+      "data": "Data",
+      "foundations": "Calculus basics",
+      "chance": "Probability and statistics",
+      "discrete": "Discrete maths"
     },
     "subjects": {
       "english": "English",
@@ -2098,7 +2101,11 @@
       "sql": "Databases and SQL",
       "probability": "Probability",
       "statistics": "Statistics",
-      "graphs": "Graph theory"
+      "graphs": "Graph theory",
+      "algebra": "Algebra basics",
+      "functions": "Functions, exp and ln",
+      "calculus": "Derivatives and integrals",
+      "simulation": "Simulation"
     },
     "settings": {
       "title": "Streak settings",
@@ -2256,7 +2263,12 @@
         "cards": "Cards reviewed"
       },
       "lead": {
-        "sql": "Databases and SQL, chapter by chapter: relational model, algebra, queries, transactions, design, PL/pgSQL, normalisation and indexes. Short questions corrected right away, spaced-repetition flashcards and an exam-style case. The questions are in French, like the course."
+        "sql": "Databases and SQL, chapter by chapter: relational model, algebra, queries, transactions, design, PL/pgSQL, normalisation and indexes. Short questions corrected right away, spaced-repetition flashcards and an exam-style case. The questions are in French, like the course.",
+        "algebra": "The basics used everywhere in probability: fractions, powers, expanding, equations, inequalities and sums. Every lesson starts with the key points and every question has a hint and a worked solution. Questions are in French, like the course.",
+        "functions": "Values, variations, composition, exponential, logarithm and limits, with worked solutions. Questions are in French, like the course.",
+        "calculus": "Derivatives, antiderivatives, integrals, integration by parts and series, step by step. Questions are in French, like the course.",
+        "probability": "Probability from counting to the central limit theorem: conditioning, discrete and continuous random variables, usual distributions, expectation, variance, law of g(X), minimum and maximum. From very easy to exam level, all with worked solutions. Questions are in French, like the course.",
+        "simulation": "Simulating random variables from a uniform generator: inversion, discrete laws, rejection sampling and Monte Carlo with its confidence interval. Questions are in French, like the course."
       },
       "badges": {
         "first": {
@@ -2287,7 +2299,19 @@
           "name": "A thousand XP",
           "desc": "Earn 1,000 XP in the subject."
         }
-      }
+      },
+      "start_one": "Start the question",
+      "start_other": "Start the {{count}} questions",
+      "recall": "Read the key points again",
+      "essentials": "Key points",
+      "example": "Example.",
+      "hint": "Hint.",
+      "showHint": "Show a hint",
+      "steps": "Step-by-step solution",
+      "numberPlaceholder": "E.g. 3/8 or 0.375",
+      "numberHint": "A fraction or a decimal number, with a point or a comma.",
+      "withCourse_one": "Lesson + {{count}} question",
+      "withCourse_other": "Lesson + {{count}} questions"
     }
   }
 }

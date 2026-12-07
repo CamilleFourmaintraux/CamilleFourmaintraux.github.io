@@ -15,7 +15,7 @@ import {
   reviewCard,
   type CardRecord,
 } from "./cards";
-import type { Course, ItemResult, Lesson } from "./types";
+import type { Course, ItemResult, Lesson, Outline } from "./types";
 
 export const DATA_VERSION = 1;
 /** A lesson counts as mastered from this share of right answers. */
@@ -183,21 +183,23 @@ export const pendingMistakes = (course: Course, save: PracticeSave) =>
     (lesson) => save.data.lessons[lesson.id]?.wrongItems ?? [],
   );
 
-export function progress(course: Course, save: PracticeSave) {
+export function progress(outline: Outline, save: PracticeSave) {
   const { lessons, cards } = save.data;
-  const mastered = course.lessons.filter(
-    (lesson) => (lessons[lesson.id]?.bestScore ?? 0) >= MASTERED,
+  const ids = Object.keys(outline.lessons);
+  const mastered = ids.filter(
+    (id) => (lessons[id]?.bestScore ?? 0) >= MASTERED,
   ).length;
-  const learnt = course.cards.filter(
-    (card) => (cards[card.id]?.box ?? 0) >= LEARNT_BOX,
+  const learnt = outline.cards.filter(
+    (id) => (cards[id]?.box ?? 0) >= LEARNT_BOX,
   ).length;
-  const total = course.lessons.length + course.cards.length;
+  const total = ids.length + outline.cards.length;
   return { mastered, learnt, share: total ? (mastered + learnt) / total : 0 };
 }
 
 /** Badges of every practice subject. Ids are stored in saves. */
-export function practiceBadges(course: Course): Badge<PracticeData>[] {
-  const chapters = course.chapters.map((chapter) => chapter.id);
+export function practiceBadges(outline: Outline): Badge<PracticeData>[] {
+  const lessons = Object.entries(outline.lessons);
+  const chapters = [...new Set(lessons.map(([, chapter]) => chapter))];
   return [
     { id: "first", test: (s) => Object.keys(s.data.lessons).length > 0 },
     {
@@ -208,8 +210,8 @@ export function practiceBadges(course: Course): Badge<PracticeData>[] {
       id: "allChapters",
       test: (s) =>
         chapters.every((chapter) =>
-          course.lessons.some(
-            (lesson) => lesson.chapter === chapter && s.data.lessons[lesson.id],
+          lessons.some(
+            ([id, other]) => other === chapter && s.data.lessons[id],
           ),
         ),
     },

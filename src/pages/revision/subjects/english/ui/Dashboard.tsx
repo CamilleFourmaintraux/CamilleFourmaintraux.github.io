@@ -76,7 +76,7 @@ export default function Dashboard({ save, today, setLevel, setGoal }: Props) {
         <h2 id="en-settings-title" className="sr-only">
           {t("english.settings.title")}
         </h2>
-        <div className="en-setting">
+        <div className="rv-setting">
           <p className="rv-setting-label" id="en-level-label">
             {t("english.settings.level")}
           </p>
@@ -109,7 +109,7 @@ export default function Dashboard({ save, today, setLevel, setGoal }: Props) {
             })}
           </div>
         </div>
-        <div className="en-setting">
+        <div className="rv-setting">
           <p className="rv-setting-label" id="en-goal-label">
             {t("english.settings.goal")}
           </p>

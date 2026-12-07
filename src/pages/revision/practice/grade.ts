@@ -17,6 +17,33 @@ export function normalize(text: string): string {
     .trim();
 }
 
+/** Default margin of a number answer: three decimals are enough. */
+export const TOLERANCE = 0.0005;
+
+/**
+ * A number as typed: "3/8", "-2", "0,375", "0.375", "37,5 %", "1/2,5".
+ * NaN when it is not one of those.
+ */
+export function parseNumber(text: string): number {
+  let value = text
+    .trim()
+    .replace(/[\s\u202f\u00a0]+/g, "")
+    .replace(/[−–]/g, "-")
+    .replace(/,/g, ".");
+  let scale = 1;
+  if (value.endsWith("%")) {
+    scale = 0.01;
+    value = value.slice(0, -1);
+  }
+  const match =
+    /^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/([+-]?(?:\d+\.?\d*|\.\d+)))?$/.exec(value);
+  if (!match) return NaN;
+  const top = Number(match[1]);
+  const bottom = match[2] === undefined ? 1 : Number(match[2]);
+  const result = (top / bottom) * scale;
+  return Number.isFinite(result) ? result : NaN;
+}
+
 /** Items of a list typed as "A, B; C" or "{A, B}", in any order. */
 export const toSet = (text: string) =>
   [
@@ -73,9 +100,17 @@ export function isCorrect(item: Item, answer: Answer | undefined): boolean {
     case "order":
       return (
         Array.isArray(answer) &&
-        answer.length === item.steps.length &&
-        answer.every((step, index) => step === item.steps[index])
+        answer.length === item.order.length &&
+        answer.every((step, index) => step === item.order[index])
       );
+    case "number": {
+      if (typeof answer !== "string") return false;
+      const given = parseNumber(answer);
+      return (
+        !Number.isNaN(given) &&
+        Math.abs(given - item.value) <= (item.tolerance ?? TOLERANCE)
+      );
+    }
   }
 }
 
@@ -91,6 +126,8 @@ export function rightAnswer(item: Item): string {
     case "short":
       return item.answers[0];
     case "order":
-      return item.steps.join(" → ");
+      return item.order.join(" → ");
+    case "number":
+      return item.shown ?? String(item.value).replace(".", ",");
   }
 }

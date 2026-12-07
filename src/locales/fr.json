@@ -2084,7 +2084,10 @@
       "systems": "Réseaux et systèmes",
       "programming": "Programmation",
       "web": "Web et interfaces",
-      "data": "Données"
+      "data": "Données",
+      "foundations": "Les bases du calcul",
+      "chance": "Probabilités et statistiques",
+      "discrete": "Maths discrètes"
     },
     "subjects": {
       "english": "Anglais",
@@ -2098,7 +2101,11 @@
       "sql": "Bases de données et SQL",
       "probability": "Probabilités",
       "statistics": "Statistiques",
-      "graphs": "Théorie des graphes"
+      "graphs": "Théorie des graphes",
+      "algebra": "Calcul et algèbre",
+      "functions": "Fonctions, exp et ln",
+      "calculus": "Dérivées et intégrales",
+      "simulation": "Simulation"
     },
     "settings": {
       "title": "Réglages des séries",
@@ -2256,7 +2263,12 @@
         "cards": "Cartes revues"
       },
       "lead": {
-        "sql": "Bases de données et SQL, chapitre par chapitre : modèle relationnel, algèbre, requêtes, transactions, conception, PL/pgSQL, normalisation et index. Des questions courtes avec la correction tout de suite, des flashcards à répétition espacée et un cas type examen."
+        "sql": "Bases de données et SQL, chapitre par chapitre : modèle relationnel, algèbre, requêtes, transactions, conception, PL/pgSQL, normalisation et index. Des questions courtes avec la correction tout de suite, des flashcards à répétition espacée et un cas type examen.",
+        "algebra": "Les bases du calcul qui servent partout en probabilités, comme les fractions, les puissances, le développement, les équations, les inégalités et les sommes. Chaque leçon commence par l'essentiel du cours, et chaque question a un indice et un corrigé pas à pas.",
+        "functions": "Images, variations, composées, exponentielle, logarithme et limites. Les outils pour lire une densité ou une fonction de répartition, avec des corrigés détaillés.",
+        "calculus": "Dérivées, primitives, intégrales, intégration par parties et séries. Tout ce qu'il faut pour calculer une densité, une probabilité ou une espérance, étape par étape.",
+        "probability": "Les probabilités, du dénombrement au théorème central limite. Conditionnement, variables discrètes et à densité, lois usuelles, espérance, variance, loi de g(X), minimum et maximum. Des exercices progressifs, des plus faciles au niveau examen, tous corrigés pas à pas.",
+        "simulation": "Simuler des variables aléatoires à partir d'un générateur uniforme. Inversion, lois discrètes, méthode du rejet et Monte-Carlo avec son intervalle de confiance."
       },
       "badges": {
         "first": {
@@ -2287,7 +2299,19 @@
           "name": "Mille XP",
           "desc": "Gagner 1 000 XP dans la matière."
         }
-      }
+      },
+      "start_one": "Commencer la question",
+      "start_other": "Commencer les {{count}} questions",
+      "recall": "Revoir l'essentiel du cours",
+      "essentials": "L'essentiel",
+      "example": "Exemple.",
+      "hint": "Indice.",
+      "showHint": "Afficher un indice",
+      "steps": "Corrigé pas à pas",
+      "numberPlaceholder": "Ex. 3/8 ou 0,375",
+      "numberHint": "Fraction ou nombre décimal, avec une virgule ou un point.",
+      "withCourse_one": "Cours + {{count}} question",
+      "withCourse_other": "Cours + {{count}} questions"
     }
   }
 }

@@ -1,12 +1,16 @@
 import {
   faBrain,
+  faCalculator,
   faChartColumn,
+  faChartLine,
   faCodeBranch,
   faDatabase,
   faDiagramProject,
   faDice,
   faDisplay,
+  faFlask,
   faGear,
+  faInfinity,
   faLanguage,
   faNetworkWired,
   faShuffle,
@@ -79,9 +83,53 @@ export const SUBJECTS: SubjectInfo[] = [
     path: "/revisions/sql",
   },
 
-  { id: "probability", category: "maths", icon: faDice },
-  { id: "statistics", category: "maths", icon: faChartColumn },
-  { id: "graphs", category: "maths", icon: faDiagramProject },
+  {
+    id: "algebra",
+    category: "maths",
+    group: "foundations",
+    icon: faCalculator,
+    path: "/revisions/algebra",
+  },
+  {
+    id: "functions",
+    category: "maths",
+    group: "foundations",
+    icon: faChartLine,
+    path: "/revisions/functions",
+  },
+  {
+    id: "calculus",
+    category: "maths",
+    group: "foundations",
+    icon: faInfinity,
+    path: "/revisions/calculus",
+  },
+  {
+    id: "probability",
+    category: "maths",
+    group: "chance",
+    icon: faDice,
+    path: "/revisions/probability",
+  },
+  {
+    id: "simulation",
+    category: "maths",
+    group: "chance",
+    icon: faFlask,
+    path: "/revisions/simulation",
+  },
+  {
+    id: "statistics",
+    category: "maths",
+    group: "chance",
+    icon: faChartColumn,
+  },
+  {
+    id: "graphs",
+    category: "maths",
+    group: "discrete",
+    icon: faDiagramProject,
+  },
 ];
 
 export const CATEGORY_ICONS: Record<CategoryId, IconDefinition> = {

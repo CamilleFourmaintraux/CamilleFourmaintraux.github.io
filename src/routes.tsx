@@ -149,6 +149,35 @@ const NEW_PAGES: { paths: string[]; page: Page }[] = [
     paths: ["revisions/sql", "revisions/sql/*"],
     page: lazy(() => import("./pages/revision/subjects/sql/Sql")),
   },
+  // Maths: each subject has lessons, mistakes, flashcards and a save.
+  {
+    paths: ["revisions/algebra", "revisions/algebra/*"],
+    page: lazy(() => import("./pages/revision/subjects/maths/algebra/Algebra")),
+  },
+  {
+    paths: ["revisions/functions", "revisions/functions/*"],
+    page: lazy(
+      () => import("./pages/revision/subjects/maths/functions/Functions"),
+    ),
+  },
+  {
+    paths: ["revisions/calculus", "revisions/calculus/*"],
+    page: lazy(
+      () => import("./pages/revision/subjects/maths/calculus/Calculus"),
+    ),
+  },
+  {
+    paths: ["revisions/probability", "revisions/probability/*"],
+    page: lazy(
+      () => import("./pages/revision/subjects/maths/probability/Probability"),
+    ),
+  },
+  {
+    paths: ["revisions/simulation", "revisions/simulation/*"],
+    page: lazy(
+      () => import("./pages/revision/subjects/maths/simulation/Simulation"),
+    ),
+  },
   {
     // Addresses of English Training from before the hub.
     paths: ["english", "english/*", "anglais", "anglais/*"],

@@ -3,21 +3,27 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   faArrowRight,
+  faBookOpen,
   faCheck,
   faCircleCheck,
   faCircleXmark,
+  faLightbulb,
+  faPlay,
   faRotateLeft,
 } from "@fortawesome/free-solid-svg-icons";
 import Icon from "@/ui/Icon";
 import { isCorrect, rightAnswer, shuffle } from "../grade";
-import type { Answer, Item, ItemResult } from "../types";
+import type { Answer, Intro, Item, ItemResult } from "../types";
 import ContextView from "./ContextView";
 import ItemInput from "./ItemInput";
+import Rich from "./Rich";
 
 export type PlayItem = { id: string; item: Item };
 
 type Props = {
   items: PlayItem[];
+  /** The lesson in short, shown before the first question. */
+  intro?: Intro;
   /** XP earned for these results, shown at the end. */
   xpFor: (results: ItemResult[]) => number;
   /** Called once, when the last answer is checked. */
@@ -28,6 +34,7 @@ type Props = {
 /** One question at a time, with the answer and its explanation right away. */
 export default function LessonPlayer({
   items,
+  intro,
   xpFor,
   onFinish,
   backTo,
@@ -39,6 +46,8 @@ export default function LessonPlayer({
   const [checked, setChecked] = useState(false);
   const [results, setResults] = useState<ItemResult[]>([]);
   const [replay, setReplay] = useState<PlayItem[] | null>(null);
+  const [started, setStarted] = useState(!intro);
+  const [hint, setHint] = useState(false);
   const feedbackRef = useRef<HTMLDivElement>(null);
   const questionRef = useRef<HTMLHeadingElement>(null);
 
@@ -49,7 +58,7 @@ export default function LessonPlayer({
   // Steps of an ordering item start in a mixed order that is never the right one.
   const initialOrder = useMemo(() => {
     if (!current || current.item.kind !== "order") return undefined;
-    const steps = current.item.steps;
+    const steps = current.item.order;
     for (let seed = index + 7 + round; seed < index + 50 + round; seed++) {
       const mixed = shuffle(steps, seed);
       if (mixed.some((step, rank) => step !== steps[rank])) return mixed;
@@ -59,6 +68,26 @@ export default function LessonPlayer({
 
   if (list.length === 0)
     return <p className="empty">{t("revision.practice.nothing")}</p>;
+
+  if (!started && intro)
+    return (
+      <div className="pr-player">
+        <IntroView intro={intro} />
+        <div className="page-actions">
+          <button
+            type="button"
+            className="button button-primary"
+            onClick={() => {
+              setStarted(true);
+              requestAnimationFrame(() => questionRef.current?.focus());
+            }}
+          >
+            <Icon icon={faPlay} />
+            {t("revision.practice.start", { count: items.length })}
+          </button>
+        </div>
+      </div>
+    );
 
   const given =
     answer === undefined && current?.item.kind === "order"
@@ -84,6 +113,7 @@ export default function LessonPlayer({
     setIndex(index + 1);
     setAnswer(undefined);
     setChecked(false);
+    setHint(false);
     requestAnimationFrame(() => questionRef.current?.focus());
   };
 
@@ -93,6 +123,7 @@ export default function LessonPlayer({
     setIndex(0);
     setAnswer(undefined);
     setChecked(false);
+    setHint(false);
     setResults([]);
   };
 
@@ -118,7 +149,9 @@ export default function LessonPlayer({
             </h2>
             <ul className="pr-missed">
               {missed.map((play) => (
-                <li key={play.id}>{play.item.prompt}</li>
+                <li key={play.id}>
+                  <Rich text={play.item.prompt} />
+                </li>
               ))}
             </ul>
           </>
@@ -166,8 +199,18 @@ export default function LessonPlayer({
         </span>
       </div>
 
+      {intro && (
+        <details className="pr-recall">
+          <summary>
+            <Icon icon={faBookOpen} />
+            {t("revision.practice.recall")}
+          </summary>
+          <IntroView intro={intro} />
+        </details>
+      )}
+
       <h2 className="pr-prompt" tabIndex={-1} ref={questionRef}>
-        {item.prompt}
+        <Rich text={item.prompt} />
       </h2>
       <ContextView context={item.context} />
       <ItemInput
@@ -179,6 +222,27 @@ export default function LessonPlayer({
         onSubmit={check}
         initialOrder={initialOrder}
       />
+
+      {item.hint && !checked && (
+        <div className="pr-hint">
+          {hint ? (
+            <p>
+              <Icon icon={faLightbulb} />{" "}
+              <strong>{t("revision.practice.hint")}</strong>{" "}
+              <Rich text={item.hint} />
+            </p>
+          ) : (
+            <button
+              type="button"
+              className="link-button"
+              onClick={() => setHint(true)}
+            >
+              <Icon icon={faLightbulb} />
+              {t("revision.practice.showHint")}
+            </button>
+          )}
+        </div>
+      )}
 
       <div aria-live="polite">
         {checked && (
@@ -197,13 +261,23 @@ export default function LessonPlayer({
               <p>
                 <strong>{t("revision.practice.expected")}</strong>{" "}
                 <span className="pr-expected">
-                  {item.kind === "truefalse"
-                    ? t(`revision.practice.${item.answer}`)
-                    : rightAnswer(item)}
+                  {item.kind === "truefalse" ? (
+                    t(`revision.practice.${item.answer}`)
+                  ) : (
+                    <Rich text={rightAnswer(item)} />
+                  )}
                 </span>
               </p>
             )}
-            <p className="pr-why">{item.why}</p>
+            <p className="pr-why">
+              <Rich text={item.why} />
+            </p>
+            {item.steps && (
+              <details className="pr-steps" open={!correct}>
+                <summary>{t("revision.practice.steps")}</summary>
+                <Steps steps={item.steps} />
+              </details>
+            )}
           </div>
         )}
       </div>
@@ -237,5 +311,43 @@ export default function LessonPlayer({
         )}
       </div>
     </div>
+  );
+}
+
+function Steps({ steps }: { steps: string[] }) {
+  return (
+    <ol className="pr-step-list">
+      {steps.map((step, index) => (
+        <li key={index}>
+          <Rich text={step} />
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** The lesson in short: key points and a worked example. */
+function IntroView({ intro }: { intro: Intro }) {
+  const { t } = useTranslation();
+  return (
+    <section className="pr-intro" aria-label={t("revision.practice.recall")}>
+      <h2 className="rv-section-title">{t("revision.practice.essentials")}</h2>
+      <ul className="pr-points">
+        {intro.points.map((point, index) => (
+          <li key={index}>
+            <Rich text={point} />
+          </li>
+        ))}
+      </ul>
+      {intro.example && (
+        <div className="pr-example">
+          <p className="pr-example-title">
+            <strong>{t("revision.practice.example")}</strong>{" "}
+            <Rich text={intro.example.prompt} />
+          </p>
+          <Steps steps={intro.example.steps} />
+        </div>
+      )}
+    </section>
   );
 }

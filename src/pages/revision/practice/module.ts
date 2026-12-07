@@ -8,12 +8,15 @@ import {
   readData,
   type PracticeData,
 } from "./data";
-import type { Course } from "./types";
+import type { Outline } from "./types";
 
-/** The hub module of a subject made of lessons and flashcards. */
+/**
+ * The hub module of a subject made of lessons and flashcards. It takes the
+ * outline of the course, not its content (see Outline).
+ */
 export function practiceModule(
   id: string,
-  course: Course,
+  outline: Outline,
 ): SubjectModule<PracticeData> {
   return {
     id,
@@ -21,8 +24,8 @@ export function practiceModule(
     newData,
     readData,
     mergeData,
-    badges: practiceBadges(course),
-    progress: (save) => ({ share: progress(course, save).share }),
+    badges: practiceBadges(outline),
+    progress: (save) => ({ share: progress(outline, save).share }),
     facts: (save) => [
       {
         key: "revision.practice.facts.lessons",

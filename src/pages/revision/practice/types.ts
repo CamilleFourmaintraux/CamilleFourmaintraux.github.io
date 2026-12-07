@@ -26,6 +26,10 @@ type Base = {
   context?: Context;
   /** Explanation shown after the answer. */
   why: string;
+  /** Worked solution, one step per line, shown after the answer. */
+  steps?: string[];
+  /** A nudge the player can open before answering. */
+  hint?: string;
 };
 
 /** One right option, or several (then every right one must be ticked). */
@@ -48,18 +52,43 @@ export type ShortItem = Base & {
   placeholder?: string;
 };
 
-/** Steps to put back in order; `steps` is the right order. */
-export type OrderItem = Base & { kind: "order"; steps: string[] };
+/** Steps to put back in order; `order` is the right order. */
+export type OrderItem = Base & { kind: "order"; order: string[] };
 
-export type Item = ChoiceItem | TrueFalseItem | ShortItem | OrderItem;
+/**
+ * A number typed in, as a fraction ("3/8"), a decimal ("0,375" or "0.375")
+ * or a percentage ("37,5 %"). Right within `tolerance` (default 0.0005).
+ */
+export type NumberItem = Base & {
+  kind: "number";
+  value: number;
+  tolerance?: number;
+  /** The answer as written in the feedback, such as "3/8 = 0,375". */
+  shown?: string;
+};
+
+export type Item =
+  | ChoiceItem
+  | TrueFalseItem
+  | ShortItem
+  | OrderItem
+  | NumberItem;
 
 /** An answer as the player gives it. */
 export type Answer = number | number[] | boolean | string | string[];
+
+/** What to know before the questions, shown first and kept at hand. */
+export type Intro = {
+  points: string[];
+  /** A worked example, step by step. */
+  example?: { prompt: string; steps: string[] };
+};
 
 export type Lesson = {
   id: string;
   chapter: string;
   title: string;
+  intro?: Intro;
   items: Item[];
 };
 
@@ -83,7 +112,29 @@ export type Course = {
   chapters: Chapter[];
   lessons: Lesson[];
   cards: Card[];
+  /**
+   * Text uses the light maths writing of rich.ts: x^{2}, u_{n}, e^{-x}.
+   * Off for courses where ^ and _ are plain characters (SQL).
+   */
+  math?: boolean;
 };
+
+/**
+ * What the hub needs of a course: lesson ids with their chapter, and card
+ * ids. Kept apart from the content so that the hub and the home page do not
+ * load every question of every subject.
+ */
+export type Outline = {
+  lessons: Record<string, string>;
+  cards: string[];
+};
+
+export const outlineOf = (course: Course): Outline => ({
+  lessons: Object.fromEntries(
+    course.lessons.map((lesson) => [lesson.id, lesson.chapter]),
+  ),
+  cards: course.cards.map((card) => card.id),
+});
 
 export type ItemResult = {
   id: string;

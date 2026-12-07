@@ -194,6 +194,80 @@
     padding-left: 1.2em;
   }
 
+  /* ---------- Course in short, hints and worked solutions ---------- */
+  .pr-intro {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-l);
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+  .pr-intro .rv-section-title {
+    margin: 0;
+  }
+  .pr-points {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding-left: 1.2em;
+    line-height: 1.6;
+  }
+  .pr-example {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-m);
+  }
+  .pr-example-title {
+    margin: 0;
+  }
+  .pr-step-list {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding-left: 1.4em;
+    line-height: 1.6;
+  }
+  .pr-recall > summary,
+  .pr-steps > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .pr-recall[open] > summary {
+    margin-bottom: var(--space-3);
+  }
+  .pr-steps {
+    color: var(--ink);
+  }
+  .pr-steps[open] > summary {
+    margin-bottom: var(--space-2);
+  }
+  .pr-hint p {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    border-radius: var(--radius-m);
+  }
+  .pr-hint .link-button,
+  .pr-hint p {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+  }
+  .pr-subject sup,
+  .pr-subject sub {
+    font-size: 0.72em;
+    line-height: 0;
+  }
+
   /* ---------- Flashcards ---------- */
   .pr-card {
     display: grid;

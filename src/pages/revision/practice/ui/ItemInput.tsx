@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { faArrowDown, faArrowUp } from "@fortawesome/free-solid-svg-icons";
 import Icon from "@/ui/Icon";
 import type { Answer, Item } from "../types";
+import Rich from "./Rich";
 
 type Props = {
   item: Item;
@@ -55,7 +56,9 @@ export default function ItemInput({
                   )
                 }
               />
-              <span>{option}</span>
+              <span>
+                <Rich text={option} />
+              </span>
             </label>
           ))}
         </fieldset>
@@ -79,6 +82,7 @@ export default function ItemInput({
           ))}
         </fieldset>
       );
+    case "number":
     case "short":
       return (
         <div className="field pr-short">
@@ -90,7 +94,12 @@ export default function ItemInput({
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
-            placeholder={item.placeholder}
+            inputMode={item.kind === "number" ? "decimal" : undefined}
+            placeholder={
+              item.kind === "number"
+                ? t("revision.practice.numberPlaceholder")
+                : item.placeholder
+            }
             onChange={(event) => onChange(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter") {
@@ -99,15 +108,18 @@ export default function ItemInput({
               }
             }}
           />
-          {item.set && (
+          {item.kind === "short" && item.set && (
             <p className="form-note">{t("revision.practice.setHint")}</p>
+          )}
+          {item.kind === "number" && (
+            <p className="form-note">{t("revision.practice.numberHint")}</p>
           )}
         </div>
       );
     case "order": {
       const steps = Array.isArray(value)
         ? (value as string[])
-        : (initialOrder ?? item.steps);
+        : (initialOrder ?? item.order);
       const move = (index: number, offset: number) => {
         const next = [...steps];
         [next[index], next[index + offset]] = [
@@ -121,7 +133,9 @@ export default function ItemInput({
           {steps.map((step, index) => (
             <li key={step}>
               <span className="pr-order-rank">{index + 1}</span>
-              <span className="pr-order-text">{step}</span>
+              <span className="pr-order-text">
+                <Rich text={step} />
+              </span>
               <span className="pr-order-moves">
                 <button
                   type="button"

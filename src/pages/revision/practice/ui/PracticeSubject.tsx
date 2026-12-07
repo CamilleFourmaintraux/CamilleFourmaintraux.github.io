@@ -36,9 +36,11 @@ import {
   type PracticeData,
   type PracticeSave,
 } from "../data";
-import { itemId, type Course, type ItemResult } from "../types";
+import { itemId, outlineOf, type Course, type ItemResult } from "../types";
 import CardReview from "./CardReview";
 import LessonPlayer, { type PlayItem } from "./LessonPlayer";
+import { MathText } from "./MathText";
+import Rich from "./Rich";
 import "../../revision.css";
 import "../practice.css";
 
@@ -97,6 +99,7 @@ export default function PracticeSubject({ module, course }: Props) {
     body = (
       <LessonPlayer
         key={lesson.id}
+        intro={lesson.intro}
         items={lesson.items.map((item, index) => ({
           id: itemId(lesson.id, index),
           item,
@@ -179,29 +182,31 @@ export default function PracticeSubject({ module, course }: Props) {
         ) : undefined
       }
     >
-      <div className="revision pr-subject">
-        <SubjectTrail subject={module.id} />
-        {!isHome && (
-          <nav className="rv-topline" aria-label={t("revision.trail")}>
-            <Link to={base} className="link-button">
-              <Icon icon={faArrowLeft} />
-              {name}
-            </Link>
-            <span
-              className={`rv-mini-streak${streak.doneToday ? " is-done" : ""}`}
-            >
-              <Icon icon={faFire} /> {streak.days}{" "}
-              {t("revision.streak.days", { count: streak.days })}
-            </span>
-          </nav>
-        )}
-        {!stored && (
-          <p className="rv-warning" role="alert">
-            <Icon icon={faTriangleExclamation} /> {t("revision.storageError")}
-          </p>
-        )}
-        {body}
-      </div>
+      <MathText.Provider value={Boolean(course.math)}>
+        <div className="revision pr-subject">
+          <SubjectTrail subject={module.id} />
+          {!isHome && (
+            <nav className="rv-topline" aria-label={t("revision.trail")}>
+              <Link to={base} className="link-button">
+                <Icon icon={faArrowLeft} />
+                {name}
+              </Link>
+              <span
+                className={`rv-mini-streak${streak.doneToday ? " is-done" : ""}`}
+              >
+                <Icon icon={faFire} /> {streak.days}{" "}
+                {t("revision.streak.days", { count: streak.days })}
+              </span>
+            </nav>
+          )}
+          {!stored && (
+            <p className="rv-warning" role="alert">
+              <Icon icon={faTriangleExclamation} /> {t("revision.storageError")}
+            </p>
+          )}
+          {body}
+        </div>
+      </MathText.Provider>
     </Page>
   );
 }
@@ -223,7 +228,7 @@ function Dashboard({
   const streak = streakStatus(save.streak, today);
   const xpToday = xpOn(save, today);
   const goal = save.settings.dailyGoal;
-  const state = progress(course, save);
+  const state = progress(outlineOf(course), save);
   const due = dueCards(course, save, today).length;
   const mistakes = pendingMistakes(course, save).length;
 
@@ -274,7 +279,7 @@ function Dashboard({
       <Calendar save={save} today={today} />
 
       <section className="rv-settings" aria-labelledby="pr-goal-label">
-        <div className="en-setting">
+        <div className="rv-setting">
           <p className="rv-setting-label" id="pr-goal-label">
             {t("revision.common.goal")}
           </p>
@@ -339,9 +344,11 @@ function Dashboard({
           >
             <h2 id={`pr-ch-${chapter.id}`} className="rv-section-title">
               <span className="rv-part-number">{number + 1}</span>
-              {chapter.title}
+              <Rich text={chapter.title} />
             </h2>
-            <p className="rv-section-lead">{chapter.summary}</p>
+            <p className="rv-section-lead">
+              <Rich text={chapter.summary} />
+            </p>
             <ul className="rv-exercises">
               {lessons.map((lesson) => {
                 const record = save.data.lessons[lesson.id];
@@ -355,11 +362,16 @@ function Dashboard({
                         icon={record ? faCircleCheck : faBookOpen}
                         className="rv-exercise-icon"
                       />
-                      <span className="rv-exercise-title">{lesson.title}</span>
+                      <span className="rv-exercise-title">
+                        <Rich text={lesson.title} />
+                      </span>
                       <span className="rv-exercise-meta">
-                        {t("revision.practice.questions", {
-                          count: lesson.items.length,
-                        })}
+                        {t(
+                          lesson.intro
+                            ? "revision.practice.withCourse"
+                            : "revision.practice.questions",
+                          { count: lesson.items.length },
+                        )}
                         {record &&
                           ` · ${t("revision.common.best", {
                             score: Math.round(record.bestScore * 100),
@@ -375,7 +387,10 @@ function Dashboard({
         );
       })}
 
-      <Badges save={save} ids={practiceBadges(course).map((b) => b.id)} />
+      <Badges
+        save={save}
+        ids={practiceBadges(outlineOf(course)).map((b) => b.id)}
+      />
     </div>
   );
 }

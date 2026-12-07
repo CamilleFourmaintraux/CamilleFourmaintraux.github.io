@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { Context } from "../types";
+import Rich from "./Rich";
 
 /** Code and tables shown with a question. */
 export default function ContextView({ context }: { context?: Context }) {
@@ -12,12 +13,14 @@ export default function ContextView({ context }: { context?: Context }) {
           {context.tables.map((table) => (
             <div key={table.name} className="pr-table-wrap">
               <table className="pr-table">
-                <caption>{table.name}</caption>
+                <caption>
+                  <Rich text={table.name} />
+                </caption>
                 <thead>
                   <tr>
                     {table.columns.map((column) => (
                       <th key={column} scope="col">
-                        {column}
+                        <Rich text={column} />
                       </th>
                     ))}
                   </tr>
@@ -30,7 +33,7 @@ export default function ContextView({ context }: { context?: Context }) {
                           {value === null ? (
                             <span className="pr-null">NULL</span>
                           ) : (
-                            value
+                            <Rich text={String(value)} />
                           )}
                         </td>
                       ))}

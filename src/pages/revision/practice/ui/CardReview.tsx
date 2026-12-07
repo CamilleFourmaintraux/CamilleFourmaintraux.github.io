@@ -8,6 +8,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import Icon from "@/ui/Icon";
 import type { Card } from "../types";
+import Rich from "./Rich";
 
 /** Most cards in one session. */
 const SESSION = 20;
@@ -78,11 +79,17 @@ export default function CardReview({
         </span>
       </div>
       <article className="pr-card" aria-live="polite">
-        <p className="pr-card-chapter">{chapterTitle(card.chapter)}</p>
-        <h2 className="pr-prompt">{card.front}</h2>
+        <p className="pr-card-chapter">
+          <Rich text={chapterTitle(card.chapter)} />
+        </p>
+        <h2 className="pr-prompt">
+          <Rich text={card.front} />
+        </h2>
         {shown && (
           <div className="pr-card-back">
-            <p>{card.back}</p>
+            <p>
+              <Rich text={card.back} />
+            </p>
             {card.code && (
               <pre className="pr-code">
                 <code>{card.code}</code>
