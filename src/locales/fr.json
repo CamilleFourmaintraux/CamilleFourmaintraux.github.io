@@ -2171,6 +2171,10 @@
     "subjects": {
       "english": "Anglais",
       "spanish": "Espagnol",
+      "portuguese": "Portugais",
+      "italian": "Italien",
+      "german": "Allemand",
+      "esperanto": "Espéranto",
       "network": "Réseau",
       "concurrency": "Programmation concurrente",
       "functional": "Programmation fonctionnelle",

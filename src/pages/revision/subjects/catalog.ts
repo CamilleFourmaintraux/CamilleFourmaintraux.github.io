@@ -48,6 +48,10 @@ export const SUBJECTS: SubjectInfo[] = [
     path: "/revisions/english",
   },
   { id: "spanish", category: "languages", icon: faLanguage },
+  { id: "portuguese", category: "languages", icon: faLanguage },
+  { id: "italian", category: "languages", icon: faLanguage },
+  { id: "german", category: "languages", icon: faLanguage },
+  { id: "esperanto", category: "languages", icon: faLanguage },
 
   {
     id: "network",
