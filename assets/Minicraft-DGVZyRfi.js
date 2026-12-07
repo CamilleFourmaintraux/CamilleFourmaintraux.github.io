@@ -1,0 +1,1 @@
+import{j as t}from"./react-Ccgfw59N.js";import{E as i}from"./EmbeddedGame-C8znGFuE.js";import"./index-BYA64k_p.js";import"./i18n-DbxKxtuC.js";import"./BackHome-CacGdUMg.js";import"./Page-DR3Y2dCW.js";import"./usePageTitle-Cqq3i1Ns.js";function n(){return t.jsx(i,{title:"Minecraft?",game:"minicraft",width:480,height:555})}export{n as default};
