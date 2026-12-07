@@ -37,6 +37,10 @@ export const englishModule: SubjectModule<EnglishData> = {
       value: Object.keys(save.data.exercises).length,
     },
     { key: "english.saveView.games", value: save.data.rush.gamesPlayed },
+    {
+      key: "english.saveView.listening",
+      value: Object.keys(save.data.listening.exercises).length,
+    },
   ],
   legacy: { storageKey: LEGACY_KEY, read: readLegacy },
 };

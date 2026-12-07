@@ -2001,7 +2001,8 @@
       "title": "Save",
       "teaser": "Save points, export, import or reset.",
       "exercises": "Exercises done",
-      "games": "C1 Rush games"
+      "games": "C1 Rush games",
+      "listening": "Listening exercises done"
     },
     "badges": {
       "title": "Badges",
@@ -2038,6 +2039,18 @@
       "xp1000": {
         "name": "Dedicated",
         "desc": "Earn 1,000 XP"
+      },
+      "listener": {
+        "name": "All ears",
+        "desc": "Finish a listening exercise"
+      },
+      "allListening": {
+        "name": "The whole Listening",
+        "desc": "Do all 4 parts of the Listening"
+      },
+      "accentEar": {
+        "name": "Golden ear",
+        "desc": "Recognise 10 accents as a bonus"
       }
     },
     "accents": {
@@ -2055,7 +2068,6 @@
     },
     "voiceLab": {
       "title": "Voice lab",
-      "teaser": "Listen to the synthetic voices in every accent and rate them before the Listening.",
       "lead": "The same texts read by the Azure neural voices and by the voices of your browser, in every accent. Rate each voice from 1 to 5; the marks will choose the voices of the coming listening exercises. They stay in this browser.",
       "status": {
         "waking": "Waking up the neural voice server, up to a minute…",
@@ -2096,7 +2108,8 @@
         "neural": "You are hearing Azure, voice of {{name}} ({{accent}} accent).",
         "cached": " Played from the cache, without calling the server.",
         "browser": "You are hearing the browser voice {{names}}.",
-        "browserNone": "You are hearing the default browser voice; no English voice was found."
+        "browserNone": "You are hearing the default browser voice; no English voice was found.",
+        "twin": "You are hearing the Edge voice identical to Azure, {{names}}, without calling the server."
       },
       "errorNeural": "The neural voice could not be played. The server may be asleep or its monthly quota used up.",
       "errorBrowser": "Your browser could not read this text.",
@@ -2117,7 +2130,68 @@
       "copied": "Marks copied",
       "browserList_one": "{{count}} English voice in this browser",
       "browserList_other": "{{count}} English voices in this browser",
-      "browserNone": "No English voice found. Edge offers Microsoft's natural voices, Chrome a few Google ones."
+      "browserNone": "No English voice found. Edge offers Microsoft's natural voices, Chrome a few Google ones.",
+      "edgeTip": "Tip: Microsoft Edge includes the same voices as Azure for every accent, for free. On Edge, the exercises use them directly, without the server. Chrome only has American and British voices."
+    },
+    "listening": {
+      "title": "Listening",
+      "lead": "The paper has 4 parts and 30 questions in about 40 minutes; each recording is played twice. Here the texts are original and read by synthetic voices, with an accent drawn at random for each attempt.",
+      "partTitle": "Listening, part {{part}}, {{name}}",
+      "backPart": "Listening, part {{part}}",
+      "parts": {
+        "1": {
+          "name": "Multiple choice",
+          "desc": "3 short extracts, 2 questions each",
+          "long": "Three short unrelated extracts, often dialogues. For each, two questions with three options about the speakers' opinions, attitudes or purpose.",
+          "tip": "Read both questions before listening. The answer is usually reworded, and wrong options repeat words you hear."
+        },
+        "2": {
+          "name": "Sentence completion",
+          "desc": "A talk, 8 sentences to complete",
+          "long": "A monologue of about three minutes. Complete eight sentences with one to three words heard exactly in the recording.",
+          "tip": "Write exactly the words you hear; spelling counts. Several candidate words are often mentioned, the right one is the one that really completes the sentence."
+        },
+        "3": {
+          "name": "Multiple choice",
+          "desc": "An interview, 6 questions with 4 options",
+          "long": "An interview or discussion of about four minutes. Six questions with four options about opinions, feelings and details.",
+          "tip": "Questions follow the order of the recording. Watch out for \"People expect... but\": the real view comes after."
+        },
+        "4": {
+          "name": "Multiple matching",
+          "desc": "5 speakers, 2 matching tasks",
+          "long": "Five short monologues on one theme. For each speaker, two tasks, each with eight options to choose from.",
+          "tip": "Focus on task 1 during the first listening and on task 2 during the second. Each speaker often mentions a trap option."
+        }
+      },
+      "instructions": {
+        "lExtracts": "You will hear three different extracts. For questions 1 to 6, choose the answer (A, B or C) which fits best according to what you hear.",
+        "lSentences": "You will hear a talk. For questions 1 to 8, complete the sentences with a word or short phrase.",
+        "lInterview": "You will hear an interview. For questions 1 to 6, choose the answer (A, B, C or D) which fits best according to what you hear.",
+        "lMatching": "You will hear five short extracts. While you listen, you must complete both tasks. For each speaker, choose from the list (A to H)."
+      },
+      "practiceText": "Unlimited listening, check your answers as often as you like, then read the transcript.",
+      "examText": "Two plays per recording, as in the exam. Marks and transcript come at the end.",
+      "practiceNote": "Practice mode, unlimited listening.",
+      "examNote": "Exam conditions, two plays per recording.",
+      "play": "Listen",
+      "playAgain": "Listen again",
+      "playExam": "Play {{n}} of {{max}}",
+      "stop": "Stop",
+      "sourceNeural": "Neural voice, true accent",
+      "sourceBrowser": "Browser voice, approximate accent",
+      "failed": "The audio could not be played. Check the sound of your device and try again.",
+      "question": "Question {{n}}",
+      "extract": "Extract {{n}}",
+      "transcript": "Transcript",
+      "bonus": {
+        "question": "Bonus: what is {{name}}'s accent?",
+        "unavailable": "No accent bonus for this audio: the browser voice does not reproduce the accent.",
+        "right": "Bonus won: {{name}} had a {{accent}} accent.",
+        "wrong": "Bonus missed: {{name}} had a {{accent}} accent.",
+        "summary": "Accent bonus: {{right}} out of {{total}}, +{{xp}} XP.",
+        "total": "Accents recognised as a bonus: {{right}} out of {{total}}."
+      }
     }
   },
   "revision": {

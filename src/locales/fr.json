@@ -2001,7 +2001,8 @@
       "title": "Sauvegarde",
       "teaser": "Points de sauvegarde, export, import ou remise à zéro.",
       "exercises": "Exercices faits",
-      "games": "Parties de C1 Rush"
+      "games": "Parties de C1 Rush",
+      "listening": "Exercices d'écoute faits"
     },
     "badges": {
       "title": "Badges",
@@ -2038,6 +2039,18 @@
       "xp1000": {
         "name": "Assidu",
         "desc": "Gagner 1 000 XP"
+      },
+      "listener": {
+        "name": "Oreille tendue",
+        "desc": "Terminer un exercice d'écoute"
+      },
+      "allListening": {
+        "name": "Toute l'écoute",
+        "desc": "Faire les 4 parties du Listening"
+      },
+      "accentEar": {
+        "name": "Oreille d'or",
+        "desc": "Reconnaître 10 accents en bonus"
       }
     },
     "accents": {
@@ -2096,7 +2109,8 @@
         "neural": "Vous écoutez Azure, {{name}}, accent {{accent}}.",
         "cached": " Audio lu depuis le cache, sans appel au serveur.",
         "browser": "Vous écoutez la voix du navigateur {{names}}.",
-        "browserNone": "Vous écoutez la voix par défaut du navigateur, aucune voix anglaise n'a été trouvée."
+        "browserNone": "Vous écoutez la voix par défaut du navigateur, aucune voix anglaise n'a été trouvée.",
+        "twin": "Vous écoutez la voix Edge identique à Azure, {{names}}, sans appel au serveur."
       },
       "errorNeural": "La voix neuronale n'a pas pu être lue. Le serveur est peut-être endormi ou son quota du mois est atteint.",
       "errorBrowser": "Votre navigateur n'a pas pu lire ce texte.",
@@ -2117,7 +2131,68 @@
       "copied": "Notes copiées",
       "browserList_one": "{{count}} voix anglaise dans ce navigateur",
       "browserList_other": "{{count}} voix anglaises dans ce navigateur",
-      "browserNone": "Aucune voix anglaise trouvée. Edge propose les voix naturelles de Microsoft, Chrome quelques voix Google."
+      "browserNone": "Aucune voix anglaise trouvée. Edge propose les voix naturelles de Microsoft, Chrome quelques voix Google.",
+      "edgeTip": "Astuce, Microsoft Edge contient gratuitement les mêmes voix qu'Azure pour tous les accents. Sur Edge, les exercices les utilisent directement, sans passer par le serveur. Chrome n'a que des voix américaines et britanniques."
+    },
+    "listening": {
+      "title": "Listening",
+      "lead": "L'épreuve compte 4 parties et 30 questions en 40 minutes environ, chaque enregistrement passe deux fois. Ici, les textes sont originaux et lus par des voix de synthèse, avec un accent tiré au hasard à chaque essai.",
+      "partTitle": "Listening, partie {{part}}, {{name}}",
+      "backPart": "Listening, partie {{part}}",
+      "parts": {
+        "1": {
+          "name": "Multiple choice",
+          "desc": "3 extraits courts, 2 questions chacun",
+          "long": "Trois courts extraits sans lien entre eux, souvent un dialogue. Pour chacun, deux questions à trois choix sur l'opinion, l'attitude ou le but des personnes.",
+          "tip": "Lisez les deux questions avant d'écouter. La réponse est souvent une idée reformulée, et les mauvaises options reprennent des mots entendus."
+        },
+        "2": {
+          "name": "Sentence completion",
+          "desc": "Un exposé, 8 phrases à compléter",
+          "long": "Un monologue d'environ trois minutes. Complétez huit phrases avec un à trois mots entendus tels quels dans l'enregistrement.",
+          "tip": "Écrivez exactement les mots entendus, l'orthographe compte. Plusieurs mots candidats sont souvent cités, le bon est celui qui répond vraiment à la phrase."
+        },
+        "3": {
+          "name": "Multiple choice",
+          "desc": "Une interview, 6 questions à 4 choix",
+          "long": "Une interview ou une discussion d'environ quatre minutes. Six questions à quatre choix sur les opinions, les sentiments et les détails.",
+          "tip": "Les questions suivent l'ordre de l'enregistrement. Attention aux phrases du type « People expect... but », le vrai avis vient après."
+        },
+        "4": {
+          "name": "Multiple matching",
+          "desc": "5 locuteurs, 2 tâches d'association",
+          "long": "Cinq courts monologues sur un même thème. Pour chaque locuteur, deux tâches, choisir parmi huit propositions dans chacune.",
+          "tip": "Pendant la première écoute, concentrez-vous sur la tâche 1, pendant la seconde sur la tâche 2. Chaque locuteur cite souvent une option piège."
+        }
+      },
+      "instructions": {
+        "lExtracts": "You will hear three different extracts. For questions 1 to 6, choose the answer (A, B or C) which fits best according to what you hear.",
+        "lSentences": "You will hear a talk. For questions 1 to 8, complete the sentences with a word or short phrase.",
+        "lInterview": "You will hear an interview. For questions 1 to 6, choose the answer (A, B, C or D) which fits best according to what you hear.",
+        "lMatching": "You will hear five short extracts. While you listen, you must complete both tasks. For each speaker, choose from the list (A to H)."
+      },
+      "practiceText": "Écoutes illimitées, vérifiez vos réponses autant que vous voulez, puis lisez la transcription.",
+      "examText": "Deux écoutes par enregistrement, comme à l'examen. La correction et la transcription arrivent à la fin.",
+      "practiceNote": "Mode entraînement, écoutes illimitées.",
+      "examNote": "Conditions d'examen, deux écoutes par enregistrement.",
+      "play": "Écouter",
+      "playAgain": "Réécouter",
+      "playExam": "Écoute {{n}} sur {{max}}",
+      "stop": "Arrêter",
+      "sourceNeural": "Voix neuronale, accent fidèle",
+      "sourceBrowser": "Voix du navigateur, accent approximatif",
+      "failed": "L'audio n'a pas pu être lu. Vérifiez le son de l'appareil puis réessayez.",
+      "question": "Question {{n}}",
+      "extract": "Extrait {{n}}",
+      "transcript": "Transcription",
+      "bonus": {
+        "question": "Bonus, quel est l'accent de {{name}} ?",
+        "unavailable": "Pas de bonus d'accent pour cette écoute, la voix du navigateur ne reproduit pas l'accent.",
+        "right": "Bonus réussi, {{name}} avait l'accent {{accent}}.",
+        "wrong": "Bonus raté, {{name}} avait l'accent {{accent}}.",
+        "summary": "Bonus accents, {{right}} sur {{total}}, +{{xp}} XP.",
+        "total": "Accents reconnus en bonus, {{right}} sur {{total}}."
+      }
     }
   },
   "revision": {

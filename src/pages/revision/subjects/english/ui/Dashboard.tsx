@@ -17,6 +17,7 @@ import { streakStatus } from "../../../core/streak";
 import { GOALS, xpOn } from "../../../core/subject";
 import { Calendar, GoalRing } from "../../../ui/Activity";
 import type { Save } from "../save/schema";
+import ListeningSection from "../listening/ui/ListeningSection";
 
 type Props = {
   save: Save;
@@ -179,6 +180,8 @@ export default function Dashboard({ save, today, setLevel, setGoal }: Props) {
           })}
         </ul>
       </section>
+
+      <ListeningSection save={save} />
 
       <section className="rv-cards">
         <Link to="/revisions/english/rush" className="rv-card rv-card-rush">

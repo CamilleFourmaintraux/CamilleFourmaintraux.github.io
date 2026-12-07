@@ -153,7 +153,7 @@ export default function Player({ exercise, mode, onResult }: Props) {
   );
 }
 
-type T = ReturnType<typeof useTranslation>["t"];
+export type T = ReturnType<typeof useTranslation>["t"];
 
 /** What every renderer needs. */
 type Ctx = {
@@ -175,7 +175,7 @@ const markClass = (item: ItemResult | undefined) =>
         ? " is-partial"
         : " is-wrong";
 
-function Mark({ item }: { item: ItemResult | undefined }) {
+export function Mark({ item }: { item: ItemResult | undefined }) {
   const { t } = useTranslation();
   if (!item) return null;
   const right = item.points === item.max;
@@ -188,7 +188,7 @@ function Mark({ item }: { item: ItemResult | undefined }) {
   );
 }
 
-function Feedback({ items, t }: { items: ItemResult[]; t: T }) {
+export function Feedback({ items, t }: { items: ItemResult[]; t: T }) {
   return (
     <ol className="en-feedback">
       {items.map((item) => (

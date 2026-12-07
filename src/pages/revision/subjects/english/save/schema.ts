@@ -21,9 +21,10 @@ import {
   type Level,
   type PartId,
 } from "../engine/types";
+import { LISTENING_PARTS, type ListeningPart } from "../listening/engine/types";
 
 /** Version of the English data inside the subject save. */
-export const DATA_VERSION = 1;
+export const DATA_VERSION = 2;
 export const RUSH_TOP = 10;
 
 export type ExerciseRecord = {
@@ -34,6 +35,16 @@ export type ExerciseRecord = {
   lastDoneAt: string;
   /** Gaps missed at the last attempt, for review. */
   wrongItems: string[];
+};
+
+export type PartStats = { answered: number; correct: number };
+
+/** Listening (version 2): its own exercises, parts and accent bonus. */
+export type ListeningData = {
+  exercises: Record<string, ExerciseRecord>;
+  parts: Record<ListeningPart, PartStats>;
+  /** Accent bonus questions answered and right. */
+  accents: { right: number; total: number };
 };
 
 export type RushRecord = {
@@ -52,6 +63,7 @@ export type EnglishData = {
     best: RushRecord[];
     gamesPlayed: number;
   };
+  listening: ListeningData;
 };
 
 export type Save = SubjectSave<EnglishData>;
@@ -64,6 +76,17 @@ export function newData(): EnglishData {
       PARTS.map((part) => [part, { answered: 0, correct: 0 }]),
     ) as EnglishData["parts"],
     rush: { best: [], gamesPlayed: 0 },
+    listening: newListening(),
+  };
+}
+
+export function newListening(): ListeningData {
+  return {
+    exercises: {},
+    parts: Object.fromEntries(
+      LISTENING_PARTS.map((part) => [part, { answered: 0, correct: 0 }]),
+    ) as ListeningData["parts"],
+    accents: { right: 0, total: 0 },
   };
 }
 
@@ -72,7 +95,8 @@ const MIGRATIONS: Record<
   number,
   (raw: Record<string, unknown>) => Record<string, unknown>
 > = {
-  // 1: (raw) => ({ ...raw, newField: ... }),
+  // Version 2 adds the listening, read with its defaults below.
+  1: (raw) => raw,
 };
 
 /**
@@ -89,29 +113,9 @@ export function readData(value: unknown, version: number): EnglishData {
   const data = newData();
   if (LEVELS.includes(raw.level as Level)) data.level = raw.level as Level;
 
-  for (const [id, record] of Object.entries(field(raw.exercises)).slice(
-    0,
-    5000,
-  )) {
-    if (!isObject(record) || id.length > 64) continue;
-    data.exercises[id] = {
-      attempts: count(record.attempts),
-      bestScore: ratio(record.bestScore),
-      lastScore: ratio(record.lastScore),
-      lastDoneAt: text(record.lastDoneAt, ""),
-      wrongItems: strings(record.wrongItems, 100),
-    };
-  }
-
+  data.exercises = readExercises(raw.exercises);
   const parts = field(raw.parts);
-  for (const part of PARTS) {
-    const stats = field(parts[part]);
-    const answered = count(stats.answered);
-    data.parts[part] = {
-      answered,
-      correct: Math.min(answered, count(stats.correct)),
-    };
-  }
+  for (const part of PARTS) data.parts[part] = readStats(parts[part]);
 
   const rush = field(raw.rush);
   data.rush.gamesPlayed = count(rush.gamesPlayed);
@@ -125,7 +129,39 @@ export function readData(value: unknown, version: number): EnglishData {
     }))
     .sort((a, b) => b.score - a.score)
     .slice(0, RUSH_TOP);
+
+  const listening = field(raw.listening);
+  data.listening.exercises = readExercises(listening.exercises);
+  const listeningParts = field(listening.parts);
+  for (const part of LISTENING_PARTS)
+    data.listening.parts[part] = readStats(listeningParts[part]);
+  const accents = readStats({
+    answered: field(listening.accents).total,
+    correct: field(listening.accents).right,
+  });
+  data.listening.accents = { right: accents.correct, total: accents.answered };
   return data;
+}
+
+function readExercises(value: unknown) {
+  const exercises: Record<string, ExerciseRecord> = {};
+  for (const [id, record] of Object.entries(field(value)).slice(0, 5000)) {
+    if (!isObject(record) || id.length > 64) continue;
+    exercises[id] = {
+      attempts: count(record.attempts),
+      bestScore: ratio(record.bestScore),
+      lastScore: ratio(record.lastScore),
+      lastDoneAt: text(record.lastDoneAt, ""),
+      wrongItems: strings(record.wrongItems, 100),
+    };
+  }
+  return exercises;
+}
+
+function readStats(value: unknown): PartStats {
+  const stats = field(value);
+  const answered = count(stats.answered);
+  return { answered, correct: Math.min(answered, count(stats.correct)) };
 }
 
 /** Storage key and format of English Training before the hub. */
