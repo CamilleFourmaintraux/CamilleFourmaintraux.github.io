@@ -8,14 +8,17 @@ import {
   faRobot,
   faRotateLeft,
   faShieldHalved,
+  faStop,
   faThumbsDown,
   faThumbsUp,
+  faVolumeHigh,
 } from "@fortawesome/free-solid-svg-icons";
 import { API_URL } from "@/lib/utils";
 import Icon from "@/ui/Icon";
 import Page from "@/ui/Page";
 import BotText from "./BotText";
 import ContactRequest from "./ContactRequest";
+import { detectLang, speak, speechAvailable, stopSpeaking } from "./speech";
 import { getVisitorContext, recordAction } from "@/lib/visitor/visitorContext";
 import { ChatError, streamChat, type ChatTurn } from "@/lib/chat/chatApi";
 import {
@@ -65,6 +68,32 @@ export default function ChatbotPage() {
   const loggedSignatureRef = useRef(saved.loggedSignature);
 
   const isBusy = isLoading || isStreaming;
+
+  // Index of the answer read aloud by the browser, if any.
+  const [speaking, setSpeaking] = useState<number | null>(null);
+  const canSpeak = speechAvailable();
+
+  useEffect(() => {
+    if (!canSpeak) return;
+    speechSynthesis.getVoices(); // Chrome loads its voices on first call.
+    return stopSpeaking;
+  }, [canSpeak]);
+
+  const toggleSpeech = (index: number, text: string) => {
+    if (speaking === index) {
+      stopSpeaking();
+      setSpeaking(null);
+      return;
+    }
+    const uiLang = i18n.language.startsWith("fr") ? "fr" : "en";
+    setSpeaking(index);
+    speak(text, detectLang(text, uiLang), () => setSpeaking(null));
+  };
+
+  const silence = () => {
+    stopSpeaking();
+    setSpeaking(null);
+  };
 
   // The field is disabled while the bot answers: the focus can only come
   // back once it is enabled again.
@@ -175,6 +204,7 @@ export default function ChatbotPage() {
   const sendMessage = async (text: string) => {
     const trimmed = text.trim();
     if (!trimmed || isBusy) return;
+    silence();
 
     setMessages((m) => {
       const updated = m.map((msg) =>
@@ -283,6 +313,7 @@ export default function ChatbotPage() {
 
   const resetConversation = () => {
     if (isBusy) return;
+    silence();
     flushConversation();
     historyRef.current = [];
     loggedSignatureRef.current = "";
@@ -394,6 +425,27 @@ export default function ChatbotPage() {
                       >
                         <Icon icon={faThumbsDown} />
                       </button>
+                      {canSpeak && (
+                        <button
+                          type="button"
+                          aria-pressed={speaking === i}
+                          aria-label={t(
+                            speaking === i
+                              ? "chatbot.chat.listen-stop"
+                              : "chatbot.chat.listen",
+                          )}
+                          title={t(
+                            speaking === i
+                              ? "chatbot.chat.listen-stop"
+                              : "chatbot.chat.listen",
+                          )}
+                          onClick={() =>
+                            toggleSpeech(i, msg.fullText ?? msg.text)
+                          }
+                        >
+                          <Icon icon={speaking === i ? faStop : faVolumeHigh} />
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>

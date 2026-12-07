@@ -752,6 +752,8 @@
       "rate-limited": "You have sent a lot of messages. Please try again a little later, or use the contact form.",
       "feedback-up": "Helpful answer",
       "feedback-down": "Unhelpful answer",
+      "listen": "Listen to the answer",
+      "listen-stop": "Stop reading",
       "suggestions-title": "Some ideas to start:",
       "suggestions": {
         "q1": "What are his main projects?",

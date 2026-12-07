@@ -752,6 +752,8 @@
       "rate-limited": "Vous avez envoyé beaucoup de messages. Réessayez un peu plus tard, ou utilisez le formulaire de contact.",
       "feedback-up": "Réponse utile",
       "feedback-down": "Réponse peu utile",
+      "listen": "Écouter la réponse",
+      "listen-stop": "Arrêter la lecture",
       "suggestions-title": "Quelques idées pour commencer :",
       "suggestions": {
         "q1": "Quels sont ses principaux projets ?",
