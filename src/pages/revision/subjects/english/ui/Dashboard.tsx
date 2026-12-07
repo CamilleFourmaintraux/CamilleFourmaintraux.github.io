@@ -4,6 +4,7 @@ import {
   faBolt,
   faFire,
   faFloppyDisk,
+  faHeadphones,
   faSnowflake,
   faStar,
   faTrophy,
@@ -184,6 +185,11 @@ export default function Dashboard({ save, today, setLevel, setGoal }: Props) {
           <Icon icon={faBolt} className="rv-card-icon" />
           <span className="rv-card-title">{t("english.rush.title")}</span>
           <span>{t("english.rush.teaser")}</span>
+        </Link>
+        <Link to="/revisions/english/voices" className="rv-card">
+          <Icon icon={faHeadphones} className="rv-card-icon" />
+          <span className="rv-card-title">{t("english.voiceLab.title")}</span>
+          <span>{t("english.voiceLab.teaser")}</span>
         </Link>
         <Link to="/revisions/english/save" className="rv-card">
           <Icon icon={faFloppyDisk} className="rv-card-icon" />

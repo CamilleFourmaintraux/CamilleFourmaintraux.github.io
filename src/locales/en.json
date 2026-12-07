@@ -2037,6 +2037,85 @@
         "name": "Dedicated",
         "desc": "Earn 1,000 XP"
       }
+    },
+    "accents": {
+      "gb": "British",
+      "us": "American",
+      "au": "Australian",
+      "ie": "Irish",
+      "ca": "Canadian",
+      "nz": "New Zealand",
+      "za": "South African",
+      "in": "Indian",
+      "sg": "Singaporean",
+      "ke": "Kenyan",
+      "ng": "Nigerian"
+    },
+    "voiceLab": {
+      "title": "Voice lab",
+      "teaser": "Listen to the synthetic voices in every accent and rate them before the Listening.",
+      "lead": "The same texts read by the Azure neural voices and by the voices of your browser, in every accent. Rate each voice from 1 to 5; the marks will choose the voices of the coming listening exercises. They stay in this browser.",
+      "status": {
+        "waking": "Waking up the neural voice server, up to a minute…",
+        "ready": "Neural voices ready.",
+        "off": "Neural voices are not set up on the server, only the browser voices are available.",
+        "unreachable": "Server unreachable, only the browser voices are available."
+      },
+      "cache_one": "{{count}} audio kept in this browser",
+      "cache_other": "{{count}} audios kept in this browser",
+      "clearCache": "Clear",
+      "textTitle": "Text to listen to",
+      "samples": {
+        "sentence": "Everyday sentence",
+        "numbers": "Numbers and spelling",
+        "dialogue": "Two-voice dialogue",
+        "hesitation": "Hesitations",
+        "custom": "Your own text"
+      },
+      "customLabel": "Your English text (1,000 characters at most)",
+      "customPlaceholder": "Type any English sentence here…",
+      "showText": "Show the text",
+      "speed": "Speed",
+      "accentsTitle": "Accents",
+      "accentsLead": "The first eight accents are the ones you may hear in the exam; the others are extras.",
+      "moreAccents": "More accents",
+      "play": {
+        "female": "Azure, {{name}}",
+        "male": "Azure, {{name}}",
+        "azure": "Azure, dialogue",
+        "browser": "Browser"
+      },
+      "mark": {
+        "neural": "Azure mark",
+        "browser": "Browser mark"
+      },
+      "markValue": "{{mark}} out of 5",
+      "source": {
+        "neural": "You are hearing Azure, voice of {{name}} ({{accent}} accent).",
+        "cached": " Played from the cache, without calling the server.",
+        "browser": "You are hearing the browser voice {{names}}.",
+        "browserNone": "You are hearing the default browser voice; no English voice was found."
+      },
+      "errorNeural": "The neural voice could not be played. The server may be asleep or its monthly quota used up.",
+      "errorBrowser": "Your browser could not read this text.",
+      "blind": {
+        "title": "Blind test",
+        "lead": "A random voice among the eight main accents. Guess where the speaker is from, to find out whether the accents really sound different.",
+        "start": "Start a round",
+        "next": "Next round",
+        "again": "Listen again",
+        "question": "Which accent did you hear?",
+        "right": "Well spotted, it was the {{accent}} accent ({{name}}).",
+        "wrong": "Missed, it was the {{accent}} accent ({{name}}).",
+        "score": "Session score: {{right}} out of {{total}}."
+      },
+      "copyTitle": "Send your marks",
+      "copyLead": "Copy the summary of your marks and paste it in the project chat to choose the voices of the exercises.",
+      "copy": "Copy my marks",
+      "copied": "Marks copied",
+      "browserList_one": "{{count}} English voice in this browser",
+      "browserList_other": "{{count}} English voices in this browser",
+      "browserNone": "No English voice found. Edge offers Microsoft's natural voices, Chrome a few Google ones."
     }
   },
   "revision": {

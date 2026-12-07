@@ -2037,6 +2037,85 @@
         "name": "Assidu",
         "desc": "Gagner 1 000 XP"
       }
+    },
+    "accents": {
+      "gb": "Britannique",
+      "us": "Américain",
+      "au": "Australien",
+      "ie": "Irlandais",
+      "ca": "Canadien",
+      "nz": "Néo-zélandais",
+      "za": "Sud-africain",
+      "in": "Indien",
+      "sg": "Singapourien",
+      "ke": "Kényan",
+      "ng": "Nigérian"
+    },
+    "voiceLab": {
+      "title": "Banc d'essai des voix",
+      "teaser": "Écoutez les voix de synthèse dans chaque accent et notez-les avant le Listening.",
+      "lead": "Les mêmes textes lus par les voix neuronales Azure et par les voix de votre navigateur, dans chaque accent. Notez chaque voix de 1 à 5, ces notes choisiront les voix des futurs exercices d'écoute. Les notes restent dans ce navigateur.",
+      "status": {
+        "waking": "Réveil du serveur des voix neuronales, jusqu'à une minute…",
+        "ready": "Voix neuronales prêtes.",
+        "off": "Voix neuronales non configurées sur le serveur, seules les voix du navigateur sont disponibles.",
+        "unreachable": "Serveur injoignable, seules les voix du navigateur sont disponibles."
+      },
+      "cache_one": "{{count}} audio gardé dans ce navigateur",
+      "cache_other": "{{count}} audios gardés dans ce navigateur",
+      "clearCache": "Vider",
+      "textTitle": "Texte à écouter",
+      "samples": {
+        "sentence": "Phrase courante",
+        "numbers": "Chiffres et épellation",
+        "dialogue": "Dialogue à deux voix",
+        "hesitation": "Hésitations",
+        "custom": "Texte libre"
+      },
+      "customLabel": "Votre texte en anglais (1 000 caractères au plus)",
+      "customPlaceholder": "Type any English sentence here…",
+      "showText": "Afficher le texte",
+      "speed": "Vitesse",
+      "accentsTitle": "Accents",
+      "accentsLead": "Les huit premiers accents sont ceux qu'on peut entendre à l'examen, les suivants sont des bonus.",
+      "moreAccents": "Plus d'accents",
+      "play": {
+        "female": "Azure, {{name}}",
+        "male": "Azure, {{name}}",
+        "azure": "Azure, dialogue",
+        "browser": "Navigateur"
+      },
+      "mark": {
+        "neural": "Note Azure",
+        "browser": "Note navigateur"
+      },
+      "markValue": "{{mark}} sur 5",
+      "source": {
+        "neural": "Vous écoutez Azure, {{name}}, accent {{accent}}.",
+        "cached": " Audio lu depuis le cache, sans appel au serveur.",
+        "browser": "Vous écoutez la voix du navigateur {{names}}.",
+        "browserNone": "Vous écoutez la voix par défaut du navigateur, aucune voix anglaise n'a été trouvée."
+      },
+      "errorNeural": "La voix neuronale n'a pas pu être lue. Le serveur est peut-être endormi ou son quota du mois est atteint.",
+      "errorBrowser": "Votre navigateur n'a pas pu lire ce texte.",
+      "blind": {
+        "title": "Écoute à l'aveugle",
+        "lead": "Une voix au hasard parmi les huit accents principaux. Devinez d'où vient le locuteur, pour savoir si les accents se distinguent vraiment.",
+        "start": "Lancer une écoute",
+        "next": "Écoute suivante",
+        "again": "Réécouter",
+        "question": "Quel accent avez-vous entendu ?",
+        "right": "Bien vu, c'était {{name}}, accent {{accent}}.",
+        "wrong": "Raté, c'était {{name}}, accent {{accent}}.",
+        "score": "Score de la séance, {{right}} sur {{total}}."
+      },
+      "copyTitle": "Envoyer vos notes",
+      "copyLead": "Copiez le résumé de vos notes et collez-le dans la discussion du projet pour choisir les voix des exercices.",
+      "copy": "Copier mes notes",
+      "copied": "Notes copiées",
+      "browserList_one": "{{count}} voix anglaise dans ce navigateur",
+      "browserList_other": "{{count}} voix anglaises dans ce navigateur",
+      "browserNone": "Aucune voix anglaise trouvée. Edge propose les voix naturelles de Microsoft, Chrome quelques voix Google."
     }
   },
   "revision": {

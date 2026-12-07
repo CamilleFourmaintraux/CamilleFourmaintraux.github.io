@@ -25,6 +25,7 @@ import type { Save } from "./save/schema";
 import Dashboard from "./ui/Dashboard";
 import Player, { type Mode } from "./ui/Player";
 import Rush from "./ui/Rush";
+import VoiceLab from "./listening/ui/VoiceLab";
 import "../../revision.css";
 import "./english.css";
 
@@ -32,7 +33,8 @@ import "./english.css";
  * English Training, the first subject of the study hub: exam practice that
  * keeps its progress in the browser. Addresses: /revisions/english,
  * /revisions/english/part/3, /revisions/english/exercise/<id>,
- * /revisions/english/rush and /revisions/english/save.
+ * /revisions/english/rush, /revisions/english/voices (voice lab of the
+ * listening) and /revisions/english/save.
  */
 export default function English() {
   const { t } = useTranslation();
@@ -72,6 +74,9 @@ export default function English() {
   } else if (view === "rush") {
     title = t("english.rush.title");
     body = <Rush best={save.data.rush.best} onFinish={onRush} />;
+  } else if (view === "voices") {
+    title = t("english.voiceLab.title");
+    body = <VoiceLab />;
   } else if (view === "save") {
     title = t("english.saveView.title");
     body = <SaveCenter scope={{ kind: "subject", id: englishModule.id }} />;
