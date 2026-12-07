@@ -1,0 +1,1 @@
+import{j as t}from"./react-Ccgfw59N.js";import{E as m}from"./EmbeddedGame-fK57UcT4.js";import"./index-Cwjh1YeA.js";import"./i18n-DbxKxtuC.js";import"./BackHome-BAt4ALSS.js";import"./Page-D42ox0DD.js";import"./usePageTitle-CezGdEN6.js";function s(){return t.jsx(m,{title:"PacMan",game:"pacman",width:342,height:490})}export{s as default};
