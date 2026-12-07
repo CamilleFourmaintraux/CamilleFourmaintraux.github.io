@@ -1,0 +1,95 @@
+import {
+  faBrain,
+  faChartColumn,
+  faCodeBranch,
+  faDatabase,
+  faDiagramProject,
+  faDice,
+  faDisplay,
+  faGear,
+  faLanguage,
+  faNetworkWired,
+  faShuffle,
+  faSquareRootVariable,
+  faTerminal,
+  type IconDefinition,
+} from "@fortawesome/free-solid-svg-icons";
+import { faAngular } from "@fortawesome/free-brands-svg-icons";
+
+/**
+ * Every subject of the hub, sorted by category and group. A subject is the
+ * unit that has a streak, a save and a progress bar. Names live in the
+ * locales under revision.subjects.<id>, revision.categories.<id> and
+ * revision.groups.<id>.
+ *
+ * Ids are stored in saves: never change one once published.
+ */
+export const CATEGORIES = ["languages", "computing", "maths"] as const;
+export type CategoryId = (typeof CATEGORIES)[number];
+
+export type SubjectInfo = {
+  id: string;
+  category: CategoryId;
+  group?: string;
+  icon: IconDefinition;
+  /** Main address of the subject, when it has content. */
+  path?: string;
+};
+
+export const SUBJECTS: SubjectInfo[] = [
+  {
+    id: "english",
+    category: "languages",
+    icon: faLanguage,
+    path: "/revisions/english",
+  },
+  { id: "spanish", category: "languages", icon: faLanguage },
+
+  {
+    id: "network",
+    category: "computing",
+    group: "systems",
+    icon: faNetworkWired,
+  },
+  {
+    id: "concurrency",
+    category: "computing",
+    group: "systems",
+    icon: faShuffle,
+  },
+  {
+    id: "functional",
+    category: "computing",
+    group: "programming",
+    icon: faCodeBranch,
+  },
+  {
+    id: "compilers",
+    category: "computing",
+    group: "programming",
+    icon: faTerminal,
+  },
+  { id: "hci", category: "computing", group: "web", icon: faDisplay },
+  { id: "angular", category: "computing", group: "web", icon: faAngular },
+  { id: "sql", category: "computing", group: "data", icon: faDatabase },
+
+  { id: "probability", category: "maths", icon: faDice },
+  { id: "statistics", category: "maths", icon: faChartColumn },
+  { id: "graphs", category: "maths", icon: faDiagramProject },
+];
+
+export const CATEGORY_ICONS: Record<CategoryId, IconDefinition> = {
+  languages: faLanguage,
+  computing: faGear,
+  maths: faSquareRootVariable,
+};
+
+export const HUB_ICON = faBrain;
+
+export const findSubject = (id: string) =>
+  SUBJECTS.find((subject) => subject.id === id);
+
+export const subjectsOf = (category: CategoryId) =>
+  SUBJECTS.filter((subject) => subject.category === category);
+
+export const isAvailable = (subject: SubjectInfo) => Boolean(subject.path);

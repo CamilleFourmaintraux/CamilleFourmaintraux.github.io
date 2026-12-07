@@ -50,6 +50,10 @@ const WITHOUT_LEGACY = [
   "/mer",
   "/english",
   "/anglais",
+  "/revisions",
+  "/revision",
+  "/hub",
+  "/study-hub",
 ];
 
 /** False for the pages above and for the addresses inside them. */

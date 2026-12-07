@@ -53,7 +53,7 @@
     "cvGenerator": "CV generator",
     "qrGenerator": "QR code generator",
     "backgroundRemover": "Background remover",
-    "englishTraining": "English Training"
+    "revisionHub": "Study hub"
   },
   "miku": {
     "title": "Miku",
@@ -1294,21 +1294,23 @@
         "reading": "Fantasy Novels"
       },
       "projects": {
-        "englishtraining": {
-          "title": "English Training, Cambridge C1 preparation",
-          "idea_title": "Practising for a real exam",
-          "idea_text": "I am preparing for the Cambridge C1 Advanced exam. Rather than working through past papers alone, I built a Duolingo-style practice app right on this site. It follows the format of the 8 parts of the Reading and Use of English paper, with original texts and questions.",
-          "game_title": "Playful and motivating",
-          "game_text": "A timed mini-game gives time back for quick answers and takes it away for mistakes. A daily streak, an XP goal and badges make you want to come back every day.",
+        "revisionhub": {
+          "title": "Study hub, revising all my subjects",
+          "idea_title": "A Duolingo-style study space",
+          "idea_text": "I built a hub on this site to revise all my subjects, sorted by category (languages, computer science, maths). Each subject is an independent module that reuses the same progress engine.",
+          "english_title": "English first",
+          "english_text": "The first subject prepares the Cambridge C1 Advanced. It follows the format of the 8 parts of the Reading and Use of English paper, with original texts and questions, and a timed mini-game.",
+          "streaks_title": "Three levels of streaks",
+          "streaks_text": "Each subject has its day streak. A category completes its day when enough of its subjects reach their goal, and the overall streak follows the categories. Thresholds go from one to all.",
           "save_title": "No account, no server",
-          "save_text": "All progress lives in the browser, in a versioned save that can be exported, imported again or merged with the one from another device. Next steps include AI feedback on writing, then listening and speaking.",
-          "play_link": "Try English Training",
+          "save_text": "All progress stays in the browser. Save points and exported files exist per subject, per category or for the whole hub, and a subject can be restored without moving the others back.",
+          "play_link": "Open the study hub",
           "skills_title": "Skills gained",
           "skills_list": {
-            "engine": "Data-driven exercise engine with tolerant marking",
-            "save": "Versioned local save, migration, import and merge",
-            "game": "Game logic that can be tested apart from rendering",
-            "a11y": "Exercises and forms accessible with a keyboard and screen readers"
+            "engine": "Modular architecture, one module per subject, data-driven exercise engine",
+            "save": "Versioned local saves, migration, import, merge and partial restore",
+            "game": "Testable game and streak logic, independent of rendering",
+            "a11y": "Forms and exercises accessible with a keyboard and screen readers"
           }
         },
         "first3dplatformer": {
@@ -2000,31 +2002,9 @@
     },
     "saveView": {
       "title": "Save",
-      "teaser": "Export, import or erase your progress.",
-      "lead": "All your progress is stored in this browser. Export it to a file to keep it safe or to carry on on another device.",
+      "teaser": "Save points, export, import or reset.",
       "exercises": "Exercises done",
-      "xp": "Total XP",
-      "longest": "Longest streak",
-      "games": "C1 Rush games",
-      "export": "Export save",
-      "import": "Import a save",
-      "reset": "Erase everything",
-      "importTitle": "Import this save?",
-      "importSummary": "This file holds {{exercises}} exercise(s) done, {{xp}} XP and a {{streak}}-day streak.",
-      "importChoice": "Merge keeps the best of both saves. Replace erases the current progress.",
-      "merge": "Merge",
-      "replace": "Replace",
-      "cancel": "Cancel",
-      "merged": "Save merged.",
-      "replaced": "Save replaced.",
-      "resetTitle": "Erase all progress?",
-      "resetText": "The streak, XP, scores and badges will be erased from this browser. Consider exporting your save first.",
-      "resetConfirm": "Erase",
-      "resetDone": "Progress erased.",
-      "error": {
-        "format": "This file is not a valid English Training save. Nothing was changed.",
-        "future": "This save comes from a newer version of the app. Reload the page and try again."
-      }
+      "games": "C1 Rush games"
     },
     "badges": {
       "title": "Badges",
@@ -2062,6 +2042,154 @@
         "name": "Dedicated",
         "desc": "Earn 1,000 XP"
       }
+    }
+  },
+  "revision": {
+    "title": "Study hub",
+    "lead": "All my study subjects in one place, sorted by category. Each subject has its own day streak, so does each category, and an overall streak brings them together.",
+    "privacy": "All progress stays in this browser. Nothing is sent to a server.",
+    "back": "Back to the hub",
+    "trail": "Breadcrumb",
+    "storageError": "The browser refuses to store progress (private browsing or full storage). Export a save so you don't lose anything.",
+    "soon": "Soon",
+    "follow": "Follow {{name}}",
+    "followed": "Followed subject, it counts for the streaks",
+    "notFollowed": "Subject not followed",
+    "progress": "{{percent}}% mastered",
+    "todayXp": "{{xp}} / {{goal}} XP today",
+    "streak": {
+      "days_one": "day",
+      "days_other": "days",
+      "freezes_one": "{{count}} freeze",
+      "freezes_other": "{{count}} freezes"
+    },
+    "overview": {
+      "title": "Overview",
+      "streak": "Overall streak",
+      "today_one": "{{done}} / {{required}} category done today",
+      "today_other": "{{done}} / {{required}} categories done today",
+      "none": "Earn XP in a subject to start the overall streak."
+    },
+    "filter": {
+      "label": "Subjects shown",
+      "all": "All subjects",
+      "mine": "My subjects"
+    },
+    "category": {
+      "today_one": "{{done}} / {{required}} subject today",
+      "today_other": "{{done}} / {{required}} subjects today",
+      "saves": "Category saves"
+    },
+    "categories": {
+      "languages": "Languages",
+      "computing": "Computer science",
+      "maths": "Maths"
+    },
+    "groups": {
+      "systems": "Networks and systems",
+      "programming": "Programming",
+      "web": "Web and interfaces",
+      "data": "Data"
+    },
+    "subjects": {
+      "english": "English",
+      "spanish": "Spanish",
+      "network": "Networking",
+      "concurrency": "Concurrent programming",
+      "functional": "Functional programming",
+      "compilers": "Languages and compilers",
+      "hci": "Human-computer interaction",
+      "angular": "Angular",
+      "sql": "Databases and SQL",
+      "probability": "Probability",
+      "statistics": "Statistics",
+      "graphs": "Graph theory"
+    },
+    "settings": {
+      "title": "Streak settings",
+      "lead": "A category completes its day when enough of its followed subjects reach their goal. The overall streak moves forward when enough categories complete theirs. A change counts from today.",
+      "global": "Overall streak",
+      "globalRequired": "Categories to complete each day",
+      "categoryRequired": "Subjects to complete each day",
+      "followed": "Followed subjects",
+      "all_one": "All ({{count}})",
+      "all_other": "All ({{count}})",
+      "no_subjects": "No followed subject in this category yet.",
+      "no_categories": "No category has a followed subject yet.",
+      "explain_subjects_one": "The category is done as soon as {{count}} subject reaches its daily goal.",
+      "explain_subjects_other": "The category is done when {{count}} subjects reach their daily goal.",
+      "explain_categories_one": "The overall streak moves forward as soon as {{count}} category is done.",
+      "explain_categories_other": "The overall streak moves forward when {{count}} categories are done."
+    },
+    "saves": {
+      "snapshots": "Save points",
+      "snapshotsLead_one": "Keep the current state in this browser to come back to it later. {{count}} point at most, the oldest one is replaced.",
+      "snapshotsLead_other": "Keep the current state in this browser to come back to it later. {{count}} points at most, the oldest one is replaced.",
+      "snapshotName": "Name of the point (optional)",
+      "snapshotPlaceholder": "Before the mock exam",
+      "snapshotCreate": "Create a save point",
+      "snapshotDone": "Save point created.",
+      "noSnapshot": "No save point yet.",
+      "auto": "Before the last restore",
+      "restore": "Restore",
+      "restoreTitle": "Restore this save point?",
+      "restored": "Save point restored. The previous state is kept as “Before the last restore”.",
+      "delete": "Delete {{name}}",
+      "deleted": "Save point deleted.",
+      "files": "Files",
+      "export": "Export",
+      "import": "Import a file",
+      "reset": "Erase everything",
+      "importTitle": "Import this file?",
+      "importSummary": "This file from {{date}} holds {{subjects}} subject(s) and {{xp}} XP.",
+      "importChoice": "Merge keeps the best of both. Replace takes the file as it is, the current state is kept as an automatic point.",
+      "merge": "Merge",
+      "replace": "Replace",
+      "cancel": "Cancel",
+      "merged": "Save merged.",
+      "replaced": "Save replaced. The previous state is kept as “Before the last restore”.",
+      "resetTitle": "Erase everything?",
+      "resetConfirm": "Erase",
+      "resetDone": "Progress erased. The previous state is kept as “Before the last restore”.",
+      "facts": {
+        "xp": "Total XP",
+        "longest": "Longest streak",
+        "subjects": "Subjects started"
+      },
+      "error": {
+        "format": "This file is not a valid save. Nothing was changed.",
+        "future": "This save comes from a newer version of the site. Reload the page and try again.",
+        "subject": "This file does not hold this subject. Nothing was changed.",
+        "scope": "This file does not cover this part of the hub (for example a single subject imported into a category). Nothing was changed."
+      },
+      "subject": {
+        "lead": "This subject's progress is stored on its own. Restoring it never touches the other subjects, nor the category and overall streaks.",
+        "filesLead": "Export this subject to a file to keep it or carry on on another device. A category or global file works too, only this subject is taken from it.",
+        "restoreText": "This subject goes back to “{{name}}”. The other subjects and the category and overall streaks stay as they are.",
+        "resetText": "This subject's streak, XP and scores will be erased. The other subjects stay as they are."
+      },
+      "category": {
+        "title": "Saves, {{name}}",
+        "lead": "A category save holds all its subjects and its category streak. Restoring it never touches the other categories nor the overall streak.",
+        "filesLead": "Export the category to a file. A global file works too, only this category is taken from it.",
+        "importReplace": "The subjects of this category and its streak take the state of the file. The current state is kept as an automatic point.",
+        "restoreText": "The subjects of this category and its streak go back to “{{name}}”. The rest of the hub stays as it is.",
+        "resetText": "The subjects of this category and its streak will be erased. Settings and the rest of the hub stay as they are."
+      },
+      "all": {
+        "title": "Global save",
+        "lead": "The global save holds every subject, every streak and the hub settings.",
+        "filesLead": "Export the whole hub to a file, to keep it or carry on on another device.",
+        "importReplace": "The whole hub takes the state of the file. The current state is kept as an automatic point.",
+        "restoreText": "The whole hub goes back to “{{name}}”, subjects, streaks and settings included.",
+        "resetText": "Every subject, every streak and the hub settings will be erased from this browser."
+      }
+    },
+    "home": {
+      "title": "Study hub",
+      "text": "My Duolingo-style study space, built into this site. Languages, computer science and maths, with a day streak per subject, per category and overall, and saves that can be restored one subject at a time.",
+      "open": "Open the study hub",
+      "catalog": "{{subjects}} subjects in {{categories}} categories, starting with English."
     }
   }
 }

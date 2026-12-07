@@ -15,37 +15,39 @@ import { exercisesOf, findExercise } from "./content";
 import { itemCount } from "./engine/grade";
 import type { RushState } from "./engine/rush";
 import { PARTS, type Exercise, type PartId, type Result } from "./engine/types";
+import { useStorageOk, useSubject } from "../../core/hooks";
+import { streakStatus } from "../../core/streak";
+import SaveCenter from "../../ui/SaveCenter";
+import SubjectTrail from "../../ui/SubjectTrail";
+import { englishModule } from "./module";
 import { recordExercise, recordRush } from "./save/progress";
 import type { Save } from "./save/schema";
-import { streakStatus } from "./save/streak";
-import { useSave, useToday } from "./save/useSave";
 import Dashboard from "./ui/Dashboard";
 import Player, { type Mode } from "./ui/Player";
 import Rush from "./ui/Rush";
-import SaveManager from "./ui/SaveManager";
+import "../../revision.css";
 import "./english.css";
 
 /**
- * English Training: exam practice that keeps its progress in the browser.
- * Addresses: /english, /english/part/3, /english/exercise/<id>,
- * /english/rush and /english/save.
+ * English Training, the first subject of the study hub: exam practice that
+ * keeps its progress in the browser. Addresses: /revisions/english,
+ * /revisions/english/part/3, /revisions/english/exercise/<id>,
+ * /revisions/english/rush and /revisions/english/save.
  */
 export default function English() {
   const { t } = useTranslation();
-  const { save, update, stored } = useSave();
-  const today = useToday();
+  const { save, update, today } = useSubject(englishModule);
+  const stored = useStorageOk();
   const path = (useParams()["*"] ?? "").split("/").filter(Boolean);
 
   const onResult = useCallback(
     (exercise: Exercise, result: Result) =>
-      update((current) =>
-        recordExercise(current, exercise, result, new Date(), today),
-      ),
+      update((current) => recordExercise(current, exercise, result, today)),
     [update, today],
   );
   const onRush = useCallback(
     (state: RushState) =>
-      update((current) => recordRush(current, state, new Date(), today)),
+      update((current) => recordRush(current, state, today)),
     [update, today],
   );
 
@@ -69,16 +71,10 @@ export default function English() {
     );
   } else if (view === "rush") {
     title = t("english.rush.title");
-    body = <Rush best={save.rush.best} onFinish={onRush} />;
+    body = <Rush best={save.data.rush.best} onFinish={onRush} />;
   } else if (view === "save") {
     title = t("english.saveView.title");
-    body = (
-      <SaveManager
-        save={save}
-        today={today}
-        replace={(next) => update(() => next)}
-      />
-    );
+    body = <SaveCenter scope={{ kind: "subject", id: englishModule.id }} />;
   } else {
     isHome = true;
     body = (
@@ -88,7 +84,7 @@ export default function English() {
         setLevel={(level) =>
           update((current) => ({
             ...current,
-            settings: { ...current.settings, level },
+            data: { ...current.data, level },
           }))
         }
         setGoal={(dailyGoal) =>
@@ -101,7 +97,7 @@ export default function English() {
     );
   }
 
-  const streak = streakStatus(save, today);
+  const streak = streakStatus(save.streak, today);
 
   return (
     <Page
@@ -117,10 +113,15 @@ export default function English() {
       }
     >
       <div className="english">
+        <SubjectTrail subject={englishModule.id} />
         {!isHome && (
           <nav className="en-topline" aria-label={t("english.nav.label")}>
             <Link
-              to={exercise ? `/english/part/${exercise.part}` : "/english"}
+              to={
+                exercise
+                  ? `/revisions/english/part/${exercise.part}`
+                  : "/revisions/english"
+              }
               className="link-button"
             >
               <Icon icon={faArrowLeft} />
@@ -149,7 +150,7 @@ export default function English() {
 
 function PartView({ part, save }: { part: PartId; save: Save }) {
   const { t } = useTranslation();
-  const exercises = exercisesOf(part, save.settings.level);
+  const exercises = exercisesOf(part, save.data.level);
   return (
     <div className="en-part-view">
       <p className="en-section-lead">{t(`english.parts.${part}.long`)}</p>
@@ -161,11 +162,11 @@ function PartView({ part, save }: { part: PartId; save: Save }) {
       ) : (
         <ul className="en-exercises">
           {exercises.map((exercise) => {
-            const record = save.exercises[exercise.id];
+            const record = save.data.exercises[exercise.id];
             return (
               <li key={exercise.id}>
                 <Link
-                  to={`/english/exercise/${exercise.id}`}
+                  to={`/revisions/english/exercise/${exercise.id}`}
                   className="en-exercise"
                 >
                   <Icon

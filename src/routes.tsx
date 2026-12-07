@@ -135,9 +135,19 @@ const NEW_PAGES: { paths: string[]; page: Page }[] = [
     page: lazy(() => import("./pages/games/Ocean")),
   },
   {
-    // The app has its own addresses after /english (part/3, rush, save...).
+    // Study hub: /revisions, /revisions/settings, /revisions/saves...
+    paths: ["revisions", "revisions/*", "revision", "hub", "study-hub"],
+    page: lazy(() => import("./pages/revision/Revision")),
+  },
+  {
+    // English Training has its own addresses (part/3, rush, save...).
+    paths: ["revisions/english", "revisions/english/*"],
+    page: lazy(() => import("./pages/revision/subjects/english/English")),
+  },
+  {
+    // Addresses of English Training from before the hub.
     paths: ["english", "english/*", "anglais", "anglais/*"],
-    page: lazy(() => import("./pages/english/English")),
+    page: lazy(() => import("./pages/revision/RedirectEnglish")),
   },
 ];
 

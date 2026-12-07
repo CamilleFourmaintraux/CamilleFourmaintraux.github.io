@@ -1,7 +1,7 @@
 import {
   faBiohazard,
   faFish,
-  faLanguage,
+  faBrain,
   faCube,
   faNetworkWired,
   faScroll,
@@ -58,16 +58,16 @@ const sections = (base: string, names: string[]): Block[] =>
 // Months start at 0, as in the Date constructor.
 const projects: Project[] = [
   project(
-    "englishtraining",
+    "revisionhub",
     [2026, 11, 5],
     null,
     [Tags.WEB, Tags.REACT, Tags.JSTS],
     (b) => [
-      ...sections(b, ["idea", "game", "save"]),
-      { kind: "link", href: "/english", label: `${b}.play_link` },
+      ...sections(b, ["idea", "english", "streaks", "save"]),
+      { kind: "link", href: "/revisions", label: `${b}.play_link` },
       skills(b, ["engine", "save", "game", "a11y"]),
     ],
-    faLanguage,
+    faBrain,
   ),
   project(
     "nuitdelinfo",

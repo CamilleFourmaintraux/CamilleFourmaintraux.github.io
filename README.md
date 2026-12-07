@@ -113,15 +113,25 @@ src/legacy/           Previous design
   that the player must not read yet stays out of the game texts. To play in a terminal
   without the browser, run `npm run play:text` (add `-- en` for English), or pipe commands into
   it. The full design is in the "Jeu textuel médiéval fantastique" document.
-- **English Training.** `#/english` lives in `src/pages/english/`. It prepares for the Cambridge
-  C1 Advanced exam and keeps all progress in the browser. The exercises are data in `content/`
-  (original texts in the format of the 8 parts of Reading and Use of English); each one has a
-  stable id, a CEFR level and a kind, and the gaps are written `[[1]]` in the text. `engine/`
-  holds the marking (`grade.ts`, with the Part 4 rules) and the timed game (`rush.ts`), with no
-  React and no real clock. `save/` holds the versioned save (`schema.ts` reads any value back
-  into a valid save and runs the migrations), the streak (`streak.ts`), the records and badges
-  (`progress.ts`) and the export, import and merge. After a change to the save format, raise
-  `SAVE_VERSION` and add a migration.
+- **Study hub.** `#/revisions` lives in `src/pages/revision/`. Subjects are listed in
+  `subjects/catalog.ts` (category, optional group, icon; a subject without `path` shows as
+  "soon"). A subject with content is a module (`SubjectModule` in `core/subject.ts`) registered in
+  `subjects/modules.ts`: it gives its own data, how to read and merge it, its progress and badges.
+  `core/` is shared by every subject and has no React except `hooks.ts`: one localStorage key per
+  subject (`revision:<id>`) plus `revision:hub`, streaks on three levels (subject, category with
+  its threshold M, overall with its threshold N; `hub.ts`), bundles for exported files and
+  snapshots per subject, category or everything (`bundle.ts`), and the move of saves from before
+  the hub (`migrate.ts`). Category and overall streaks keep their own log of validated days, so
+  restoring a subject or a category never moves the overall streak. After a change to a save
+  format, raise the matching version and add a migration.
+- **English Training.** The first subject, `#/revisions/english` (old `#/english` addresses
+  redirect), in `src/pages/revision/subjects/english/`. It prepares for the Cambridge C1
+  Advanced exam. The exercises are data in `content/` (original texts in the format of the 8
+  parts of Reading and Use of English); each one has a stable id, a CEFR level and a kind, and
+  the gaps are written `[[1]]` in the text. `engine/` holds the marking (`grade.ts`, with the
+  Part 4 rules) and the timed game (`rush.ts`), with no React and no real clock. `save/` holds
+  the English data of the subject save (`schema.ts`, with the reading of the old
+  "english-training" save) and the records and badges (`progress.ts`).
 
 ## Accessibility
 

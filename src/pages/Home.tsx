@@ -1,6 +1,9 @@
+import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
 import {
+  faArrowRight,
+  faBrain,
   faBug,
   faBullseye,
   faCircleExclamation,
@@ -20,6 +23,9 @@ import { usePageTitle } from "@/ui/usePageTitle";
 import YouTubeEmbed from "@/ui/YouTubeEmbed";
 
 const VIDEO_ID = "Zwbzhw_zF74";
+
+// The hub's code and saves are only loaded once the page is shown.
+const RevisionSummary = lazy(() => import("./revision/HomeSummary"));
 
 export default function Home() {
   const { t } = useTranslation();
@@ -70,6 +76,19 @@ export default function Home() {
 
         <Section title={t("goals.title")} icon={faBullseye}>
           <p>{t("goals.text")}</p>
+        </Section>
+
+        <Section title={t("revision.home.title")} icon={faBrain}>
+          <p>{t("revision.home.text")}</p>
+          <Suspense fallback={null}>
+            <RevisionSummary />
+          </Suspense>
+          <p>
+            <Link className="button button-primary" to="/revisions">
+              <Icon icon={faArrowRight} />
+              {t("revision.home.open")}
+            </Link>
+          </p>
         </Section>
 
         <Section title={t("cv.title")} icon={faDownload}>

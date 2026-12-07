@@ -53,7 +53,7 @@
     "cvGenerator": "Générateur de CV",
     "qrGenerator": "Générateur de QR code",
     "backgroundRemover": "Retirer le fond d'une image",
-    "englishTraining": "English Training"
+    "revisionHub": "Hub des révisions"
   },
   "miku": {
     "title": "Miku",
@@ -1294,20 +1294,22 @@
         "reading": "Lecture de romans de Fantasy"
       },
       "projects": {
-        "englishtraining": {
-          "title": "English Training, préparation au Cambridge C1",
-          "idea_title": "S'entraîner pour un vrai examen",
-          "idea_text": "Je prépare le Cambridge C1 Advanced. Plutôt que d'enchaîner les annales, j'ai construit une application d'entraînement façon Duolingo, directement sur ce site. Elle reprend le format des 8 parties de l'épreuve Reading and Use of English, avec des textes et des questions originaux.",
-          "game_title": "Ludique et motivant",
-          "game_text": "Un mini-jeu chronométré fait gagner du temps aux réponses rapides et en fait perdre aux erreurs. Une série de jours, un objectif quotidien d'XP et des badges donnent envie de revenir chaque jour.",
+        "revisionhub": {
+          "title": "Hub des révisions, réviser toutes mes matières",
+          "idea_title": "Un espace de révision façon Duolingo",
+          "idea_text": "J'ai construit sur ce site un hub pour réviser toutes mes matières, rangées par catégorie (langues, informatique, maths). Chaque matière est un module indépendant qui réutilise le même moteur de progression.",
+          "english_title": "L'anglais en premier",
+          "english_text": "La première matière prépare le Cambridge C1 Advanced. Elle reprend le format des 8 parties de l'épreuve Reading and Use of English, avec des textes et des questions originaux, et un mini-jeu chronométré.",
+          "streaks_title": "Trois étages de séries",
+          "streaks_text": "Chaque matière a sa série de jours. Une catégorie valide sa journée quand assez de ses matières ont atteint leur objectif, et la série générale suit les catégories. Les seuils se règlent de un à tous.",
           "save_title": "Sans compte ni serveur",
-          "save_text": "Toute la progression est gardée dans le navigateur, dans une sauvegarde versionnée qu'on peut exporter, réimporter ou fusionner avec celle d'un autre appareil. Les prochaines étapes prévoient une correction des écrits par IA, puis l'écoute et l'oral.",
-          "play_link": "Essayer English Training",
+          "save_text": "Toute la progression reste dans le navigateur. On peut créer des points de sauvegarde et exporter un fichier par matière, par catégorie ou pour tout le hub, puis restaurer une matière sans faire reculer les autres.",
+          "play_link": "Ouvrir le Hub des révisions",
           "skills_title": "Compétences acquises",
           "skills_list": {
-            "engine": "Moteur d'exercices piloté par les données et correction tolérante",
-            "save": "Sauvegarde locale versionnée, migration, import et fusion",
-            "game": "Logique de jeu testable indépendante du rendu",
+            "engine": "Architecture modulaire, une matière par module, moteur d'exercices piloté par les données",
+            "save": "Sauvegardes locales versionnées, migration, import, fusion et restauration partielle",
+            "game": "Logique de jeu et de séries testable indépendante du rendu",
             "a11y": "Formulaires et exercices accessibles au clavier et aux lecteurs d'écran"
           }
         },
@@ -2000,31 +2002,9 @@
     },
     "saveView": {
       "title": "Sauvegarde",
-      "teaser": "Exporter, importer ou effacer votre progression.",
-      "lead": "Toute votre progression est enregistrée dans ce navigateur. Exportez-la dans un fichier pour la garder en sécurité ou la reprendre sur un autre appareil.",
+      "teaser": "Points de sauvegarde, export, import ou remise à zéro.",
       "exercises": "Exercices faits",
-      "xp": "XP au total",
-      "longest": "Plus longue série",
-      "games": "Parties de C1 Rush",
-      "export": "Exporter la sauvegarde",
-      "import": "Importer une sauvegarde",
-      "reset": "Tout effacer",
-      "importTitle": "Importer cette sauvegarde ?",
-      "importSummary": "Ce fichier contient {{exercises}} exercice(s) fait(s), {{xp}} XP et une série de {{streak}} jour(s).",
-      "importChoice": "Fusionner garde le meilleur des deux sauvegardes. Remplacer efface la progression actuelle.",
-      "merge": "Fusionner",
-      "replace": "Remplacer",
-      "cancel": "Annuler",
-      "merged": "Sauvegarde fusionnée.",
-      "replaced": "Sauvegarde remplacée.",
-      "resetTitle": "Effacer toute la progression ?",
-      "resetText": "La série, l'XP, les scores et les badges seront effacés de ce navigateur. Pensez à exporter votre sauvegarde avant.",
-      "resetConfirm": "Effacer",
-      "resetDone": "Progression effacée.",
-      "error": {
-        "format": "Ce fichier n'est pas une sauvegarde English Training valide. Rien n'a été modifié.",
-        "future": "Cette sauvegarde vient d'une version plus récente de l'application. Rechargez la page puis réessayez."
-      }
+      "games": "Parties de C1 Rush"
     },
     "badges": {
       "title": "Badges",
@@ -2062,6 +2042,154 @@
         "name": "Assidu",
         "desc": "Gagner 1 000 XP"
       }
+    }
+  },
+  "revision": {
+    "title": "Hub des révisions",
+    "lead": "Toutes mes matières de révision au même endroit, rangées par catégorie. Chaque matière a sa série de jours, chaque catégorie aussi, et une série générale les réunit.",
+    "privacy": "Toute la progression reste dans ce navigateur. Rien n'est envoyé à un serveur.",
+    "back": "Retour au hub",
+    "trail": "Fil d'Ariane",
+    "storageError": "Le navigateur refuse d'enregistrer la progression (navigation privée ou stockage plein). Exportez une sauvegarde pour ne rien perdre.",
+    "soon": "Bientôt",
+    "follow": "Suivre {{name}}",
+    "followed": "Matière suivie, elle compte pour les séries",
+    "notFollowed": "Matière non suivie",
+    "progress": "{{percent}} % maîtrisé",
+    "todayXp": "{{xp}} / {{goal}} XP aujourd'hui",
+    "streak": {
+      "days_one": "jour",
+      "days_other": "jours",
+      "freezes_one": "{{count}} joker",
+      "freezes_other": "{{count}} jokers"
+    },
+    "overview": {
+      "title": "Vue d'ensemble",
+      "streak": "Série générale",
+      "today_one": "{{done}} / {{required}} catégorie validée aujourd'hui",
+      "today_other": "{{done}} / {{required}} catégories validées aujourd'hui",
+      "none": "Gagnez de l'XP dans une matière pour lancer la série générale."
+    },
+    "filter": {
+      "label": "Matières affichées",
+      "all": "Toutes les matières",
+      "mine": "Mes matières"
+    },
+    "category": {
+      "today_one": "{{done}} / {{required}} matière aujourd'hui",
+      "today_other": "{{done}} / {{required}} matières aujourd'hui",
+      "saves": "Sauvegardes de la catégorie"
+    },
+    "categories": {
+      "languages": "Langues",
+      "computing": "Informatique",
+      "maths": "Maths"
+    },
+    "groups": {
+      "systems": "Réseaux et systèmes",
+      "programming": "Programmation",
+      "web": "Web et interfaces",
+      "data": "Données"
+    },
+    "subjects": {
+      "english": "Anglais",
+      "spanish": "Espagnol",
+      "network": "Réseau",
+      "concurrency": "Programmation concurrente",
+      "functional": "Programmation fonctionnelle",
+      "compilers": "Langages et traducteurs",
+      "hci": "IHM",
+      "angular": "Angular",
+      "sql": "Bases de données et SQL",
+      "probability": "Probabilités",
+      "statistics": "Statistiques",
+      "graphs": "Théorie des graphes"
+    },
+    "settings": {
+      "title": "Réglages des séries",
+      "lead": "Une catégorie valide sa journée quand assez de ses matières suivies ont atteint leur objectif. La série générale avance quand assez de catégories ont validé la leur. Un changement compte à partir d'aujourd'hui.",
+      "global": "Série générale",
+      "globalRequired": "Catégories à valider chaque jour",
+      "categoryRequired": "Matières à valider chaque jour",
+      "followed": "Matières suivies",
+      "all_one": "Toutes ({{count}})",
+      "all_other": "Toutes ({{count}})",
+      "no_subjects": "Aucune matière suivie dans cette catégorie pour l'instant.",
+      "no_categories": "Aucune catégorie n'a encore de matière suivie.",
+      "explain_subjects_one": "La catégorie est validée dès que {{count}} matière atteint son objectif du jour.",
+      "explain_subjects_other": "La catégorie est validée quand {{count}} matières atteignent leur objectif du jour.",
+      "explain_categories_one": "La série générale avance dès que {{count}} catégorie est validée.",
+      "explain_categories_other": "La série générale avance quand {{count}} catégories sont validées."
+    },
+    "saves": {
+      "snapshots": "Points de sauvegarde",
+      "snapshotsLead_one": "Gardez l'état actuel dans ce navigateur pour y revenir plus tard. {{count}} point au plus, le plus ancien est remplacé.",
+      "snapshotsLead_other": "Gardez l'état actuel dans ce navigateur pour y revenir plus tard. {{count}} points au plus, le plus ancien est remplacé.",
+      "snapshotName": "Nom du point (facultatif)",
+      "snapshotPlaceholder": "Avant l'examen blanc",
+      "snapshotCreate": "Créer un point de sauvegarde",
+      "snapshotDone": "Point de sauvegarde créé.",
+      "noSnapshot": "Aucun point de sauvegarde pour l'instant.",
+      "auto": "Avant la dernière restauration",
+      "restore": "Restaurer",
+      "restoreTitle": "Restaurer ce point de sauvegarde ?",
+      "restored": "Point de sauvegarde restauré. L'état précédent est gardé dans « Avant la dernière restauration ».",
+      "delete": "Supprimer {{name}}",
+      "deleted": "Point de sauvegarde supprimé.",
+      "files": "Fichiers",
+      "export": "Exporter",
+      "import": "Importer un fichier",
+      "reset": "Tout effacer",
+      "importTitle": "Importer ce fichier ?",
+      "importSummary": "Ce fichier du {{date}} contient {{subjects}} matière(s) et {{xp}} XP.",
+      "importChoice": "Fusionner garde le meilleur des deux. Remplacer reprend le fichier tel quel, l'état actuel est gardé comme point automatique.",
+      "merge": "Fusionner",
+      "replace": "Remplacer",
+      "cancel": "Annuler",
+      "merged": "Sauvegarde fusionnée.",
+      "replaced": "Sauvegarde remplacée. L'état précédent est gardé dans « Avant la dernière restauration ».",
+      "resetTitle": "Tout effacer ?",
+      "resetConfirm": "Effacer",
+      "resetDone": "Progression effacée. L'état précédent est gardé dans « Avant la dernière restauration ».",
+      "facts": {
+        "xp": "XP au total",
+        "longest": "Plus longue série",
+        "subjects": "Matières commencées"
+      },
+      "error": {
+        "format": "Ce fichier n'est pas une sauvegarde valide. Rien n'a été modifié.",
+        "future": "Cette sauvegarde vient d'une version plus récente du site. Rechargez la page puis réessayez.",
+        "subject": "Ce fichier ne contient pas cette matière. Rien n'a été modifié.",
+        "scope": "Ce fichier ne couvre pas cette partie du hub (par exemple une seule matière importée dans une catégorie). Rien n'a été modifié."
+      },
+      "subject": {
+        "lead": "La progression de cette matière est enregistrée à part. La restaurer ne touche ni aux autres matières ni aux séries de catégorie et générale.",
+        "filesLead": "Exportez cette matière dans un fichier pour la garder ou la reprendre sur un autre appareil. Un fichier de catégorie ou global peut aussi servir, seule cette matière en est extraite.",
+        "restoreText": "Cette matière revient à l'état « {{name}} ». Les autres matières et les séries de catégorie et générale ne bougent pas.",
+        "resetText": "La série, l'XP et les scores de cette matière seront effacés. Les autres matières ne bougent pas."
+      },
+      "category": {
+        "title": "Sauvegardes, {{name}}",
+        "lead": "Une sauvegarde de catégorie contient toutes ses matières et sa série de catégorie. La restaurer ne touche ni aux autres catégories ni à la série générale.",
+        "filesLead": "Exportez la catégorie dans un fichier. Un fichier global peut aussi servir, seule cette catégorie en est extraite.",
+        "importReplace": "Les matières de cette catégorie et sa série reprennent l'état du fichier. L'état actuel est gardé comme point automatique.",
+        "restoreText": "Les matières de cette catégorie et sa série reviennent à l'état « {{name}} ». Le reste du hub ne bouge pas.",
+        "resetText": "Les matières de cette catégorie et sa série seront effacées. Les réglages et le reste du hub ne bougent pas."
+      },
+      "all": {
+        "title": "Sauvegarde globale",
+        "lead": "La sauvegarde globale contient toutes les matières, toutes les séries et les réglages du hub.",
+        "filesLead": "Exportez tout le hub dans un fichier, pour le garder ou le reprendre sur un autre appareil.",
+        "importReplace": "Tout le hub reprend l'état du fichier. L'état actuel est gardé comme point automatique.",
+        "restoreText": "Tout le hub revient à l'état « {{name}} », matières, séries et réglages compris.",
+        "resetText": "Toutes les matières, toutes les séries et les réglages du hub seront effacés de ce navigateur."
+      }
+    },
+    "home": {
+      "title": "Hub des révisions",
+      "text": "Mon espace de révision façon Duolingo, intégré au site. Langues, informatique et maths, avec une série de jours par matière, par catégorie et au total, et des sauvegardes que l'on peut restaurer matière par matière.",
+      "open": "Ouvrir le Hub des révisions",
+      "catalog": "{{subjects}} matières réparties en {{categories}} catégories, en commençant par l'anglais."
     }
   }
 }

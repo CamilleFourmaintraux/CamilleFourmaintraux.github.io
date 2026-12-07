@@ -12,8 +12,10 @@ import Icon from "@/ui/Icon";
 import { exercisesOf } from "../content";
 import { AVAILABLE_LEVELS, LEVELS, PARTS, type Level } from "../engine/types";
 import { ACHIEVEMENTS } from "../save/progress";
-import { GOALS, type Save } from "../save/schema";
-import { shiftDay, streakStatus, xpOn } from "../save/streak";
+import { shiftDay } from "../../../core/dates";
+import { streakStatus } from "../../../core/streak";
+import { GOALS, xpOn } from "../../../core/subject";
+import type { Save } from "../save/schema";
 
 type Props = {
   save: Save;
@@ -24,10 +26,10 @@ type Props = {
 
 export default function Dashboard({ save, today, setLevel, setGoal }: Props) {
   const { t } = useTranslation();
-  const streak = streakStatus(save, today);
+  const streak = streakStatus(save.streak, today);
   const xpToday = xpOn(save, today);
   const goal = save.settings.dailyGoal;
-  const level = save.settings.level;
+  const level = save.data.level;
 
   return (
     <div className="en-dashboard">
@@ -63,7 +65,7 @@ export default function Dashboard({ save, today, setLevel, setGoal }: Props) {
         </div>
         <div className="en-stat">
           <Icon icon={faTrophy} className="en-stat-icon" />
-          <p className="en-stat-value">{save.rush.best[0]?.score ?? 0}</p>
+          <p className="en-stat-value">{save.data.rush.best[0]?.score ?? 0}</p>
           <p className="en-stat-label">{t("english.stats.bestRush")}</p>
         </div>
       </section>
@@ -138,17 +140,20 @@ export default function Dashboard({ save, today, setLevel, setGoal }: Props) {
         <p className="en-section-lead">{t("english.paper.lead")}</p>
         <ul className="en-parts">
           {PARTS.map((part) => {
-            const stats = save.parts[part];
+            const stats = save.data.parts[part];
             const exercises = exercisesOf(part, level);
             const done = exercises.filter(
-              (exercise) => save.exercises[exercise.id],
+              (exercise) => save.data.exercises[exercise.id],
             ).length;
             const rate = stats.answered
               ? Math.round((stats.correct / stats.answered) * 100)
               : null;
             return (
               <li key={part}>
-                <Link to={`/english/part/${part}`} className="en-part">
+                <Link
+                  to={`/revisions/english/part/${part}`}
+                  className="en-part"
+                >
                   <span className="en-part-number">{part}</span>
                   <span className="en-part-name">
                     {t(`english.parts.${part}.name`)}
@@ -175,12 +180,12 @@ export default function Dashboard({ save, today, setLevel, setGoal }: Props) {
       </section>
 
       <section className="en-cards">
-        <Link to="/english/rush" className="en-card en-card-rush">
+        <Link to="/revisions/english/rush" className="en-card en-card-rush">
           <Icon icon={faBolt} className="en-card-icon" />
           <span className="en-card-title">{t("english.rush.title")}</span>
           <span>{t("english.rush.teaser")}</span>
         </Link>
-        <Link to="/english/save" className="en-card">
+        <Link to="/revisions/english/save" className="en-card">
           <Icon icon={faFloppyDisk} className="en-card-icon" />
           <span className="en-card-title">{t("english.saveView.title")}</span>
           <span>{t("english.saveView.teaser")}</span>

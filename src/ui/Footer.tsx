@@ -7,7 +7,7 @@ import {
   faFilePdf,
   faEraser,
   faFolderOpen,
-  faLanguage,
+  faBrain,
   faQrcode,
   faShieldHalved,
 } from "@fortawesome/free-solid-svg-icons";
@@ -62,8 +62,8 @@ export default function Footer() {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/english">
-                <Icon icon={faLanguage} /> {t("ui.englishTraining")}
+              <NavLink to="/revisions">
+                <Icon icon={faBrain} /> {t("ui.revisionHub")}
               </NavLink>
             </li>
             <li>

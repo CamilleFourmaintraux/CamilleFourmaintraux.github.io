@@ -1,0 +1,380 @@
+/* Study hub. Buttons, chips, dialogs and form status come from the shared
+   components; only the hub's own layout lives here. */
+:root[data-ui="v2"] {
+  .revision {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .rv-lead {
+    color: var(--ink-2);
+    max-width: 48rem;
+  }
+  .rv-warning {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-m);
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-weight: 600;
+    max-width: 48rem;
+  }
+  .rv-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .rv-meter {
+    display: block;
+    height: 6px;
+    background: var(--surface-2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .rv-meter span {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+    transform-origin: left;
+  }
+
+  /* ---------- Streak ---------- */
+  .rv-streak {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .rv-streak .icon {
+    fill: currentColor;
+  }
+  .rv-streak.is-done {
+    color: var(--accent);
+  }
+  .rv-streak.is-large .rv-flame {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+  .rv-streak.is-large .rv-streak-days {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .rv-streak-freezes {
+    display: inline-flex;
+    gap: 0.2em;
+    align-items: center;
+    margin-left: 0.3em;
+    color: var(--primary);
+    font-size: var(--step--1);
+  }
+
+  /* ---------- Hub ---------- */
+  .rv-hub {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .rv-overview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-l);
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+  .rv-overview-streak {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .rv-overview-label {
+    font-weight: 700;
+  }
+  .rv-overview-today {
+    color: var(--ink-2);
+  }
+  .rv-overview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .rv-filter {
+    margin-bottom: calc(-1 * var(--space-4));
+  }
+  .rv-category {
+    display: grid;
+    gap: var(--space-4);
+    scroll-margin-top: var(--space-8, 5rem);
+  }
+  .rv-category-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+  .rv-category-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0;
+  }
+  .rv-category-title .icon {
+    fill: currentColor;
+    color: var(--primary);
+  }
+  .rv-category-today {
+    color: var(--ink-2);
+  }
+  .rv-category-head .link-button {
+    margin-left: auto;
+  }
+  .rv-group {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .rv-group-title {
+    font-size: var(--step-0);
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .rv-subjects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+  .rv-subject {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    height: 100%;
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-l);
+    box-shadow: 3px 3px 0 var(--shadow);
+    transition:
+      transform 0.15s var(--ease),
+      box-shadow 0.15s var(--ease);
+  }
+  .rv-subject:not(.is-soon):hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--shadow);
+  }
+  .rv-subject:focus-within {
+    outline: 3px solid var(--focus, var(--primary));
+    outline-offset: 2px;
+  }
+  .rv-subject-icon {
+    width: 1.6rem;
+    height: 1.6rem;
+    fill: currentColor;
+    color: var(--primary);
+  }
+  .rv-subject-name {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  /* The whole card opens the subject; the follow button stays above it. */
+  .rv-stretched::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .rv-stretched:focus-visible {
+    outline: none;
+  }
+  .rv-follow {
+    position: relative;
+    z-index: 1;
+    color: var(--ink-2);
+  }
+  .rv-follow[aria-pressed="true"] {
+    color: var(--accent);
+  }
+  .rv-follow .icon {
+    fill: currentColor;
+  }
+  .rv-subject-progress,
+  .rv-subject-meta {
+    grid-column: 1 / -1;
+  }
+  .rv-subject-progress {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .rv-subject-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .rv-subject.is-soon {
+    grid-template-columns: auto 1fr auto;
+    border-style: dashed;
+    box-shadow: none;
+    color: var(--ink-2);
+  }
+  .rv-subject.is-soon .rv-subject-name,
+  .rv-subject.is-soon .rv-subject-icon {
+    color: var(--ink-2);
+  }
+
+  /* ---------- Trail ---------- */
+  .rv-trail ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .rv-trail li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+  .rv-trail .icon {
+    fill: currentColor;
+  }
+  .rv-trail-sep {
+    width: 0.6em;
+  }
+
+  /* ---------- Settings and saves ---------- */
+  .rv-settings,
+  .rv-saves {
+    display: grid;
+    gap: var(--space-6);
+    max-width: 48rem;
+  }
+  .rv-block {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+  .rv-block-title {
+    font-size: var(--step-1);
+    margin: 0;
+  }
+  .rv-block-title .icon {
+    fill: currentColor;
+    color: var(--primary);
+  }
+  .rv-setting {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .rv-setting-label {
+    font-weight: 700;
+  }
+  .rv-follow-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding: 0;
+    border: 0;
+  }
+  .rv-follow-list legend {
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+  .rv-check {
+    display: inline-flex;
+    gap: 0.5em;
+    align-items: center;
+  }
+  .rv-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-3);
+  }
+  .rv-facts div {
+    padding: var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+  }
+  .rv-facts dt {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+  }
+  .rv-facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 800;
+  }
+  .rv-snapshot-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-3);
+  }
+  .rv-snapshot-form .field {
+    margin: 0;
+    min-width: min(100%, 18rem);
+  }
+  .rv-snapshots {
+    display: grid;
+    gap: var(--space-2);
+    width: 100%;
+    padding: 0;
+    list-style: none;
+  }
+  .rv-snapshots li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+  }
+  .rv-snapshots li.is-auto {
+    border-style: dashed;
+  }
+  .rv-snapshot-name {
+    font-weight: 700;
+  }
+  .rv-snapshot-date {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+  }
+  .rv-snapshot-actions {
+    display: flex;
+    gap: var(--space-2);
+    margin-left: auto;
+  }
+
+  /* ---------- Home page ---------- */
+  .rv-home-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--ink-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rv-subject {
+      transition: none;
+    }
+  }
+}
