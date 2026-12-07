@@ -1,5 +1,5 @@
 import { API_URL } from "../../../../../../lib/utils";
-import { accentOfVoice } from "./accents";
+import { accentOfVoice, voiceName } from "./accents";
 import { readClip, storeClip } from "./cache";
 
 /**
@@ -18,7 +18,8 @@ export type Line = {
 
 export type Source =
   | { kind: "neural"; cached: boolean }
-  | { kind: "browser"; voices: string[] };
+  /** `twin`: Edge has the very same voices as Azure, read for free. */
+  | { kind: "browser"; voices: string[]; twin: boolean };
 
 export type Mode = "auto" | "neural" | "browser";
 
@@ -114,7 +115,11 @@ export async function neuralAudio(
 }
 
 /** Plays an audio file to the end, or until `signal` aborts. */
-export function playBlob(blob: Blob, signal?: AbortSignal): Promise<void> {
+export function playBlob(
+  blob: Blob,
+  signal?: AbortSignal,
+  onPlaying?: () => void,
+): Promise<void> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(blob);
     const audio = new Audio(url);
@@ -125,6 +130,7 @@ export function playBlob(blob: Blob, signal?: AbortSignal): Promise<void> {
       resolve();
     };
     audio.onended = end;
+    audio.onplaying = () => onPlaying?.();
     audio.onerror = () => {
       URL.revokeObjectURL(url);
       reject(new Error("Audio could not be played"));
@@ -184,26 +190,59 @@ export function pickBrowserVoice(
   return undefined;
 }
 
+/**
+ * The browser twin of an Azure voice: Edge lists the same neural voices,
+ * "Microsoft Ryan Online (Natural) - English (United Kingdom)", for free.
+ */
+export function findTwin(voices: SpeechSynthesisVoice[], azureVoice: string) {
+  const locale = accentOfVoice(azureVoice)?.locale;
+  const name = voiceName(azureVoice);
+  return voices.find(
+    (voice) =>
+      langOf(voice) === locale &&
+      new RegExp(`\\b${name}\\b.*online`, "i").test(voice.name),
+  );
+}
+
+/** One browser voice per line, and whether they are all Azure twins. */
+export function planBrowser(lines: Line[], voices: SpeechSynthesisVoice[]) {
+  const speakers = [...new Set(lines.map((line) => line.voice))];
+  const twins = speakers.map((voice) => findTwin(voices, voice));
+  const twin = twins.every(Boolean);
+  const plan = lines.map((line) => {
+    const speaker = speakers.indexOf(line.voice);
+    return twin
+      ? twins[speaker]
+      : pickBrowserVoice(
+          voices,
+          accentOfVoice(line.voice)?.locale ?? "en-GB",
+          speaker,
+        );
+  });
+  const names = [
+    ...new Set(plan.flatMap((voice) => (voice ? [voice.name] : []))),
+  ];
+  return { plan, names, twin };
+}
+
 /** Reads the lines with the voices of the browser. */
 export async function speakWithBrowser(
   lines: Line[],
   rate: number,
-  signal?: AbortSignal,
-): Promise<string[]> {
+  {
+    signal,
+    onStart,
+  }: { signal?: AbortSignal; onStart?: (source: Source) => void } = {},
+): Promise<Source> {
   if (!browserSpeechAvailable()) throw new Error("No speech synthesis");
-  const voices = await browserVoices();
+  const { plan, names, twin } = planBrowser(lines, await browserVoices());
+  const source: Source = { kind: "browser", voices: names, twin };
   speechSynthesis.cancel();
-  const speakers = [...new Set(lines.map((line) => line.voice))];
-  const used: string[] = [];
-  for (const line of lines) {
+  onStart?.(source);
+  for (const [index, line] of lines.entries()) {
     if (signal?.aborted) break;
+    const voice = plan[index];
     const locale = accentOfVoice(line.voice)?.locale ?? "en-GB";
-    const voice = pickBrowserVoice(
-      voices,
-      locale,
-      speakers.indexOf(line.voice),
-    );
-    if (voice && !used.includes(voice.name)) used.push(voice.name);
     await new Promise<void>((resolve) => {
       const utterance = new SpeechSynthesisUtterance(line.text);
       utterance.lang = voice ? langOf(voice) : locale;
@@ -224,12 +263,14 @@ export async function speakWithBrowser(
     if (line.pauseMs && !signal?.aborted)
       await new Promise((resolve) => setTimeout(resolve, line.pauseMs));
   }
-  return used;
+  return source;
 }
 
 /**
- * Reads the lines. "auto" tries the neural voices and falls back to the
- * browser; "neural" waits for the backend however long it takes to wake.
+ * Reads the lines. "auto" uses the Azure twins of the browser when it has
+ * them all (Edge), else the neural voices of the backend, else the other
+ * browser voices. "neural" waits for the backend however long it takes to
+ * wake. `onStart` tells which voices are used as soon as the audio starts.
  */
 export async function speak(
   lines: Line[],
@@ -237,20 +278,31 @@ export async function speak(
     rate = 1,
     mode = "auto",
     signal,
-  }: { rate?: number; mode?: Mode; signal?: AbortSignal } = {},
+    onStart,
+  }: {
+    rate?: number;
+    mode?: Mode;
+    signal?: AbortSignal;
+    onStart?: (source: Source) => void;
+  } = {},
 ): Promise<Source> {
+  if (mode === "auto" && browserSpeechAvailable()) {
+    const { twin } = planBrowser(lines, await browserVoices());
+    if (twin) return speakWithBrowser(lines, rate, { signal, onStart });
+  }
   if (mode !== "browser") {
     try {
       const { blob, cached } = await neuralAudio(lines, rate, {
         timeoutMs: mode === "neural" ? WAKE_TIMEOUT_MS : AUTO_TIMEOUT_MS,
         signal,
       });
-      if (!signal?.aborted) await playBlob(blob, signal);
-      return { kind: "neural", cached };
+      const source: Source = { kind: "neural", cached };
+      if (!signal?.aborted)
+        await playBlob(blob, signal, () => onStart?.(source));
+      return source;
     } catch (error) {
       if (mode === "neural" || signal?.aborted) throw error;
     }
   }
-  const voices = await speakWithBrowser(lines, rate, signal);
-  return { kind: "browser", voices };
+  return speakWithBrowser(lines, rate, { signal, onStart });
 }

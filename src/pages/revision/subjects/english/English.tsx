@@ -42,8 +42,8 @@ import "./english.css";
  * English Training, the first subject of the study hub: exam practice that
  * keeps its progress in the browser. Addresses: /revisions/english,
  * /revisions/english/part/3, /revisions/english/exercise/<id>,
- * /revisions/english/rush, /revisions/english/voices (voice lab of the
- * listening) and /revisions/english/save.
+ * /revisions/english/rush and /revisions/english/save. The voice lab of the
+ * listening, /revisions/english/voices, has no link: its address is typed.
  */
 export default function English() {
   const { t } = useTranslation();

@@ -119,15 +119,18 @@ export default function VoiceLab() {
       controller.current = current;
       setPlaying(key);
       setError(null);
+      setHeard(null);
+      const accent = accentOfVoice(lines[0].voice);
       try {
         const source = await speak(lines, {
           rate,
           mode,
           signal: current.signal,
+          onStart: (started) => {
+            if (accent && !key.startsWith("blind") && !current.signal.aborted)
+              setHeard({ accent, voice: lines[0].voice, source: started });
+          },
         });
-        const accent = accentOfVoice(lines[0].voice);
-        if (accent && !key.startsWith("blind"))
-          setHeard({ accent, voice: lines[0].voice, source });
         if (source.kind === "neural" && !source.cached)
           void clipCount().then(setClips);
       } catch {
@@ -267,6 +270,9 @@ export default function VoiceLab() {
   return (
     <div className="li-lab">
       <p className="rv-section-lead">{t("english.voiceLab.lead")}</p>
+      {!voices.some((name) => /online.*natural/i.test(name)) && (
+        <p className="rv-tip">{t("english.voiceLab.edgeTip")}</p>
+      )}
 
       <p className={`li-status is-${backend}`} role="status">
         <Icon icon={faHeadphones} /> {t(`english.voiceLab.status.${backend}`)}
@@ -364,11 +370,15 @@ export default function VoiceLab() {
                   (heard.source.cached
                     ? t("english.voiceLab.source.cached")
                     : "")
-                : heard.source.voices.length
-                  ? t("english.voiceLab.source.browser", {
+                : heard.source.twin
+                  ? t("english.voiceLab.source.twin", {
                       names: heard.source.voices.join(", "),
                     })
-                  : t("english.voiceLab.source.browserNone")))}
+                  : heard.source.voices.length
+                    ? t("english.voiceLab.source.browser", {
+                        names: heard.source.voices.join(", "),
+                      })
+                    : t("english.voiceLab.source.browserNone")))}
         </p>
       )}
 
