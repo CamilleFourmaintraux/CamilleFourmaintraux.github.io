@@ -71,7 +71,13 @@ export const SUBJECTS: SubjectInfo[] = [
   },
   { id: "hci", category: "computing", group: "web", icon: faDisplay },
   { id: "angular", category: "computing", group: "web", icon: faAngular },
-  { id: "sql", category: "computing", group: "data", icon: faDatabase },
+  {
+    id: "sql",
+    category: "computing",
+    group: "data",
+    icon: faDatabase,
+    path: "/revisions/sql",
+  },
 
   { id: "probability", category: "maths", icon: faDice },
   { id: "statistics", category: "maths", icon: faChartColumn },

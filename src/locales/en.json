@@ -1870,11 +1870,6 @@
       "totalXp": "total XP",
       "bestRush": "C1 Rush record"
     },
-    "calendar": {
-      "title_one": "{{count}} day of practice in the last {{weeks}} weeks",
-      "title_other": "{{count}} days of practice in the last {{weeks}} weeks",
-      "xp": "{{xp}} XP"
-    },
     "settings": {
       "title": "Settings",
       "level": "Level",
@@ -2190,6 +2185,109 @@
       "text": "My Duolingo-style study space, built into this site. Languages, computer science and maths, with a day streak per subject, per category and overall, and saves that can be restored one subject at a time.",
       "open": "Open the study hub",
       "catalog": "{{subjects}} subjects in {{categories}} categories, starting with English."
+    },
+    "calendar": {
+      "title_one": "{{count}} day of practice in the last {{weeks}} weeks",
+      "title_other": "{{count}} days of practice in the last {{weeks}} weeks",
+      "xp": "{{xp}} XP"
+    },
+    "common": {
+      "streak_one": "day streak",
+      "streak_other": "day streak",
+      "freezes_one": "{{count}} streak freeze",
+      "freezes_other": "{{count}} streak freezes",
+      "today": "{{xp}} / {{goal}} XP today",
+      "goalDone": "Daily goal reached",
+      "goalLeft": "{{xp}} XP to go",
+      "totalXp": "total XP",
+      "goal": "Daily goal",
+      "goalValue": "{{xp}} XP",
+      "best": "best score {{score}}%, {{attempts}} attempt(s)",
+      "badges": "Badges",
+      "unlocked": "unlocked",
+      "locked": "locked",
+      "saveTitle": "Save",
+      "saveTeaser": "Save points, export, import or reset."
+    },
+    "practice": {
+      "code": "Code",
+      "several": "Several answers may be right: tick all of them.",
+      "true": "True",
+      "false": "False",
+      "yourAnswer": "Your answer",
+      "setHint": "Separate items with commas, in any order.",
+      "orderLabel": "Steps to put in order",
+      "up": "Move “{{step}}” up",
+      "down": "Move “{{step}}” down",
+      "nothing": "Nothing to work on here for now.",
+      "score": "{{right}} / {{total}} right answers",
+      "xpEarned": "+{{xp}} XP",
+      "missed": "To review",
+      "replayMissed": "Redo my mistakes",
+      "again": "Start again",
+      "back": "Back to the subject",
+      "step": "Question {{index}} of {{total}}",
+      "replay": "mistakes",
+      "right": "Right!",
+      "wrong": "Not quite.",
+      "expected": "Expected answer:",
+      "finish": "See the result",
+      "next": "Continue",
+      "check": "Check",
+      "cards": "Flashcards",
+      "cardStep": "Card {{index}} of {{total}}",
+      "cardsNone": "No card to review today. Come back tomorrow!",
+      "cardsDue_one": "{{count}} card to review",
+      "cardsDue_other": "{{count}} cards to review",
+      "cardsDone": "{{known}} / {{total}} cards known. The others come back tomorrow.",
+      "cardShow": "Show the answer",
+      "cardAgain": "Review again",
+      "cardKnown": "I knew it",
+      "mistakes": "My mistakes",
+      "mistakesCount_one": "{{count}} missed question to redo",
+      "mistakesCount_other": "{{count}} missed questions to redo",
+      "mistakesNone": "No mistake waiting.",
+      "stats": "Your progress",
+      "mastered": "mastered ({{lessons}} lessons, {{cards}} cards)",
+      "questions_one": "{{count}} question",
+      "questions_other": "{{count}} questions",
+      "facts": {
+        "lessons": "Lessons done",
+        "cards": "Cards reviewed"
+      },
+      "lead": {
+        "sql": "Databases and SQL, chapter by chapter: relational model, algebra, queries, transactions, design, PL/pgSQL, normalisation and indexes. Short questions corrected right away, spaced-repetition flashcards and an exam-style case. The questions are in French, like the course."
+      },
+      "badges": {
+        "first": {
+          "name": "First step",
+          "desc": "Finish a first lesson."
+        },
+        "perfect": {
+          "name": "Flawless",
+          "desc": "Get 100% in a lesson."
+        },
+        "allChapters": {
+          "name": "Full tour",
+          "desc": "Do at least one lesson of each chapter."
+        },
+        "cards50": {
+          "name": "Elephant memory",
+          "desc": "Review 50 flashcards."
+        },
+        "streak7": {
+          "name": "One week",
+          "desc": "Keep a 7-day streak."
+        },
+        "streak30": {
+          "name": "One month",
+          "desc": "Keep a 30-day streak."
+        },
+        "xp1000": {
+          "name": "A thousand XP",
+          "desc": "Earn 1,000 XP in the subject."
+        }
+      }
     }
   }
 }

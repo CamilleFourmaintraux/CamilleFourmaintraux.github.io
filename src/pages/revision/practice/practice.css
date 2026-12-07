@@ -1,0 +1,225 @@
+/* Lessons and flashcards shared by the practice subjects (SQL, maths...). */
+:root[data-ui="v2"] {
+  .pr-subject {
+    max-width: 60rem;
+  }
+  .pr-chapter .rv-section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .pr-chapter .rv-part-number {
+    flex: none;
+  }
+
+  /* ---------- Player ---------- */
+  .pr-player,
+  .pr-summary {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 48rem;
+  }
+  .pr-progress {
+    display: grid;
+    gap: var(--space-2);
+    color: var(--ink-2);
+    font-size: var(--step--1);
+  }
+  .pr-progress .rv-meter {
+    margin: 0;
+    height: 10px;
+    border-radius: 5px;
+  }
+  .pr-progress .rv-meter span {
+    transition: transform 0.3s var(--ease);
+  }
+  .pr-prompt {
+    font-size: var(--step-1);
+    line-height: 1.35;
+    margin: 0;
+  }
+  .pr-prompt:focus {
+    outline: none;
+  }
+  .pr-context {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .pr-tables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .pr-table-wrap {
+    overflow-x: auto;
+  }
+  .pr-table {
+    border-collapse: collapse;
+    font-size: var(--step--1);
+    background: var(--surface);
+  }
+  .pr-table caption {
+    text-align: left;
+    font-weight: 700;
+    padding-bottom: var(--space-1);
+  }
+  .pr-table th,
+  .pr-table td {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--line-strong);
+    text-align: left;
+  }
+  .pr-table th {
+    background: var(--surface-2);
+  }
+  .pr-null {
+    color: var(--ink-2);
+    font-style: italic;
+  }
+  .pr-code {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    overflow-x: auto;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    white-space: pre;
+  }
+  .pr-options {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .pr-truefalse {
+    grid-template-columns: repeat(2, minmax(0, 12rem));
+  }
+  .pr-option {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface);
+    border: 2px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    cursor: pointer;
+  }
+  .pr-option:has(input:checked) {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  }
+  .pr-option:has(input:disabled) {
+    cursor: default;
+  }
+  .pr-short input {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  .pr-order {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+  .pr-order li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+    border: 2px solid var(--line-strong);
+    border-radius: var(--radius-m);
+  }
+  .pr-order-rank {
+    font-weight: 800;
+    color: var(--primary);
+    min-width: 1.5em;
+  }
+  .pr-order-text {
+    flex: 1;
+  }
+  .pr-order-moves {
+    display: flex;
+    gap: var(--space-1);
+  }
+  .pr-feedback {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-m);
+    border: 2px solid currentColor;
+  }
+  .pr-feedback:focus {
+    outline: none;
+  }
+  .pr-feedback.is-right {
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  }
+  .pr-feedback.is-wrong {
+    color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .pr-feedback p {
+    color: var(--ink);
+  }
+  .pr-feedback .pr-verdict {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-weight: 800;
+    color: inherit;
+  }
+  .pr-verdict .icon {
+    fill: currentColor;
+  }
+  .pr-expected {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  .pr-score {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 800;
+  }
+  .pr-xp {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .pr-missed {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: 1.2em;
+  }
+
+  /* ---------- Flashcards ---------- */
+  .pr-card {
+    display: grid;
+    gap: var(--space-3);
+    min-height: 12rem;
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-l);
+    box-shadow: 4px 4px 0 var(--shadow);
+    align-content: start;
+  }
+  .pr-card-chapter {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+  }
+  .pr-card-back {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pr-progress .rv-meter span {
+      transition: none;
+    }
+  }
+}

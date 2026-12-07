@@ -115,7 +115,7 @@ export default function English() {
       <div className="english">
         <SubjectTrail subject={englishModule.id} />
         {!isHome && (
-          <nav className="en-topline" aria-label={t("english.nav.label")}>
+          <nav className="rv-topline" aria-label={t("english.nav.label")}>
             <Link
               to={
                 exercise
@@ -130,7 +130,7 @@ export default function English() {
                 : t("english.nav.home")}
             </Link>
             <span
-              className={`en-mini-streak${streak.doneToday ? " is-done" : ""}`}
+              className={`rv-mini-streak${streak.doneToday ? " is-done" : ""}`}
             >
               <Icon icon={faFire} /> {streak.days}{" "}
               {t("english.stats.streak", { count: streak.days })}
@@ -138,7 +138,7 @@ export default function English() {
           </nav>
         )}
         {!stored && (
-          <p className="en-warning" role="alert">
+          <p className="rv-warning" role="alert">
             <Icon icon={faTriangleExclamation} /> {t("english.storageError")}
           </p>
         )}
@@ -153,28 +153,28 @@ function PartView({ part, save }: { part: PartId; save: Save }) {
   const exercises = exercisesOf(part, save.data.level);
   return (
     <div className="en-part-view">
-      <p className="en-section-lead">{t(`english.parts.${part}.long`)}</p>
-      <p className="en-tip">
+      <p className="rv-section-lead">{t(`english.parts.${part}.long`)}</p>
+      <p className="rv-tip">
         <strong>{t("english.tip")}</strong> {t(`english.parts.${part}.tip`)}
       </p>
       {exercises.length === 0 ? (
         <p>{t("english.noExercise")}</p>
       ) : (
-        <ul className="en-exercises">
+        <ul className="rv-exercises">
           {exercises.map((exercise) => {
             const record = save.data.exercises[exercise.id];
             return (
               <li key={exercise.id}>
                 <Link
                   to={`/revisions/english/exercise/${exercise.id}`}
-                  className="en-exercise"
+                  className="rv-exercise"
                 >
                   <Icon
                     icon={record ? faCircleCheck : faBookOpen}
                     className="en-exercise-icon"
                   />
-                  <span className="en-exercise-title">{exercise.title}</span>
-                  <span className="en-exercise-meta">
+                  <span className="rv-exercise-title">{exercise.title}</span>
+                  <span className="rv-exercise-meta">
                     {exercise.level} ·{" "}
                     {t("english.items", { count: itemCount(exercise) })}
                     {record &&
@@ -203,7 +203,7 @@ function ExerciseView({
   if (!mode) {
     return (
       <div className="en-mode">
-        <p className="en-section-lead">
+        <p className="rv-section-lead">
           {t("english.partTitle", {
             part: exercise.part,
             name: t(`english.parts.${exercise.part}.name`),
@@ -212,21 +212,21 @@ function ExerciseView({
           {t("english.items", { count: itemCount(exercise) })}
         </p>
         <p>{t("english.mode.question")}</p>
-        <div className="en-cards">
+        <div className="rv-cards">
           <button
             type="button"
-            className="en-card"
+            className="rv-card"
             onClick={() => setMode("practice")}
           >
-            <span className="en-card-title">{t("english.mode.practice")}</span>
+            <span className="rv-card-title">{t("english.mode.practice")}</span>
             <span>{t("english.mode.practiceText")}</span>
           </button>
           <button
             type="button"
-            className="en-card"
+            className="rv-card"
             onClick={() => setMode("exam")}
           >
-            <span className="en-card-title">{t("english.mode.exam")}</span>
+            <span className="rv-card-title">{t("english.mode.exam")}</span>
             <span>{t("english.mode.examText")}</span>
           </button>
         </div>

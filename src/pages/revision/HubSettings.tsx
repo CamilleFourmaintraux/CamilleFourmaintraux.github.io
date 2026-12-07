@@ -32,7 +32,7 @@ export default function HubSettings() {
     setHub(setRequired(hub, target, required, today));
 
   return (
-    <div className="rv-settings">
+    <div className="rv-settings-page">
       <p className="rv-lead">{t("revision.settings.lead")}</p>
 
       <section className="rv-block" aria-labelledby="rv-global-title">

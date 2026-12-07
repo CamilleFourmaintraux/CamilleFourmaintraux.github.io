@@ -145,6 +145,11 @@ const NEW_PAGES: { paths: string[]; page: Page }[] = [
     page: lazy(() => import("./pages/revision/subjects/english/English")),
   },
   {
+    // Databases and SQL: lessons, mistakes, flashcards and save.
+    paths: ["revisions/sql", "revisions/sql/*"],
+    page: lazy(() => import("./pages/revision/subjects/sql/Sql")),
+  },
+  {
     // Addresses of English Training from before the hub.
     paths: ["english", "english/*", "anglais", "anglais/*"],
     page: lazy(() => import("./pages/revision/RedirectEnglish")),

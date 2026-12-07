@@ -1870,11 +1870,6 @@
       "totalXp": "XP au total",
       "bestRush": "Record au C1 Rush"
     },
-    "calendar": {
-      "title_one": "{{count}} jour d'entraînement sur les {{weeks}} dernières semaines",
-      "title_other": "{{count}} jours d'entraînement sur les {{weeks}} dernières semaines",
-      "xp": "{{xp}} XP"
-    },
     "settings": {
       "title": "Réglages",
       "level": "Niveau",
@@ -2190,6 +2185,109 @@
       "text": "Mon espace de révision façon Duolingo, intégré au site. Langues, informatique et maths, avec une série de jours par matière, par catégorie et au total, et des sauvegardes que l'on peut restaurer matière par matière.",
       "open": "Ouvrir le Hub des révisions",
       "catalog": "{{subjects}} matières réparties en {{categories}} catégories, en commençant par l'anglais."
+    },
+    "calendar": {
+      "title_one": "{{count}} jour d'entraînement sur les {{weeks}} dernières semaines",
+      "title_other": "{{count}} jours d'entraînement sur les {{weeks}} dernières semaines",
+      "xp": "{{xp}} XP"
+    },
+    "common": {
+      "streak_one": "jour de série",
+      "streak_other": "jours de série",
+      "freezes_one": "{{count}} joker",
+      "freezes_other": "{{count}} jokers",
+      "today": "{{xp}} / {{goal}} XP aujourd'hui",
+      "goalDone": "Objectif du jour atteint",
+      "goalLeft": "Encore {{xp}} XP pour l'objectif",
+      "totalXp": "XP au total",
+      "goal": "Objectif quotidien",
+      "goalValue": "{{xp}} XP",
+      "best": "meilleur score {{score}} %, {{attempts}} essai(s)",
+      "badges": "Badges",
+      "unlocked": "débloqué",
+      "locked": "à débloquer",
+      "saveTitle": "Sauvegarde",
+      "saveTeaser": "Points de sauvegarde, export, import ou remise à zéro."
+    },
+    "practice": {
+      "code": "Code",
+      "several": "Plusieurs réponses possibles : coche toutes les bonnes.",
+      "true": "Vrai",
+      "false": "Faux",
+      "yourAnswer": "Ta réponse",
+      "setHint": "Sépare les éléments par des virgules, dans n'importe quel ordre.",
+      "orderLabel": "Étapes à remettre dans l'ordre",
+      "up": "Monter « {{step}} »",
+      "down": "Descendre « {{step}} »",
+      "nothing": "Rien à travailler ici pour l'instant.",
+      "score": "{{right}} / {{total}} bonnes réponses",
+      "xpEarned": "+{{xp}} XP",
+      "missed": "À revoir",
+      "replayMissed": "Refaire mes erreurs",
+      "again": "Recommencer",
+      "back": "Retour à la matière",
+      "step": "Question {{index}} sur {{total}}",
+      "replay": "erreurs",
+      "right": "Bonne réponse !",
+      "wrong": "Pas tout à fait.",
+      "expected": "Réponse attendue :",
+      "finish": "Voir le résultat",
+      "next": "Continuer",
+      "check": "Vérifier",
+      "cards": "Flashcards",
+      "cardStep": "Carte {{index}} sur {{total}}",
+      "cardsNone": "Aucune carte à revoir aujourd'hui. Reviens demain !",
+      "cardsDue_one": "{{count}} carte à revoir",
+      "cardsDue_other": "{{count}} cartes à revoir",
+      "cardsDone": "{{known}} / {{total}} cartes sues. Celles à revoir reviennent demain.",
+      "cardShow": "Voir la réponse",
+      "cardAgain": "À revoir",
+      "cardKnown": "Je savais",
+      "mistakes": "Mes erreurs",
+      "mistakesCount_one": "{{count}} question ratée à refaire",
+      "mistakesCount_other": "{{count}} questions ratées à refaire",
+      "mistakesNone": "Aucune erreur en attente.",
+      "stats": "Ta progression",
+      "mastered": "maîtrisé ({{lessons}} leçons, {{cards}} cartes)",
+      "questions_one": "{{count}} question",
+      "questions_other": "{{count}} questions",
+      "facts": {
+        "lessons": "Leçons faites",
+        "cards": "Cartes revues"
+      },
+      "lead": {
+        "sql": "Bases de données et SQL, chapitre par chapitre : modèle relationnel, algèbre, requêtes, transactions, conception, PL/pgSQL, normalisation et index. Des questions courtes avec la correction tout de suite, des flashcards à répétition espacée et un cas type examen."
+      },
+      "badges": {
+        "first": {
+          "name": "Premier pas",
+          "desc": "Terminer une première leçon."
+        },
+        "perfect": {
+          "name": "Sans faute",
+          "desc": "Réussir une leçon à 100 %."
+        },
+        "allChapters": {
+          "name": "Tour complet",
+          "desc": "Faire au moins une leçon de chaque chapitre."
+        },
+        "cards50": {
+          "name": "Mémoire d'éléphant",
+          "desc": "Revoir 50 flashcards."
+        },
+        "streak7": {
+          "name": "Une semaine",
+          "desc": "Tenir une série de 7 jours."
+        },
+        "streak30": {
+          "name": "Un mois",
+          "desc": "Tenir une série de 30 jours."
+        },
+        "xp1000": {
+          "name": "Mille XP",
+          "desc": "Gagner 1 000 XP dans la matière."
+        }
+      }
     }
   }
 }

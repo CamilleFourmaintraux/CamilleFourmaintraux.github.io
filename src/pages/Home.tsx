@@ -78,19 +78,6 @@ export default function Home() {
           <p>{t("goals.text")}</p>
         </Section>
 
-        <Section title={t("revision.home.title")} icon={faBrain}>
-          <p>{t("revision.home.text")}</p>
-          <Suspense fallback={null}>
-            <RevisionSummary />
-          </Suspense>
-          <p>
-            <Link className="button button-primary" to="/revisions">
-              <Icon icon={faArrowRight} />
-              {t("revision.home.open")}
-            </Link>
-          </p>
-        </Section>
-
         <Section title={t("cv.title")} icon={faDownload}>
           <p>
             {t("cv.download")}{" "}
@@ -105,6 +92,19 @@ export default function Home() {
               {t("cv.here")}
             </a>
             .
+          </p>
+        </Section>
+
+        <Section title={t("revision.home.title")} icon={faBrain}>
+          <p>{t("revision.home.text")}</p>
+          <Suspense fallback={null}>
+            <RevisionSummary />
+          </Suspense>
+          <p>
+            <Link className="button button-primary" to="/revisions">
+              <Icon icon={faArrowRight} />
+              {t("revision.home.open")}
+            </Link>
           </p>
         </Section>
 
