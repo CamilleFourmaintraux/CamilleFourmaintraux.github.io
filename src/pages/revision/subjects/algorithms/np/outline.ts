@@ -1,0 +1,42 @@
+import type { Outline } from "../../../practice/types";
+
+/** Lesson and card ids of the course, for the hub. Checked by the tests. */
+export const NP_OUTLINE: Outline = {
+  lessons: {
+    "np-problems": "problems",
+    "np-classp": "classes",
+    "np-classnp": "classes",
+    "np-reduction": "reductions",
+    "np-npc": "npc",
+    "np-sat": "sat",
+    "np-method": "method",
+    "np-first": "first",
+    "np-tsp": "first",
+    "np-gadget": "gadgets",
+    "np-hamgadget": "gadgets",
+    "np-traps": "traps",
+    "np-conp": "conp",
+    "np-exam1": "exam",
+    "np-exam2": "exam",
+  },
+  cards: [
+    "np-card-decision",
+    "np-card-p",
+    "np-card-np",
+    "np-card-pnp",
+    "np-card-red",
+    "np-card-sens",
+    "np-card-npc",
+    "np-card-cook",
+    "np-card-cnf",
+    "np-card-3sat",
+    "np-card-method",
+    "np-card-cover",
+    "np-card-clique",
+    "np-card-tsp",
+    "np-card-sat-clique",
+    "np-card-triplet",
+    "np-card-traps",
+    "np-card-conp",
+  ],
+};

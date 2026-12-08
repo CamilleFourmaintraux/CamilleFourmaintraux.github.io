@@ -4,6 +4,7 @@ import { complexityModule } from "./algorithms/complexity/module";
 import { flowsModule } from "./algorithms/flows/module";
 import { graphsModule } from "./algorithms/graphs/module";
 import { matchingModule } from "./algorithms/matching/module";
+import { npModule } from "./algorithms/np/module";
 import { treesModule } from "./algorithms/trees/module";
 import { englishModule } from "./english/module";
 import { algebraModule } from "./maths/algebra/module";
@@ -26,6 +27,7 @@ export const MODULES: AnyModule[] = [
   coloringModule,
   matchingModule,
   flowsModule,
+  npModule,
   algebraModule,
   functionsModule,
   calculusModule,

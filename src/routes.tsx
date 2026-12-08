@@ -192,6 +192,11 @@ const NEW_PAGES: { paths: string[]; page: Page }[] = [
       () => import("./pages/revision/subjects/algorithms/flows/Flows"),
     ),
   },
+  {
+    // NP-completeness.
+    paths: ["revisions/np", "revisions/np/*"],
+    page: lazy(() => import("./pages/revision/subjects/algorithms/np/Np")),
+  },
   // Maths: each subject has lessons, mistakes, flashcards and a save.
   {
     paths: ["revisions/algebra", "revisions/algebra/*"],

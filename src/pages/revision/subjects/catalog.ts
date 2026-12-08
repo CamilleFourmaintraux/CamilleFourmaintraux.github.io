@@ -140,6 +140,7 @@ export const SUBJECTS: SubjectInfo[] = [
     category: "computing",
     group: "algorithms",
     icon: faPuzzlePiece,
+    path: "/revisions/np",
   },
 
   {
