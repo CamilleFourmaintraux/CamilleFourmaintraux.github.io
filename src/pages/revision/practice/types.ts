@@ -15,10 +15,30 @@ export type DataTable = {
   rows: (string | number | null)[][];
 };
 
-/** What the question is about: a piece of code, tables, or both. */
+/**
+ * A small drawing of a graph. Coordinates are in grid units (one unit is
+ * about 56 pixels), y goes down. An edge is written "a-b" (undirected) or
+ * "a>b" (arc), optionally followed by a space and its label: "s>a 2/5".
+ */
+export type GraphFigure = {
+  name?: string;
+  nodes: Record<string, [number, number]>;
+  edges: string[];
+  /** Edges drawn thick, written exactly as in `edges` without the label. */
+  bold?: string[];
+  /** Edges drawn dashed, such as the arcs of a residual graph. */
+  dashed?: string[];
+  /** Colour number of some vertices, from 1 to 6, shown as a fill and a figure. */
+  colors?: Record<string, number>;
+  /** Vertices drawn with a thick ring, such as a chosen set. */
+  ringed?: string[];
+};
+
+/** What the question is about: a piece of code, tables, drawings. */
 export type Context = {
   code?: string;
   tables?: DataTable[];
+  graphs?: GraphFigure[];
 };
 
 type Base = {
@@ -80,6 +100,8 @@ export type Answer = number | number[] | boolean | string | string[];
 /** What to know before the questions, shown first and kept at hand. */
 export type Intro = {
   points: string[];
+  /** Drawings shown under the key points. */
+  graphs?: GraphFigure[];
   /** A worked example, step by step. */
   example?: { prompt: string; steps: string[] };
 };

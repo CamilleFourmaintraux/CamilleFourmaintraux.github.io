@@ -149,6 +149,49 @@ const NEW_PAGES: { paths: string[]; page: Page }[] = [
     paths: ["revisions/sql", "revisions/sql/*"],
     page: lazy(() => import("./pages/revision/subjects/sql/Sql")),
   },
+  {
+    // Algorithmic complexity, the reminders before graph theory.
+    paths: ["revisions/complexity", "revisions/complexity/*"],
+    page: lazy(
+      () =>
+        import("./pages/revision/subjects/algorithms/complexity/Complexity"),
+    ),
+  },
+  {
+    // Graph theory basics.
+    paths: ["revisions/graphs", "revisions/graphs/*"],
+    page: lazy(
+      () => import("./pages/revision/subjects/algorithms/graphs/Graphs"),
+    ),
+  },
+  {
+    // Trees and spanning trees.
+    paths: ["revisions/trees", "revisions/trees/*"],
+    page: lazy(
+      () => import("./pages/revision/subjects/algorithms/trees/Trees"),
+    ),
+  },
+  {
+    // Cliques, stable sets, colouring and planar graphs.
+    paths: ["revisions/coloring", "revisions/coloring/*"],
+    page: lazy(
+      () => import("./pages/revision/subjects/algorithms/coloring/Coloring"),
+    ),
+  },
+  {
+    // Matchings.
+    paths: ["revisions/matching", "revisions/matching/*"],
+    page: lazy(
+      () => import("./pages/revision/subjects/algorithms/matching/Matching"),
+    ),
+  },
+  {
+    // Flows and cuts.
+    paths: ["revisions/flows", "revisions/flows/*"],
+    page: lazy(
+      () => import("./pages/revision/subjects/algorithms/flows/Flows"),
+    ),
+  },
   // Maths: each subject has lessons, mistakes, flashcards and a save.
   {
     paths: ["revisions/algebra", "revisions/algebra/*"],

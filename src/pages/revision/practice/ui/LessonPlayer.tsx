@@ -14,7 +14,7 @@ import {
 import Icon from "@/ui/Icon";
 import { isCorrect, rightAnswer, shuffle } from "../grade";
 import type { Answer, Intro, Item, ItemResult } from "../types";
-import ContextView from "./ContextView";
+import ContextView, { GraphList } from "./ContextView";
 import ItemInput from "./ItemInput";
 import Rich from "./Rich";
 
@@ -339,6 +339,7 @@ function IntroView({ intro }: { intro: Intro }) {
           </li>
         ))}
       </ul>
+      {intro.graphs && <GraphList graphs={intro.graphs} />}
       {intro.example && (
         <div className="pr-example">
           <p className="pr-example-title">

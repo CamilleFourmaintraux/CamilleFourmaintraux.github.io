@@ -8,14 +8,20 @@ import {
   faDiagramProject,
   faDice,
   faDisplay,
+  faFaucetDrip,
   faFlask,
   faGear,
+  faHandshake,
   faInfinity,
   faLanguage,
   faNetworkWired,
+  faPalette,
+  faPuzzlePiece,
   faShuffle,
+  faStopwatch,
   faSquareRootVariable,
   faTerminal,
+  faTree,
   type IconDefinition,
 } from "@fortawesome/free-solid-svg-icons";
 import { faAngular } from "@fortawesome/free-brands-svg-icons";
@@ -86,6 +92,55 @@ export const SUBJECTS: SubjectInfo[] = [
     icon: faDatabase,
     path: "/revisions/sql",
   },
+  {
+    id: "complexity",
+    category: "computing",
+    group: "algorithms",
+    icon: faStopwatch,
+    path: "/revisions/complexity",
+  },
+  // Graph theory, split in small subjects. NP-completeness comes last.
+  {
+    id: "graphs",
+    category: "computing",
+    group: "algorithms",
+    icon: faDiagramProject,
+    path: "/revisions/graphs",
+  },
+  {
+    id: "trees",
+    category: "computing",
+    group: "algorithms",
+    icon: faTree,
+    path: "/revisions/trees",
+  },
+  {
+    id: "coloring",
+    category: "computing",
+    group: "algorithms",
+    icon: faPalette,
+    path: "/revisions/coloring",
+  },
+  {
+    id: "matching",
+    category: "computing",
+    group: "algorithms",
+    icon: faHandshake,
+    path: "/revisions/matching",
+  },
+  {
+    id: "flows",
+    category: "computing",
+    group: "algorithms",
+    icon: faFaucetDrip,
+    path: "/revisions/flows",
+  },
+  {
+    id: "np",
+    category: "computing",
+    group: "algorithms",
+    icon: faPuzzlePiece,
+  },
 
   {
     id: "algebra",
@@ -127,12 +182,6 @@ export const SUBJECTS: SubjectInfo[] = [
     category: "maths",
     group: "chance",
     icon: faChartColumn,
-  },
-  {
-    id: "graphs",
-    category: "maths",
-    group: "discrete",
-    icon: faDiagramProject,
   },
 ];
 

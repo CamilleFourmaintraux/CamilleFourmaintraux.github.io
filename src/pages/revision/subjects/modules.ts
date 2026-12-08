@@ -1,4 +1,10 @@
 import type { AnyModule } from "../core/subject";
+import { coloringModule } from "./algorithms/coloring/module";
+import { complexityModule } from "./algorithms/complexity/module";
+import { flowsModule } from "./algorithms/flows/module";
+import { graphsModule } from "./algorithms/graphs/module";
+import { matchingModule } from "./algorithms/matching/module";
+import { treesModule } from "./algorithms/trees/module";
 import { englishModule } from "./english/module";
 import { algebraModule } from "./maths/algebra/module";
 import { calculusModule } from "./maths/calculus/module";
@@ -14,6 +20,12 @@ import { sqlModule } from "./sql/module";
 export const MODULES: AnyModule[] = [
   englishModule,
   sqlModule,
+  complexityModule,
+  graphsModule,
+  treesModule,
+  coloringModule,
+  matchingModule,
+  flowsModule,
   algebraModule,
   functionsModule,
   calculusModule,

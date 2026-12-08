@@ -76,6 +76,100 @@
     color: var(--ink-2);
     font-style: italic;
   }
+  /* ---------- Drawings of graphs ---------- */
+  .pr-graphs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: flex-end;
+  }
+  .pr-graph {
+    margin: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: var(--space-2);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+  }
+  .pr-graph svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .pr-graph figcaption {
+    text-align: center;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    padding-top: var(--space-1);
+  }
+  .pr-graph-edge {
+    fill: none;
+    stroke: var(--ink-2);
+    stroke-width: 1.8;
+  }
+  .pr-graph-edge.is-bold {
+    stroke: var(--accent);
+    stroke-width: 4.5;
+  }
+  .pr-graph-edge.is-dashed {
+    stroke-dasharray: 5 4;
+  }
+  .pr-graph-arrow {
+    fill: var(--ink-2);
+  }
+  .pr-graph-label {
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: 4px;
+  }
+  .pr-graph-node {
+    fill: var(--surface-2);
+    stroke: var(--ink);
+    stroke-width: 1.8;
+  }
+  .pr-graph-node.is-ringed {
+    stroke: var(--accent);
+    stroke-width: 4.5;
+  }
+  .pr-graph-name {
+    font-size: 14px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+  .pr-graph-color {
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: 3px;
+  }
+  .pr-graph-node[class*="is-color-"] + .pr-graph-name {
+    fill: #1b1b1b;
+  }
+  .pr-graph-node.is-color-1 {
+    fill: #f7c38a;
+  }
+  .pr-graph-node.is-color-2 {
+    fill: #8fd0c2;
+  }
+  .pr-graph-node.is-color-3 {
+    fill: #c9b6f0;
+  }
+  .pr-graph-node.is-color-4 {
+    fill: #f4a6b8;
+  }
+  .pr-graph-node.is-color-5 {
+    fill: #bde08a;
+  }
+  .pr-graph-node.is-color-6 {
+    fill: #a6c8f5;
+  }
+
   .pr-code {
     margin: 0;
     padding: var(--space-3) var(--space-4);
