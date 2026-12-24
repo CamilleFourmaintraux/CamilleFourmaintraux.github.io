@@ -818,6 +818,7 @@
     "title": "Liste des documents PDF téléchargeables",
     "resume_english": "CV en anglais",
     "resume_french": "CV en français",
+    "cambridge": "Résultats de l'examen Cambridge (niveau C2)",
     "dut_certificate": "Attestation DUT",
     "internship_report": "Rapport de stage",
     "kaplan": "Attestation Kaplan International London School",
@@ -874,6 +875,10 @@
       "degree": "Cycle ingénieur en informatique",
       "year": "En 4e année (2026-2027)",
       "courses": "Enseignements : génie logiciel, architecture matérielle, réseaux informatiques, traitement du signal, méthodes numériques, développement de moteurs de jeu, programmation fonctionnelle (OCaml) et preuve formelle (Rocq)"
+    },
+    "2026": {
+      "cambridge": "Examen Cambridge C1 Advanced (CAE) :",
+      "cambridge_level": "certification du niveau C2"
     },
     "2025": {
       "but": "Obtention du BUT Informatique (Bachelor universitaire de technologie)",
@@ -961,7 +966,7 @@
     },
     "title": "Compétences / Savoir-faire",
     "language": "Langues :",
-    "language_value": "Français (langue maternelle), anglais (niveau C1, TOEIC 2025)",
+    "language_value": "Français (langue maternelle), anglais (niveau C2, Cambridge 2026)",
     "programming": "Langages de programmation :",
     "programming_value": "Java, JavaScript, TypeScript, Python, C, Kotlin, OCaml",
     "frontend": "Développement front-end :",

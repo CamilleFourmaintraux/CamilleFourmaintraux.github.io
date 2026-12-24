@@ -14,6 +14,7 @@ import Reveal from "@/ui/Reveal";
 const DOCUMENTS: { label: string; suffix?: string; file: string }[] = [
   { label: "resume_english", file: "resume_internship.pdf" },
   { label: "resume_french", file: "resume_stage.pdf" },
+  { label: "cambridge", file: "StatementOfResult.pdf" },
   { label: "dut_certificate", file: "DutCertificate.pdf" },
   {
     label: "internship_report",

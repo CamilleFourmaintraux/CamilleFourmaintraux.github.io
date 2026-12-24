@@ -233,7 +233,7 @@ function genericFr(): CvDocument {
           ),
           skillGroup(
             "Langues",
-            "Français : langue maternelle\nAnglais : niveau avancé (TOEIC C1, 2025)",
+            "Français : langue maternelle\nAnglais : niveau C2 (Cambridge, 2026)",
           ),
           skillGroup("Autre", "Permis B"),
         ],
@@ -461,7 +461,7 @@ function genericEn(): CvDocument {
           ),
           skillGroup(
             "Languages",
-            "French: native\nEnglish: advanced (TOEIC C1, 2025)",
+            "French: native\nEnglish: C2 level (Cambridge, 2026)",
           ),
           skillGroup("Other", "Driving licence (B)"),
         ],

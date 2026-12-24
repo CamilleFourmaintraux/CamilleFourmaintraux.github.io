@@ -23,6 +23,18 @@ export default function Education() {
         </Reveal>
 
         <Reveal as="li" className="timeline-step">
+          <h3 className="timeline-date">2026</h3>
+          <ul>
+            <li>
+              {t("formation.2026.cambridge")}{" "}
+              <PdfLink href="/files/StatementOfResult.pdf">
+                {t("formation.2026.cambridge_level")}
+              </PdfLink>
+            </li>
+          </ul>
+        </Reveal>
+
+        <Reveal as="li" className="timeline-step">
           <h3 className="timeline-date">2025</h3>
           <ul>
             <li>

@@ -818,6 +818,7 @@
     "title": "List of all downloadable PDF documents",
     "resume_english": "English Resume",
     "resume_french": "French Resume",
+    "cambridge": "Cambridge Exam Results (C2 Level)",
     "dut_certificate": "DUT Certificate",
     "internship_report": "Internship Report",
     "kaplan": "Kaplan International London Certificate",
@@ -874,6 +875,10 @@
       "degree": "Engineering degree in computer science (master's level)",
       "year": "4th year (2026-2027)",
       "courses": "Courses: software engineering, computer architecture, computer networks, signal processing, numerical methods, game engine development, functional programming (OCaml) and formal proof (Rocq)"
+    },
+    "2026": {
+      "cambridge": "Cambridge C1 Advanced (CAE) exam:",
+      "cambridge_level": "C2 Level certification"
     },
     "2025": {
       "but": "Obtained my BUT in Computer Science (Bachelor of Technology)",
@@ -961,7 +966,7 @@
     },
     "title": "Skills",
     "language": "Languages:",
-    "language_value": "French (native), English (C1 level, TOEIC 2025)",
+    "language_value": "French (native), English (C2 level, Cambridge 2026)",
     "programming": "Programming languages:",
     "programming_value": "Java, JavaScript, TypeScript, Python, C, Kotlin, OCaml",
     "frontend": "Front-end development:",
