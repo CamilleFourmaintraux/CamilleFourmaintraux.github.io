@@ -1,0 +1,1 @@
+import{j as s,L as t}from"./react-Bjtf7jH6.js";import{I as a,h as r}from"./index-pcwXaCl-.js";import{u as n}from"./i18n-twXr4PgW.js";function m(){const{t:o}=n();return s.jsx("p",{className:"page-actions",children:s.jsxs(t,{to:"/",className:"button",children:[s.jsx(a,{icon:r}),o("test.back")]})})}export{m as B};
