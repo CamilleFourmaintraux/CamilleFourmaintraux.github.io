@@ -7,7 +7,7 @@
 import { runInt } from "./rng";
 import { variants } from "./lang";
 import type { Game } from "./world";
-import type { Id, Msg, Param, Scheduled } from "./types";
+import type { CrimeType, Id, Msg, Param, Scheduled } from "./types";
 
 export interface GameEvent {
   type: string;
@@ -17,6 +17,14 @@ export interface GameEvent {
   to?: Id | null;
   /** Severity of a wound. */
   sev?: number;
+  /** The person attacked was already fighting. */
+  fighting?: boolean;
+  crime?: CrimeType;
+  item?: Id;
+  /** Done with quick fingers: people around may miss it. */
+  sly?: boolean;
+  /** How someone was won over. */
+  how?: "bribe" | "persuade" | "threat" | "robbery";
 }
 
 export interface Ctx {

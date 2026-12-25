@@ -9,7 +9,7 @@ import type { Lang, Msg, NameRef, Param } from "./types";
 export interface NameDef {
   /** Noun, with any fixed adjective ("épée longue", "long sword"). */
   n: string;
-  /** French gender. */
+  /** French gender. In English, "f" makes a person "she". */
   g?: "m" | "f";
   /** Plural noun ("pièces de cuivre"). */
   pl?: boolean;
@@ -23,6 +23,8 @@ export interface NameDef {
   adj?: Record<string, string>;
   /** More words the parser accepts for this thing. */
   w?: string[];
+  /** Words for a single one of a heap ("coin", never "coins"). */
+  one?: string[];
 }
 
 export interface LangData {
@@ -109,6 +111,19 @@ export interface LangData {
   bodyWords: string[];
   /** "to" in "use the brazier to light the torch". */
   purpose: string[];
+  /** "for", in "buy it for two coins" and "swap this for that". */
+  forWords: string[];
+  /** "How much", "what price": asking, not buying. */
+  priceWords: string[];
+  /** "I would like": what follows is an order. */
+  wantWords: string[];
+  /** Handing back: "return", "put … back". */
+  returnWords: string[];
+  /** Words for money, after a number. */
+  coinWords: string[];
+  /** Verbs that mean out of here, or into here, all by themselves. */
+  leaveWords: string[];
+  enterWords: string[];
   sip: string[];
 }
 
@@ -122,15 +137,33 @@ function phrase(L: LangData, ref: NameRef): { def: NameDef; text: string } {
   return { def, text };
 }
 
+/** "{x:he}": pronouns that follow the gender of a person. */
+const PRONOUNS: Record<Lang, Record<string, [string, string]>> = {
+  en: {
+    he: ["he", "she"],
+    him: ["him", "her"],
+    his: ["his", "her"],
+    himself: ["himself", "herself"],
+  },
+  fr: { il: ["il", "elle"], lui: ["lui", "elle"] },
+};
+
 /** One noun phrase, with the article or form a template asks for. */
 export function nounPhrase(L: LangData, ref: NameRef, mod: string): string {
   const { def, text } = phrase(L, ref);
   const m = mod.toLowerCase();
   if (m === "e") return L.lang === "fr" && def.g === "f" ? "e" : "";
   if (m === "s") return L.lang === "fr" && def.pl ? "s" : "";
+  const pronoun = PRONOUNS[L.lang][m];
+  if (pronoun) return pronoun[def.g === "f" ? 1 : 0];
   if (def.proper || m === "name") return text;
   // Something the player carries: "your torch".
   const own = ref.o && m !== "a";
+  // "Three copper coins", counted like anyone would.
+  if (m === "a" && ref.q) {
+    const word = L.messages[`num.${ref.q}`];
+    if (typeof word === "string") return `${word} ${text}`;
+  }
   if (L.lang === "fr") {
     const elide = VOWEL.test(def.n) && !def.h && !def.pl;
     const fem = def.g === "f";

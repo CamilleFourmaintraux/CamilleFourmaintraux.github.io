@@ -161,7 +161,7 @@ export const fr: LangData = {
 
     "status.nauseous": "Votre estomac se tord, vous avez la nausée.",
     "status.fine": "Pour le reste, vous vous sentez bien.",
-    help: "Écrivez ce que vous voulez faire, en phrases courtes. Pour explorer, « regarder », « examiner la torche », « regarder le ciel », « aller au nord » ou simplement « n », « sorties », « revenir ». Pour les objets, « prendre la pomme et la pierre », « ranger la pomme dans ma poche », « mettre le gilet », « inventaire ». Pour les gens, « parler au tanneur », « demander au tanneur à propos de la taverne », « menacer », « mentir », « supplier », « s’excuser », « donner la bourse ». Pour se battre, « attaquer le bandit à la tête », « se défendre », « fuir », « lancer la pierre sur le bandit », « panser ma blessure », « cautériser ». Pour vivre, « manger », « boire à la fontaine », « dormir », « attendre 30 minutes », « heure », « état ». Pour se débrouiller, « déchirer la chemise », « enrouler la bande autour de la torche », « utiliser le brasero », « changer de main », « poids ». Plusieurs commandes peuvent se suivre, comme « prendre la pomme, puis la manger ». Quand le jeu vous pose une question, répondez « oui » ou « non ».",
+    help: "Écrivez ce que vous voulez faire, en phrases courtes. Pour explorer, « regarder », « examiner la torche », « regarder le ciel », « aller au nord » ou simplement « n », « sorties », « revenir ». Pour les objets, « prendre la pomme et la pierre », « ranger la pomme dans ma poche », « mettre le gilet », « inventaire ». Pour les gens, « parler au tanneur », « demander au tanneur à propos de la taverne », « menacer », « mentir », « supplier », « s’excuser », « donner la bourse ». Pour commercer, « qu’est-ce que tu vends ? », « acheter une soupe », « vendre l’épée », « marchander », « payer ». Pour se battre, « attaquer le bandit à la tête », « se défendre », « fuir », « lancer la pierre sur le bandit », « panser ma blessure », « cautériser ». Pour vivre, « manger », « boire à la fontaine », « dormir », « attendre 30 minutes », « attendre midi », « heure », « état ». Pour se débrouiller, « déchirer la chemise », « enrouler la bande autour de la torche », « utiliser le brasero », « changer de main », « poids ». Plusieurs commandes peuvent se suivre, comme « prendre la pomme, puis la manger ». Quand le jeu vous pose une question, répondez « oui » ou « non ».",
 
     "light.cannot": "Vous approchez une flamme {x:of}. Ça ne prend pas.",
     "light.already": "C’est déjà allumé.",
@@ -238,8 +238,6 @@ export const fr: LangData = {
     "shirt.desc":
       "Une chemise de lin usée jusqu’à la trame, déchirée par endroits et raide de crasse.",
     "purse.desc": "Une petite bourse de cuir, craquelée par l’âge.",
-    "coins.desc":
-      "Quelques pièces de cuivre. De quoi payer une soupe, guère plus.",
     "parse.question":
       "Vous vous posez la question, mais personne n’est là pour y répondre. Tapez « aide » pour des exemples de commandes.",
     "parse.notYet":
@@ -519,8 +517,6 @@ export const fr: LangData = {
     "key.desc": "Une grosse clé de fer, usée par le temps.",
     "bottle.desc": "Une bouteille de vin, vide depuis longtemps.",
     "apron.desc": "Un tablier de cuir taché de tanin.",
-    "chapter.end":
-      "La réserve sent la bière rance et la poussière. Derrière une pile de tonneaux, une trappe entrouverte laisse filtrer des voix étouffées, et le nom de Marrec revient souvent. C’est la fin du premier chapitre. La suite de l’aventure n’est pas encore écrite.",
     "parse.unknown": [
       "Vous hésitez. « {w} »… vous ne voyez pas trop ce que cela voudrait dire ici.",
       "« {w} » ? Vous ne voyez pas bien comment vous y prendre.",
@@ -551,7 +547,7 @@ export const fr: LangData = {
     "mood.no": "Soit.",
     "flee.calm": "Rien ne vous poursuit, mais vous filez au pas de course.",
     "spare.done":
-      "Vous faites signe {x:to} de filer. Il ne se le fait pas dire deux fois.",
+      "Vous faites signe {x:to} de filer. {x:Il} ne se le fait pas dire deux fois.",
     "spare.thing": "{x:The} n’a que faire de votre clémence.",
     "spare.hostile":
       "{x:The} ne vous laisse pas le loisir de jouer les magnanimes.",
@@ -744,7 +740,7 @@ export const fr: LangData = {
     "robber.demandUnarmed.approach":
       "Un homme sort de l’ombre et s’avance vers vous. « Ta bourse, et vite. Je le répéterai pas. »",
     "sleep.ignore":
-      "Vous tournez le dos {x:to} et fermez les yeux, comme s’il n’était pas là.",
+      "Vous tournez le dos {x:to} et fermez les yeux, comme si {x:the} n’était pas là.",
     "hand.switch": "Vous passez {x:the} dans votre {hand:name}.",
     "hand.full": "Votre {hand:name} tient déjà {x:the}.",
     "tear.done":
@@ -818,7 +814,7 @@ export const fr: LangData = {
     "listen.quiet": "Vous tendez l’oreille. Rien que votre propre souffle.",
     "listen.person": "Vous entendez {x:the} respirer tout près.",
     "listen.hostile":
-      "Vous entendez {x:the} changer d’appui, tout près, prêt à frapper.",
+      "Vous entendez {x:the} changer d’appui, tout près, prêt{x:e} à frapper.",
     "listen.down": "{x:The} respire par petits halètements mouillés.",
     "alley.sound":
       "L’eau goutte le long des murs. Quelque part derrière la porte de la taverne, un rire étouffé.",
@@ -847,16 +843,16 @@ export const fr: LangData = {
     "pray.done":
       "Vous marmonnez une prière. Les dieux, s’ils écoutent, gardent leur avis pour eux.",
     "pray.fight":
-      "Vous marmonnez une prière entre deux coups. {x:The} ne semble pas impressionné.",
+      "Vous marmonnez une prière entre deux coups. {x:The} ne semble pas impressionné{x:e}.",
     "pray.seen": "{x:The} vous regarde prier, mal à l’aise.",
     "sing.done":
       "Vous fredonnez quelques mesures d’une vieille chanson de taverne.",
     "sing.fight":
       "Vous tentez une chanson. {x:The} vous regarde comme si vous aviez perdu la tête.",
-    "sing.seen": "{x:The} bat la mesure du pied, malgré lui.",
+    "sing.seen": "{x:The} bat la mesure du pied, malgré {x:lui}.",
     "dance.done": "Vous esquissez quelques pas de danse maladroits.",
     "dance.fight":
-      "Vous esquissez une petite gigue. {x:The} hésite, interdit, l’espace d’un instant.",
+      "Vous esquissez une petite gigue. {x:The} hésite, interdit{x:e}, l’espace d’un instant.",
     "dance.seen": "{x:The} vous fixe, bouche bée.",
     "dance.legs": "Avec des jambes dans cet état, danser est hors de question.",
     "status.internal":
@@ -880,12 +876,12 @@ export const fr: LangData = {
     "request.thing": "{x:The} ne peut rien vous donner.",
     "request.hostile": "« Tu veux quelque chose ? Viens le chercher. »",
     "request.notHave": "{x:The} écarte les mains. « J’ai pas ça. »",
-    "request.refuse": "{x:The} serre {y:the} contre lui. « Pas question. »",
+    "request.refuse": "{x:The} serre {y:the} contre {x:lui}. « Pas question. »",
     "request.deny":
       "{x:The} tapote ses poches d’un air innocent. « Moi ? J’ai rien de tout ça. »",
     "request.gives": "{x:The} vous tend {y:the}.",
     "request.dropped":
-      "Vos mains sont prises, alors {y:the} finit à vos pieds.",
+      "Vos mains sont prises, alors vous laissez {y:the} à vos pieds.",
     "giveBack.nothing": "Vous n’avez rien donné à personne ces derniers temps.",
     "giveBack.gone": "La personne à qui vous l’avez donné n’est plus là.",
     "giveBack.forgot":
@@ -939,11 +935,11 @@ export const fr: LangData = {
       "Personne à qui la voler, alors vous vous servez, tout simplement.",
     "steal.nothing": "Vous tâtez la ceinture {x:of}, sans rien trouver de tel.",
     "steal.inHand":
-      "{x:The} tient {y:the} en main. Il faudrait vous battre pour l’avoir.",
+      "{x:The} tient {y:the} en main. Ça ne se prendrait pas sans se battre.",
     "steal.easy": "Vous fouillez les poches {x:of} et prenez {y:the}.",
     "steal.surrendered": "{x:The} vous laisse prendre {y:the} sans un mot.",
     "steal.done":
-      "Vos doigts se glissent dans la bourse {x:of} et en ressortent avec {y:the}. Il n’a rien remarqué.",
+      "Vos doigts se glissent dans la bourse {x:of} et en ressortent avec {y:the}. {x:Il} n’a rien remarqué.",
     "steal.caught": "{x:The} vous attrape le poignet. « Bas les pattes ! »",
     "steal.self": "Se voler soi-même est rapide, mais pas très rentable.",
     "ask.steal": "Que voulez-vous voler ?",
@@ -956,7 +952,7 @@ export const fr: LangData = {
     "climb.legs":
       "Avec des jambes dans cet état, grimper est hors de question.",
     "push.person":
-      "Vous bousculez {x:the}. Il chancelle et vous fusille du regard.",
+      "Vous bousculez {x:the}. {x:Il} chancelle et vous fusille du regard.",
     "push.heavy":
       "Vous pesez de tout votre poids sur {x:the}. Ça racle le sol sur quelques pouces.",
     "push.done": "Vous poussez {x:the}. Il ne se passe pas grand-chose.",
@@ -1017,9 +1013,425 @@ export const fr: LangData = {
     "mood.laugh":
       "Vous éclatez de rire. Le rire résonne étrangement entre les murs.",
     "mood.seen.laugh":
-      "{x:The} vous dévisage, sans savoir s’il doit rire avec vous.",
+      "{x:The} vous dévisage, sans trop savoir si c’est le moment de rire avec vous.",
+    "square.desc":
+      "Une petite place pavée, coincée entre des maisons à colombages. Une enseigne grince au-dessus d’une porte basse, un sanglier borgne peint à la main. Un banc de pierre fait face à la taverne.",
+    "square.desc.night":
+      "Une petite place pavée, déserte à cette heure. L’enseigne au sanglier borgne grince dans le noir, au-dessus d’une porte basse.",
+    "square.sound":
+      "L’enseigne grince. Quelque part, une cloche sonne, sans qu’on sache trop pour quelle heure.",
+    "taproom.desc":
+      "La salle du Sanglier Borgne, basse et enfumée. Un feu brûle dans la cheminée, des bancs bancals entourent quelques tables, et un long comptoir garde l’entrée de la réserve. Un escalier raide monte à l’étage.",
+    "taproom.desc.evening":
+      "La salle du Sanglier Borgne est pleine de fumée, de rires et de coudes. Les habitués ont le nez dans leur chope et ne se mêlent que de leurs affaires. Un feu ronfle dans la cheminée, un long comptoir garde l’entrée de la réserve, et un escalier raide monte à l’étage.",
+    "taproom.desc.night":
+      "La salle du Sanglier Borgne se tait. Le feu baisse dans la cheminée et les premiers bancs sont retournés sur les tables. Derrière le long comptoir, l’entrée de la réserve. Un escalier raide monte à l’étage.",
+    "taproom.sound":
+      "Le feu crépite. Le plancher de l’étage craque, comme si la maison se retournait dans son lit.",
+    "room.desc":
+      "Une chambre sous les toits, à peine plus grande que son lit. La paillasse a l’air propre, ou presque. Une lucarne donne sur la place.",
+    "room.sound":
+      "Le vent siffle sous les tuiles. En bas, quelqu’un remue des chaises.",
+    "cellar.desc":
+      "Une cave voûtée, froide et sèche. Des caisses sans marque s’empilent contre les murs, autour d’une table et de trois tabourets.",
+    "cellar.sound": "Plus rien. Un silence qui retient son souffle.",
+    "tavern.enter":
+      "La réserve sent la bière rance et la poussière. Derrière une pile de tonneaux, une trappe est ménagée dans le plancher. Vous jureriez avoir entendu des voix, juste en dessous.",
+    "chapter.end":
+      "L’échelle grince sous votre poids. En bas, les voix se taisent d’un coup, et quelqu’un souffle une lampe. Une odeur de mèche chaude flotte encore. C’est la fin du deuxième chapitre. La suite de l’aventure n’est pas encore écrite.",
+    "front-door.desc":
+      "Une porte basse en chêne, polie à hauteur d’épaule par des années d’ivrognes. Elle ouvre en fin de matinée et ferme après le couvre-feu.",
+    "room-door.desc":
+      "Une porte étroite, avec une serrure qui a l’air plus solide que le bois autour.",
+    "trapdoor.desc":
+      "Une trappe de planches épaisses, sans serrure de ce côté. Elle se verrouille par en dessous.",
+    "boar-sign.desc":
+      "Un sanglier borgne, peint par quelqu’un qui n’avait sans doute jamais vu de sanglier. L’œil restant vous suit.",
+    "bench.desc": "Un banc de pierre, froid et usé.",
+    "hearth.desc":
+      "Une large cheminée noire de suie. Il y brûle un bon feu, de quoi allumer une torche.",
+    "counter.desc":
+      "Un long comptoir de bois sombre, creusé de ronds de chopes.",
+    "tables.desc":
+      "Des tables massives, couvertes d’initiales gravées au couteau.",
+    "bed.desc":
+      "Un lit étroit avec une vraie couverture. Vous ne vous rappelez pas en avoir vu une.",
+    "window.desc":
+      "Une lucarne aux vitres épaisses. On y devine la place et l’enseigne du Sanglier.",
+    "kegs.desc":
+      "Des tonneaux de bière, un robinet de bois planté dans le premier.",
+    "kegs.drink":
+      "Vous ouvrez le robinet et buvez à même le filet. C’est de la bière, tiède et amère.",
+    "cellar-crates.desc":
+      "Des caisses clouées, sans marque ni adresse. Quelqu’un tient à ce qu’on ne pose pas de questions.",
+    "marrec.desc":
+      "Un homme large au crâne rasé, une serviette sur l’épaule. Il lui manque un doigt, et il ne rate rien de ce qui se passe dans la salle.",
+    "marrec.here": "Le tavernier essuie des chopes derrière son comptoir.",
+    "marrec.greet":
+      "Le tavernier vous détaille des pieds à la tête, narines pincées. « Tant que ça paie, je sers tout le monde. »",
+    "marrec.greet.cold":
+      "Le tavernier pose sa serviette. « Toi, je t’ai à l’œil. »",
+    "marrec.unknown": "« Je vends à boire, moi, pas des réponses. »",
+    "marrec.tavern":
+      "« Le Sanglier Borgne. J’ouvre en fin de matinée, je ferme après le couvre-feu. On mange, on boit, on paie. Dans l’ordre que tu veux, sauf le dernier. »",
+    "marrec.letter":
+      "Sa main s’arrête sur la chope. « Une lettre ? Faut la montrer, une lettre. En parler, ça ne sert à rien. »",
+    "marrec.letterShown":
+      "Le tavernier parcourt la lettre, puis la fait disparaître sous son tablier. Il ne vous regarde pas. « Reste après la fermeture. Et garde ça pour toi. »",
+    "marrec.room":
+      "« Une chambre, à l’étage. Tu paies, je te donne la clé, tu me la rends à midi. »",
+    "marrec.cellar": "« Y a pas de cave, ici. » Il l’a dit un peu trop vite.",
+    "marrec.bandit":
+      "« Rask ? Un client. Ce qu’il fait dehors, ça le regarde. »",
+    "marrec.key":
+      "« Mes clés sont à ma ceinture, et elles y restent. Toutes, ou presque. »",
+    "marrec.self":
+      "« Marrec. Le patron. » Il attend visiblement que vous commandiez quelque chose.",
+    "marrec.town":
+      "« Le quartier ? Les gens y ont soif. C’est tout ce que j’ai besoin de savoir. »",
+    "marrec.help":
+      "« De l’aide ? Si t’as quelque chose à vendre, je regarde. J’achète à peu près tout, et je demande pas d’où ça sort. »",
+    "marrec.stranger":
+      "Le tavernier hausse un sourcil. « Des têtes comme la tienne, j’en chasse trois par semaine de devant ma porte. Mais celle-là me dit quelque chose. »",
+    "marrec.watch":
+      "« Le guetteur vient boire son coup le soir. Il paie, lui. »",
+    "lise.desc":
+      "Une jeune femme aux manches retroussées, qui porte six chopes d’une main sans y penser.",
+    "lise.here": "Une serveuse slalome entre les tables.",
+    "lise.greet":
+      "« Assieds-toi où tu veux, mais pas trop près des autres. » La serveuse fronce le nez, puis sourit quand même.",
+    "lise.greet.cold": "La serveuse vous contourne sans un regard.",
+    "lise.unknown":
+      "La serveuse hausse les épaules. « Aucune idée. Demande au patron. »",
+    "lise.tavern":
+      "« Le patron est dur, mais il paie à l’heure. C’est plus que les autres. »",
+    "lise.letter":
+      "« Des lettres ? Le patron en écrit, des fois, tard le soir. Je sers, moi, je lis pas. »",
+    "lise.cellar":
+      "La serveuse jette un œil vers le comptoir et baisse la voix. « Après la fermeture, j’entends marcher sous la réserve. Je rentre chez moi et j’y pense plus. »",
+    "lise.bandit":
+      "« Rask ? Il entre par derrière et il ressort par derrière. J’aime mieux ça. »",
+    "lise.self":
+      "« Lise. Je sers, je débarrasse, je recommence. J’ai l’impression de faire ça depuis toujours. »",
+    "lise.town":
+      "« Le soir, tout le quartier est ici. Le reste du temps, je sais pas où ils se cachent. »",
+    "lise.help":
+      "« T’as l’air d’avoir faim. La soupe est bonne. Enfin, elle est chaude. »",
+    "lise.stranger":
+      "La serveuse vous observe un peu trop longtemps. « Tu mendiais dans la ruelle, non ? Je te croyais mort de froid. »",
+    "lise.room":
+      "« Les chambres, c’est avec le patron. Les draps sont propres, c’est moi qui les lave. »",
+    "lise.watch": "« Le guetteur ? Un ronchon, mais il laisse un pourboire. »",
+    "watchman.desc":
+      "Un homme trapu en cotte de mailles, une épée au côté. Il a la tête de quelqu’un qui a déjà tout entendu.",
+    "watchman.here":
+      "Un guetteur surveille les environs, le pouce passé dans son ceinturon.",
+    "watchman.greet": "« Circule, ou parle. Mais pas les deux. »",
+    "watchman.greet.cold": "« Fais un pas de travers. Un seul. »",
+    "watchman.unknown": "« C’est pas mon affaire. »",
+    "watchman.bandit":
+      "« Rask ? Je sais très bien qui c’est. Personne ne vient jamais se plaindre, alors je le regarde passer. »",
+    "watchman.tavern":
+      "« Le Sanglier est en règle. » Il réfléchit. « Assez en règle. »",
+    "watchman.town":
+      "« Couvre-feu à la nuit tombée. Après, je ne réponds de rien. »",
+    "watchman.watch":
+      "« Tu voles, tu paies. T’as pas de quoi, tu y laisses la peau du dos. Tu tues, c’est la corde. Y a pas de prison, ici. »",
+    "watchman.self":
+      "« Vingt ans que je fais cette ronde. Ou trente. On perd le compte. »",
+    "watchman.letter": "« Une lettre ? Mets-la à la poste. »",
+    "watchman.help": "« T’as été volé ? Non ? Alors tout va bien. »",
+    "watchman.stranger":
+      "« T’étais assis dans la ruelle hier. Et avant-hier. Aujourd’hui t’es debout. Je note. »",
+    "watchman.cellar":
+      "« Une cave ? Marrec dit qu’il n’y en a pas. Ça me suffit. »",
+    "soup.desc":
+      "Un bol de soupe fumante. Des choses y flottent, et la plupart sont des légumes.",
+    "soup.eaten":
+      "Vous videz le bol jusqu’à la dernière goutte. La chaleur descend jusque dans vos orteils.",
+    "soup-bowl.desc": "Un bol en bois, vide.",
+    "bread.desc": "Une miche de pain gris, à la croûte épaisse.",
+    "bread.eaten":
+      "Vous mangez le pain, croûte comprise. Il faut mâcher, mais ça tient au ventre.",
+    "ale.desc": "Une chope de bière brune, avec un doigt de mousse.",
+    "ale.drink":
+      "Vous buvez à la chope. C’est amer, un peu tiède, et ça fait un bien fou.",
+    "ham.desc":
+      "Un jambon fumé, dur comme du bois et qui sent merveilleusement bon.",
+    "ham.found": "Il pend à une poutre, au bout d’une ficelle.",
+    "ham.eaten":
+      "Vous rongez le jambon jusqu’à l’os. Vous n’avez pas souvenir d’un tel festin.",
+    "tankard.desc": "Un pichet d’étain bosselé, mais bien astiqué.",
+    "tankard.found": "Il trône au bout du comptoir.",
+    "bread.found": "Elle refroidit sur le comptoir.",
+    "room-key.desc":
+      "Une petite clé de laiton, attachée à un morceau de bois gravé d’un sanglier.",
+    "short-sword.desc": "Une épée courte, au tranchant bien entretenu.",
+    "mail.desc": "Une cotte de mailles, lourde et bien huilée.",
+    "smock.desc": "Un tablier de toile, taché de bière.",
+    "coins.desc": "Des pièces de cuivre, polies par mille poches.",
+    "count.exact": "Vous en comptez {n}.",
+    "count.fewer": "Il n’y en a pas autant. Ce sera tout ce qu’il y a.",
+    "examine.owned": "Visiblement, ça appartient {y:to}.",
+    "price.one": "une pièce",
+    "price.many": "{n} pièces",
+    "routine.leaves": "{x:The} s’en va.",
+    "routine.leavesTo": "{x:The} s’en va {dir}.",
+    "routine.arrives": "{x:The} arrive.",
+    "door.locks": "Vous entendez un verrou claquer. C’est {x:the}.",
+    "door.unlocks": "Vous entendez tourner le verrou {x:of}.",
+    "open.unbolt": "Vous tirez le verrou {x:of}, de l’intérieur.",
+    "trade.item": "{x:a} ({price})",
+    "trade.wares": "{x:The} énumère. « J’ai {list}. »",
+    "trade.nothing": "{x:The} n’a plus rien à vendre.",
+    "trade.notHere": "« Pas ici. On parlera affaires au comptoir. »",
+    "trade.banned": "« À toi ? Je ne vends rien. Dehors. »",
+    "trade.done":
+      "« J’ai assez marchandé avec toi pour aujourd’hui. Reviens demain. »",
+    "trade.notSeller": "{x:The} n’a rien à vendre.",
+    "trade.noSeller": "Personne ici ne tient commerce.",
+    "trade.notSold": "« Ça, j’en vends pas. »",
+    "trade.soldOut": "« J’en ai plus. »",
+    "trade.ask.buy": "« {y:A} ? {price:Cap}. »",
+    "trade.ask.sell": "{x:The} soupèse {z:the}. « Je t’en donne {price}. »",
+    "trade.ask.barter":
+      "{x:The} compare {z:the} avec ce que vous demandez. « Ça ne suffit pas. Ajoute {price}. »",
+    "trade.ask.barterChange":
+      "{x:The} examine {z:the}. « {y:A} contre ça, et je te rends {price}. »",
+    "trade.ask.barterEven":
+      "{x:The} examine {z:the}. « {y:A} contre ça ? Tope là, si tu veux. »",
+    "trade.short":
+      "Vous n’avez pas de quoi payer. {x:The} attend. « On peut marchander. Ou alors, donne-moi autre chose en échange. »",
+    "trade.coins":
+      "{x:The} regarde {y:the}, puis vous. « De l’argent contre de l’argent ? T’as déjà trop bu. »",
+    "trade.recognized":
+      "{x:The} vous arrache {y:the} des mains. « Tu essaies de me vendre mes propres affaires ? »",
+    "trade.worthless":
+      "{x:The} jette un œil {y:to} et secoue la tête. « Ça ne vaut rien. »",
+    "trade.broke": "« J’ai plus une pièce en caisse. Reviens plus tard. »",
+    "trade.gone":
+      "Vous n’avez plus ce que vous proposiez. {x:The} hausse les épaules.",
+    "trade.bought": "Vous achetez {y:a} pour {price}.",
+    "trade.sold":
+      "Vous cédez {z:the} pour {price}. {x:The} range sa trouvaille sans un mot.",
+    "trade.bartered": "Marché conclu. Vous laissez {z:the} et recevez {y:a}.",
+    "trade.rented":
+      "{x:The} décroche une clé du mur. « En haut de l’escalier. Tu me la rends à midi. »",
+    "trade.declined": "{x:The} hausse les épaules. « Comme tu veux. »",
+    "haggle.nothing": "{x:The} ne vous a encore rien proposé.",
+    "haggle.debt": "« C’est déjà avalé. Ça ne se discute plus. »",
+    "haggle.tooLow":
+      "« Pour ce prix-là, je te laisse regarder l’assiette. {price:Cap}. »",
+    "haggle.tooHigh": "« Tu rêves. {price:Cap}, et je suis généreux. »",
+    "haggle.counter": "{x:The} fait la moue. « {price:Cap}. »",
+    "haggle.floor": "« Je peux pas faire mieux. {price:Cap}. »",
+    "haggle.fails": "« Garde ta salive. {price:Cap}. »",
+    "haggle.works":
+      "{x:The} soupire, presque amusé{x:e}. « Allez. {price:Cap}. »",
+    "haggle.even":
+      "{x:The} soupire. « Allez, on échange, et on n’en parle plus. »",
+    "haggle.ends":
+      "{x:The} frappe le comptoir du plat de la main. « Ça suffit. Plus d’affaires avec toi aujourd’hui. »",
+    "pay.nothing": "Vous ne devez rien {x:to}.",
+    "owner.payUp": "{x:The} a tout vu. « Tu me dois {price}. Tout de suite. »",
+    "owner.caught": "{x:The} vous a vu faire. « Repose ça. Maintenant. »",
+    "owner.waiting":
+      "{x:The} tend la main, sans vous quitter des yeux. « J’attends. »",
+    "owner.noTalk": "« Rends-moi d’abord ce que t’as pris. »",
+    "owner.first": "« Règle d’abord ce que tu me dois. »",
+    "owner.satisfied":
+      "{x:The} vous regarde tout remettre en place. « Que je t’y reprenne pas. »",
+    "owner.givenBack":
+      "Vous rendez {y:the}. {x:The} vous fixe encore un moment. « Que je t’y reprenne pas. »",
+    "owner.calls":
+      "{x:The} hausse le ton. « Très bien. On verra ce qu’en dit le guet. »",
+    "owner.paid":
+      "{x:The} empoche les pièces sans sourire. « La prochaine fois, tu demandes. »",
+    "give.own": "{x:The} reprend {y:the}. « C’est à moi, en effet. »",
+    "theft.warn":
+      "{x:The} regarde dans votre direction. Voulez-vous vraiment vous emparer {y:of} sous ses yeux ?",
+    "theft.unseen": "Personne n’a rien vu.",
+    "trespass.warn":
+      "{x:The} vous surveille, et ce n’est pas un endroit pour les clients. Voulez-vous vraiment y aller ?",
+    "trespass.first":
+      "{x:The} vous arrête d’une voix sèche. « Hé ! C’est privé, par là. Je le dirai pas deux fois. »",
+    "trespass.again":
+      "{x:The} secoue la tête. « Je t’avais prévenu. Le guet sera ravi de l’apprendre. »",
+    "crime.witness": "{x:The} a tout vu, et recule d’un pas.",
+    "crime.scream": "{x:The} pousse un hurlement. « À l’assassin ! »",
+    "crime.silenced":
+      "{x:The} détourne les yeux. Officiellement, personne n’a rien vu.",
+    "crime.theft": "vol",
+    "crime.trespass": "intrusion",
+    "crime.assault": "coups et blessures",
+    "crime.murder": "meurtre",
+    "guard.partsThem":
+      "{x:The} s’interpose d’un geste, et {y:the} baisse les poings.",
+    "guard.stop":
+      "{x:The} vous pose une main sur l’épaule. « Pas si vite. On te cherche pour {list}. C’est {price}, ou la peau de ton dos. Alors, tu paies ? »",
+    "guard.murder":
+      "{x:The} tire son épée. « Plus un geste. Pour un meurtre, c’est la corde. Tu me suis sans faire d’histoires ? »",
+    "guard.waiting": "« J’attends ta réponse. Et j’attends mal. »",
+    "guard.noTalk": "« On n’est pas là pour bavarder. Oui ou non ? »",
+    "guard.notSoFast": "« Reste là, toi ! »",
+    "guard.refused": "« T’avais le choix. » {x:The} dégaine.",
+    "guard.resume": "{x:The} vous reconnaît aussitôt. « Encore toi ! »",
+    "guard.paid":
+      "Vous comptez les pièces dans la main {x:of}. « Voilà qui est réglé. »",
+    "guard.confiscates": "{x:The} vous reprend {list:the}.",
+    "guard.whips":
+      "{x:The} regarde vos mains vides et soupire. On vous attache à un anneau du mur. Le fouet claque, et vous comptez les coups.",
+    "guard.whipsRest":
+      "{x:The} empoche ce que vous avez. « Le reste, tu le paies autrement. » On vous attache à un anneau du mur, et le fouet claque.",
+    "guard.hangs":
+      "On vous lie les mains. La corde est prête avant l’aube, et la place est vide quand on vous y mène. Tout devient noir, pour de bon.",
+    "guard.unmoved": "{x:The} ne bronche pas. « Pas pour ça. »",
+    "guard.looksAway":
+      "{x:The} regarde ailleurs, longuement. « J’ai rien vu. File. »",
+    "keeper.closing":
+      "{x:The} tape dans ses mains. « On ferme ! Finis ton verre et dehors. »",
+    "keeper.throwsOut":
+      "{x:The} vous attrape par le col et vous raccompagne jusqu’à la rue. La porte claque.",
+    "keeper.takesKey":
+      "{x:The} tend la main. « Midi est passé. » Vous rendez {y:the}.",
+    "keeper.resume":
+      "{x:The} serre les poings. « T’as du culot de revenir ici. »",
+    "show.nothing": "Vous montrez {y:the} {x:to}. Pas de réaction.",
+    "ask.sell": "Que voulez-vous vendre ?",
+    "ask.barter": "Que voulez-vous échanger ?",
+    "ask.with": "Avec quoi ?",
+    "drink.short":
+      "Vous videz tout jusqu’à la dernière goutte, et la soif est toujours là.",
+    "mug.desc": "Une chope vide. Il reste un cercle de mousse au fond.",
+    "owner.defends":
+      "{x:Le} lâche son torchon et fond sur vous. « Personne touche à mon monde. »",
+    "trade.scared":
+      "{x:The} garde les mains en l’air. « Prends ce que tu veux et va-t’en. »",
+    "trade.ownWare": "{x:The} ricane. « Ça, je le vends. Je le rachète pas. »",
+    "trade.oneByOne": "« Une chose à la fois. »",
+    "trade.hired": "Vous louez {y:a} pour {price}.",
+    "owner.takesAll":
+      "{x:The} compte ce que vous avez et rafle le tout. « Le compte y est pas, mais je m’en remettrai. La prochaine fois, viens avec de l’argent. »",
+    "owner.stillOwed":
+      "« Tu me dois encore {price}. Reviens quand tu les as, et vite. »",
+    "keeper.keyBack":
+      "{x:The} raccroche {y:the} au mur. « Tout est encore à sa place, là-haut ? Bien. »",
+    "keeper.knocks":
+      "Un poing martèle la porte. « Midi est passé ! » {x:The} reprend {y:the} et vous fait descendre l’escalier.",
+    "marrec.letterAfter":
+      "« Quelle lettre ? » Le tavernier essuie une chope déjà propre. « Après la fermeture, j’ai dit. »",
+    "give.drink":
+      "{x:The} vide {y:the} d’un trait et s’essuie la bouche. « T’es quelqu’un de bien, toi. »",
+    "guard.notEnough": "« J’ai dit {price}. Pas une de moins. »",
+    "count.zero": "Ce n’est pas beaucoup. Rien ne change de main.",
+    "ask.show": "Que voulez-vous montrer ?",
+    "topic.wares": "de ce qu’il y a à vendre",
+    "topic.life": "de sa vie",
+    "topic.room": "d’une chambre",
+    "topic.cellar": "de la cave",
+    "topic.watch": "du guet",
+    "hint.done":
+      "Quelqu’un a soufflé une lampe en vous entendant descendre. La suite attendra que l’histoire s’écrive.",
+    "hint.trapdoor":
+      "Une trappe qui se verrouille par en dessous, c’est que quelqu’un se trouve en dessous. Pas en plein jour, sans doute.",
+    "hint.curfew":
+      "La lettre parle du Sanglier Borgne, après le couvre-feu. Encore faudrait-il s’y trouver à cette heure-là. Montrer la lettre à la bonne personne pourrait aider.",
+    "hint.square":
+      "Une taverne a aussi une porte de devant. Il suffit de venir quand elle est ouverte.",
+    "num.2": "deux",
+    "num.3": "trois",
+    "num.4": "quatre",
+    "num.5": "cinq",
+    "num.6": "six",
+    "num.7": "sept",
+    "num.8": "huit",
+    "num.9": "neuf",
+    "num.10": "dix",
+    "num.11": "onze",
+    "num.12": "douze",
+    "num.13": "treize",
+    "num.14": "quatorze",
+    "num.15": "quinze",
+    "num.16": "seize",
+    "num.17": "dix-sept",
+    "num.18": "dix-huit",
+    "num.19": "dix-neuf",
+    "num.20": "vingt",
+    "num.0": "aucune",
+    "num.dozens": "plus de vingt",
+    "num.lots": "plus de quarante",
+    "num.1": "une",
   },
   names: {
+    square: { n: "place du Sanglier", g: "f", w: ["place"] },
+    taproom: {
+      n: "salle de la taverne",
+      g: "f",
+      w: ["taverne", "sanglier", "auberge", "salle", "borgne"],
+    },
+    room: { n: "chambre", g: "f", w: ["étage", "escalier"] },
+    cellar: { n: "cave", g: "f", w: ["sous-sol"] },
+    away: { n: "ailleurs", proper: true },
+    "front-door": { n: "porte du Sanglier", g: "f", w: ["porte", "entrée"] },
+    "room-door": { n: "porte de la chambre", g: "f", w: ["porte"] },
+    trapdoor: { n: "trappe", g: "f" },
+    "boar-sign": { n: "enseigne", g: "f", w: ["sanglier", "borgne"] },
+    bench: { n: "banc", g: "m" },
+    hearth: { n: "cheminée", g: "f", w: ["feu", "âtre", "foyer", "flammes"] },
+    counter: { n: "comptoir", g: "m", w: ["bar"] },
+    tables: { n: "tables", g: "f", pl: true, w: ["table", "bancs"] },
+    bed: { n: "lit", g: "m", w: ["paillasse", "couverture"] },
+    window: { n: "lucarne", g: "f", w: ["fenêtre", "vitre"] },
+    kegs: {
+      n: "tonneaux de bière",
+      g: "m",
+      pl: true,
+      w: ["tonneau", "fût", "robinet"],
+    },
+    "cellar-crates": { n: "caisses", g: "f", pl: true, w: ["caisse"] },
+    marrec: {
+      n: "tavernier",
+      g: "m",
+      adj: { dead: "mort", down: "inconscient" },
+      w: ["marrec", "patron", "aubergiste", "homme", "barman"],
+    },
+    lise: {
+      n: "serveuse",
+      g: "f",
+      adj: { dead: "morte", down: "inconsciente" },
+      w: ["lise", "femme", "fille", "servante"],
+    },
+    watchman: {
+      n: "guetteur",
+      g: "m",
+      adj: { dead: "mort", down: "inconscient" },
+      w: ["garde", "guet", "soldat", "homme"],
+    },
+    soup: { n: "bol de soupe", g: "m", w: ["soupe", "repas", "potage"] },
+    "soup-bowl": { n: "bol vide", g: "m", w: ["bol"] },
+    bread: { n: "miche de pain", g: "f", w: ["pain", "miche"] },
+    mug: {
+      n: "chope",
+      g: "f",
+      adj: { empty: "vide" },
+      w: ["chope", "bière", "verre"],
+    },
+    ale: {
+      n: "chope de bière",
+      g: "f",
+      w: ["bière", "chope", "verre", "boisson"],
+    },
+    lodging: {
+      n: "chambre pour la nuit",
+      g: "f",
+      w: ["chambre", "lit", "nuit"],
+    },
+    ham: { n: "jambon", g: "m", h: true, w: ["viande"] },
+    tankard: { n: "pichet d’étain", g: "m", w: ["pichet", "étain", "cruche"] },
+    "room-key": { n: "clé de laiton", g: "f", w: ["clé", "clef", "laiton"] },
+    "short-sword": { n: "épée courte", g: "f", w: ["épée", "lame", "arme"] },
+    mail: { n: "cotte de mailles", g: "f", w: ["cotte", "armure"] },
+    smock: { n: "tablier de toile", g: "m", w: ["tablier"] },
     alley: { n: "ruelle sombre", g: "f", w: ["ruelle", "impasse"] },
     tanners: { n: "rue des Tanneurs", g: "f", w: ["rue", "tannerie"] },
     yard: { n: "arrière-cour", g: "f", w: ["cour"] },
@@ -1062,6 +1474,7 @@ export const fr: LangData = {
     },
     coin: {
       n: "pièce de cuivre",
+      one: ["pièce", "sou"],
       g: "f",
       w: ["pièces", "argent", "monnaie", "sou", "sous", "cuivre"],
     },
@@ -1132,6 +1545,84 @@ export const fr: LangData = {
     nail: { n: "clou", g: "m", w: ["clous", "pointe"] },
   },
   verbs: {
+    buy: [
+      "acheter",
+      "achète",
+      "achetez",
+      "commander",
+      "commande",
+      "commandez",
+      "louer",
+      "loue",
+      "m’acheter",
+    ],
+    sell: ["vendre", "vends", "vendez", "revendre", "revends"],
+    barter: [
+      "échanger",
+      "échange",
+      "échangez",
+      "troquer",
+      "troque",
+      "troquez",
+      "troc",
+    ],
+    haggle: [
+      "c’est trop",
+      "trop",
+      "je te donne",
+      "je t’en donne",
+      "je t’en offre",
+      "marchander",
+      "marchande",
+      "marchandez",
+      "négocier",
+      "négocie",
+      "trop cher",
+      "c’est trop cher",
+      "c’est cher",
+      "baisser le prix",
+      "baisse ton prix",
+      "baisse le prix",
+      "proposer",
+      "propose",
+      "je te propose",
+      "je t’en propose",
+      "rabais",
+    ],
+    wares: [
+      "que vends tu",
+      "que vendez vous",
+      "tu vends quoi",
+      "vous vendez quoi",
+      "qu’est-ce que tu vends",
+      "qu’est-ce que vous vendez",
+      "que proposes tu",
+      "carte",
+      "la carte",
+      "voir la carte",
+      "prix",
+      "les prix",
+      "marchandises",
+      "combien",
+      "combien coûte",
+      "combien ça coûte",
+      "combien pour",
+    ],
+    pay: [
+      "voilà ton argent",
+      "voici l’argent",
+      "voilà l’argent",
+      "payer mon amende",
+      "payer",
+      "paye",
+      "payez",
+      "paie",
+      "régler",
+      "règle",
+      "payer l’amende",
+      "je paie",
+    ],
+    show: ["montrer", "montre", "montrez", "présenter", "présente"],
     look: [
       "regarder",
       "regarde",
@@ -1154,6 +1645,9 @@ export const fr: LangData = {
       "inspecter",
       "inspecte",
       "inspectez",
+      "compter",
+      "compte",
+      "comptez",
       "lire",
       "lis",
       "lisez",
@@ -1223,6 +1717,13 @@ export const fr: LangData = {
       "lève",
     ],
     drop: [
+      "reposer le",
+      "reposer la",
+      "reposer les",
+      "repose le",
+      "repose la",
+      "remettre le",
+      "remettre la",
       "poser",
       "pose",
       "posez",
@@ -1483,9 +1984,6 @@ export const fr: LangData = {
       "tendre",
       "tends",
       "remettre",
-      "payer",
-      "paye",
-      "paie",
     ],
     talk: [
       "parler",
@@ -1520,8 +2018,6 @@ export const fr: LangData = {
       "persuade",
       "raisonner",
       "raisonne",
-      "négocier",
-      "négocie",
       "calmer",
       "calme",
       "écoute moi",
@@ -1605,6 +2101,10 @@ export const fr: LangData = {
       "libère",
     ],
     surrender: [
+      "avouer",
+      "j’avoue",
+      "je te suis",
+      "je vous suis",
       "se rendre",
       "je me rends",
       "me rends",
@@ -1614,6 +2114,7 @@ export const fr: LangData = {
       "haut les mains",
     ],
     apologize: [
+      "dire pardon",
       "désolé",
       "désolée",
       "pardon",
@@ -1792,6 +2293,8 @@ export const fr: LangData = {
       "quoi faire",
     ],
     steal: [
+      "faire les poches de",
+      "faire les poches du",
       "voler",
       "vole",
       "chiper",
@@ -1877,8 +2380,20 @@ export const fr: LangData = {
   softPreps: { from: ["de", "du", "des"] },
   pronouns: ["le", "la", "les", "lui", "ça", "cela", "ceci"],
   all: ["tout", "tous", "toute", "toutes", "deux"],
-  yes: ["oui", "ouais", "ok", "certes"],
-  no: ["non", "nan", "nope", "pas question"],
+  yes: ["oui", "ouais", "ok", "certes", "conclu", "volontiers", "adjugé"],
+  no: [
+    "refuser",
+    "je refuse",
+    "refuse",
+    "jamais",
+    "je refuse de payer",
+    "je ne paierai pas",
+    "je paierai pas",
+    "non",
+    "nan",
+    "nope",
+    "pas question",
+  ],
   numbers: {
     un: 1,
     une: 1,
@@ -1913,6 +2428,12 @@ export const fr: LangData = {
   },
   until: ["jusque"],
   times: {
+    demain: 420,
+    ouverture: 660,
+    ouvre: 660,
+    fermeture: 1380,
+    ferme: 1380,
+    "couvre-feu": 1380,
     aube: 300,
     matin: 420,
     matinee: 420,
@@ -1959,6 +2480,21 @@ export const fr: LangData = {
     stranger: ["connais", "reconnais", "souviens", "connaître"],
     self: ["nom", "vie", "métier", "toi-même", "toi", "tu"],
     help: ["aide", "aider", "conseil", "faire"],
+    wares: [
+      "vends",
+      "vendez",
+      "vendre",
+      "vente",
+      "prix",
+      "coûte",
+      "coûtent",
+      "carte",
+      "marchandises",
+      "acheter",
+    ],
+    room: ["chambre", "lit", "dormir", "nuit"],
+    cellar: ["cave", "trappe", "sous-sol"],
+    watch: ["guet", "guetteur", "garde", "loi", "couvre-feu", "amende"],
     town: ["ville", "quartier", "tannerie", "basse"],
   },
   questions: [
@@ -1975,14 +2511,8 @@ export const fr: LangData = {
   later: [
     "nager",
     "nage",
-    "grimpe",
     "crocheter",
     "crochète",
-    "acheter",
-    "achète",
-    "vendre",
-    "vends",
-    "marchander",
     "sauter",
     "saute",
     "pousse",
@@ -2149,6 +2679,40 @@ export const fr: LangData = {
   lots: ["beaucoup", "plein", "entier", "entière", "fond", "litres"],
   sip: ["gorgée", "peu", "goutte", "lampée"],
   purpose: ["pour", "afin"],
+  forWords: ["pour", "contre", "a"],
+  priceWords: [
+    "combien",
+    "prix",
+    "coûte",
+    "coûtent",
+    "vaut",
+    "valent",
+    "tarif",
+  ],
+  wantWords: [
+    "voudrais",
+    "veux",
+    "aimerais",
+    "voulais",
+    "prends",
+    "prendrai",
+    "faudrait",
+  ],
+  returnWords: [
+    "rendre",
+    "rends",
+    "rendez",
+    "repose",
+    "reposer",
+    "reposez",
+    "remets",
+    "remettre",
+    "restituer",
+    "rapporter",
+  ],
+  coinWords: ["pièce", "pièces", "sou", "sous", "cuivre", "argent"],
+  leaveWords: ["sortir", "sors", "sortez", "partir", "pars", "partez"],
+  enterWords: ["entrer", "entre", "entrez"],
   bodyWords: ["corps", "cadavre", "dépouille"],
   questionLeads: [
     "est",

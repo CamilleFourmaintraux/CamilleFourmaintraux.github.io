@@ -23,6 +23,7 @@ import {
   children,
   comp,
   conscious,
+  countOf,
   destroy,
   freeHands,
   fuelLeft,
@@ -77,6 +78,8 @@ import {
   refuseByLeaving,
   searchPerson,
 } from "./npc";
+import { coinsOf, number } from "./money";
+import { keeperHere, staffOf, consumeOwned, welcome } from "./crime";
 import type { Id, Intent, Msg } from "./types";
 
 export interface Verb {
@@ -137,7 +140,10 @@ export function describePlace(ctx: Ctx) {
     return;
   }
   say(ctx, "place.title", { x: ref(g, place) });
-  say(ctx, `${nameKey(g, place)}.desc`);
+  // A place may change with the hour: a tavern at night is another place.
+  const desc = `${nameKey(g, place)}.desc`;
+  const now = `${desc}.${period(g.st.clock)}`;
+  say(ctx, text(g, now) ? now : desc);
   const info = comp(g, place, "place")!;
   if (info.outdoor) {
     const night =
@@ -222,6 +228,11 @@ const examine: Verb = {
                 : "full";
       say(ctx, `fuel.${tier}.${isLit(g, x) ? "lit" : "out"}`, { x: ref(g, x) });
     }
+    const heap = countOf(g, x);
+    // One's own money is counted all together, whatever the pockets.
+    const own = within(g, x, g.st.player) && has(g, x, "money");
+    const total = own ? coinsOf(g, g.st.player) : heap;
+    if (total > 1) say(ctx, "count.exact", { n: number(total) });
     const container = comp(g, x, "container");
     if (container) {
       const inside = children(g, x);
@@ -237,6 +248,8 @@ const examine: Verb = {
         });
       }
     }
+    if (comp(g, x, "owned") && !has(g, x, "money"))
+      say(ctx, "examine.owned", { y: ref(g, comp(g, x, "owned")!.by) });
     const weight = weightOf(g, x);
     const grip = comp(g, x, "physical")?.grip;
     if (grip && grip !== "none" && weight > liftOneHand(g, g.st.player)) {
@@ -264,6 +277,15 @@ function skyKey(g: Game): string {
 // ---------------------------------------------------------------------------
 // Moving.
 
+/** From the side its bolt is on, a locked door opens by hand. */
+function unbolt(ctx: Ctx, door: Id): boolean {
+  const g = ctx.g;
+  if (comp(g, door, "door")?.bolt !== playerPlace(g)) return false;
+  patch(g, door, "door", { locked: false, open: true });
+  say(ctx, "open.unbolt", { x: ref(g, door) });
+  return true;
+}
+
 /** A locked door opens when the player carries its key. */
 function unlockWithKey(ctx: Ctx, door: Id): boolean {
   const g = ctx.g;
@@ -274,22 +296,48 @@ function unlockWithKey(ctx: Ctx, door: Id): boolean {
   return true;
 }
 
+/** The exit an intent means, "back" included; -1 when there is none. */
+function exitIndex(g: Game, intent: Intent): number {
+  if (intent.dir !== "back") return intent.exit ?? -1;
+  const exits = comp(g, playerPlace(g), "place")!.exits;
+  return exits.findIndex((exit) => exit.to === g.st.flags.prev);
+}
+
 export const go: Verb = {
+  // Walking into a private room under its owner's nose.
+  risk(ctx, intent) {
+    const g = ctx.g;
+    const exit = comp(g, playerPlace(g), "place")!.exits[exitIndex(g, intent)];
+    const owner = exit && comp(g, exit.to, "place")?.owner;
+    if (!owner || welcome(g, exit.to)) return undefined;
+    if (comp(g, playerPlace(g), "place")?.owner === owner) return undefined;
+    const keeper = awakeHere(g).find((id) => staffOf(g, id, owner));
+    if (!keeper || isDark(g, playerPlace(g))) return undefined;
+    return {
+      kind: "trespass",
+      warn: {
+        k: "trespass.warn",
+        p: { x: ref(g, keeper), y: ref(g, exit.to) },
+      },
+    };
+  },
   run(ctx, intent) {
     const g = ctx.g;
     const exits = comp(g, playerPlace(g), "place")!.exits;
-    let index = intent.exit;
-    if (intent.dir === "back") {
-      index = exits.findIndex((exit) => exit.to === g.st.flags.prev);
-      if (index < 0) return say(ctx, "go.noBack");
-    }
-    const exit = exits[index!];
+    const index = exitIndex(g, intent);
+    if (index < 0) return say(ctx, "go.noBack");
+    const exit = exits[index];
     // Leaving a fight means getting away first.
     refuseByLeaving(ctx);
     if (!getAway(ctx)) return void advance(ctx, { minutes: 1 });
     if (exit.door) {
       const door = comp(g, exit.door, "door")!;
-      if (!door.open && door.locked && !unlockWithKey(ctx, exit.door)) {
+      if (
+        !door.open &&
+        door.locked &&
+        !unbolt(ctx, exit.door) &&
+        !unlockWithKey(ctx, exit.door)
+      ) {
         say(ctx, "go.locked", { door: ref(g, exit.door) });
         advance(ctx, { minutes: 1 });
         return;
@@ -327,7 +375,7 @@ export const go: Verb = {
 // Taking, dropping, putting away.
 
 /** Moves an object into a hand, or tells why it does not work. */
-function grab(ctx: Ctx, x: Id, wanted?: Id): number {
+function grab(ctx: Ctx, x: Id, wanted?: Id, sly?: boolean): number {
   const g = ctx.g;
   const player = g.st.player;
   const physical = comp(g, x, "physical");
@@ -382,7 +430,7 @@ function grab(ctx: Ctx, x: Id, wanted?: Id): number {
     }
     say(ctx, "take.both", { x: ref(g, x) });
     move(g, x, free[0]);
-    emit(ctx, { type: "moved", target: x, from: loc, to: free[0] });
+    emit(ctx, { type: "moved", target: x, from: loc, to: free[0], sly });
     return 1;
   }
   if (weight > liftOneHand(g, player)) {
@@ -405,7 +453,7 @@ function grab(ctx: Ctx, x: Id, wanted?: Id): number {
     if (store && !within(g, x, player)) {
       say(ctx, "take.stow", { x: ref(g, x), c: ref(g, store) });
       move(g, x, store);
-      emit(ctx, { type: "moved", target: x, from: loc, to: store });
+      emit(ctx, { type: "moved", target: x, from: loc, to: store, sly });
       return 1;
     }
     const anyBroken = [hands(g, player).left, hands(g, player).right].some(
@@ -425,11 +473,27 @@ function grab(ctx: Ctx, x: Id, wanted?: Id): number {
     hand: ref(g, hand),
   });
   move(g, x, hand);
-  emit(ctx, { type: "moved", target: x, from: loc, to: hand });
+  emit(ctx, { type: "moved", target: x, from: loc, to: hand, sly });
   return 1;
 }
 
+/** Helping oneself under the nose of the owner deserves a second thought. */
+function theftRisk(ctx: Ctx, x: Id | undefined) {
+  const g = ctx.g;
+  const owner = x && comp(g, x, "owned")?.by;
+  if (!owner || within(g, x, g.st.player)) return undefined;
+  const keeper = keeperHere(g, owner);
+  if (!keeper) return undefined;
+  return {
+    kind: "theft",
+    warn: { k: "theft.warn", p: { x: ref(g, keeper), y: ref(g, x) } },
+  };
+}
+
 const take: Verb = {
+  // "Steal" says it all: no need to ask whether it is meant.
+  risk: (ctx, intent) =>
+    intent.stealing || intent.all ? undefined : theftRisk(ctx, intent.obj?.[0]),
   run(ctx, intent) {
     const g = ctx.g;
     // "Take all" leaves out what needs both hands or a strong back.
@@ -437,15 +501,18 @@ const take: Verb = {
       ? looseThings(g).filter(
           (id) =>
             comp(g, id, "physical")!.grip === "one" &&
+            // "Everything" never means other people's things.
+            !comp(g, id, "owned") &&
             weightOf(g, id) <= liftOneHand(g, g.st.player),
         )
       : intent.obj!;
     if (objects.length === 0) return say(ctx, "take.nothing");
     // "Steal" said of what belongs to no one around.
-    if (intent.stealing) say(ctx, "steal.nobody");
+    if (intent.stealing && !objects.some((x) => comp(g, x, "owned")))
+      say(ctx, "steal.nobody");
     const wanted = isPlayersHand(g, intent.ind) ? intent.ind : undefined;
     let minutes = 0;
-    for (const x of objects) minutes += grab(ctx, x, wanted);
+    for (const x of objects) minutes += grab(ctx, x, wanted, intent.stealing);
     advance(ctx, { minutes });
   },
 };
@@ -543,6 +610,11 @@ const put: Verb = {
           PEOPLE_VERBS.heat.run(ctx, { verb: "heat", obj: [x], ind: c });
           continue;
         }
+      }
+      // "On the counter", "on the table": simply put down.
+      if (why === "put.notContainer" && comp(g, c, "scenery")) {
+        VERB_RUNNERS.drop.run(ctx, { verb: "drop", obj: [x] });
+        continue;
       }
       if (why) {
         say(ctx, why, { x: ref(g, x), c: ref(g, c) });
@@ -801,6 +873,8 @@ const eat: Verb = {
   risk(ctx, intent) {
     const g = ctx.g;
     const x = intent.obj![0];
+    const stolen = has(g, x, "edible") && theftRisk(ctx, x);
+    if (stolen) return stolen;
     if (comp(g, x, "edible")?.dubious) {
       return {
         kind: "dubious-food",
@@ -825,12 +899,14 @@ const eat: Verb = {
     const key = `${nameKey(g, x)}.eaten`;
     const where = g.st.ent[x].loc;
     const volume = comp(g, x, "physical")?.volume ?? 0.2;
+    const reactions = consumeOwned(ctx, x);
     destroy(g, x);
     emit(ctx, { type: "consumed", target: x });
     say(ctx, text(g, key) ? key : "eat.done", { x: name });
     // What is left: an apple core stays in hand.
     if (edible.leaves && where) spawn(g, edible.leaves, where);
     swallow(ctx, g.st.player, { food: edible.food ?? 0.05, volume });
+    ctx.out.push(...reactions);
     advance(ctx, { minutes: 5 });
     if (edible.effect === "nausea") {
       sicken(ctx, 120);
@@ -872,7 +948,7 @@ const open: Verb = {
     const door = comp(g, x, "door");
     if (!door) return say(ctx, "open.cannot", { x: ref(g, x) });
     if (door.open) return say(ctx, "open.already", { x: ref(g, x) });
-    if (door.locked && !unlockWithKey(ctx, x)) {
+    if (door.locked && !unbolt(ctx, x) && !unlockWithKey(ctx, x)) {
       say(ctx, "open.locked", { x: ref(g, x) });
       return void advance(ctx, { minutes: 1 });
     }

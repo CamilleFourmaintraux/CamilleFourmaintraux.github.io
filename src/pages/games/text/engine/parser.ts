@@ -105,6 +105,13 @@ export const VERBS: Record<
   dance: {},
   heat: { obj: "one", ind: true, optional: true },
   meta: {},
+  buy: {},
+  sell: { obj: "one", ind: true },
+  barter: { obj: "one" },
+  haggle: {},
+  wares: {},
+  pay: {},
+  show: { obj: "one", ind: true },
 };
 
 export type Parsed =
@@ -151,6 +158,11 @@ export function tokenize(L: LangData[], text: string): string[] {
   let folded = fold(text)
     .replace(/n't\b/g, " not")
     .replace(/\b(let)'s\b/g, "$1 us")
+    // "The landlord's purse" is no "is".
+    .replace(
+      /\b(?!(?:it|that|what|where|who|here|there|he|she|how|when)')([a-z]+)'s(?=\s+[a-z])/g,
+      "$1",
+    )
     .replace(/'(s|re|ll|d|ve|m)\b/g, " $1");
   // Elisions: "l'épée" -> "le epee", "jusqu'au" -> "jusque au".
   folded = folded.replace(/\b([a-z]+)'/g, (_whole, word: string) => {
@@ -207,6 +219,13 @@ function normalize(L: LangData): LangData {
     receiveWords: words(L.receiveWords),
     bodyWords: words(L.bodyWords),
     purpose: words(L.purpose),
+    forWords: words(L.forWords),
+    priceWords: words(L.priceWords),
+    wantWords: words(L.wantWords),
+    returnWords: words(L.returnWords),
+    coinWords: words(L.coinWords),
+    leaveWords: words(L.leaveWords),
+    enterWords: words(L.enterWords),
     goFillers: words(L.goFillers),
     narrator: {
       names: words(L.narrator.names),
@@ -238,6 +257,16 @@ export function langsFor(g: Game, lang: Lang): LangData[] {
 
 function wordSet(L: LangData[], words: string[]): Set<string> {
   return new Set(words.flatMap((w) => tokenize(L, w)).map(stem));
+}
+
+/** Every word for a name of the language files, in both languages. */
+function wordsFor(L: LangData[], key: string): Set<string> {
+  const words = L.flatMap((lang) => {
+    const def = lang.names[key];
+    return def ? [def.n, ...(def.w ?? [])] : [];
+  });
+  const stop = new Set(L.flatMap((lang) => lang.stop));
+  return new Set([...wordSet(L, words)].filter((word) => !stop.has(word)));
 }
 
 /** Every word that names this entity, in both languages. */
@@ -278,7 +307,11 @@ export function scope(g: Game): Id[] {
       .flatMap((id) =>
         subtree(g, id).filter((x) => x !== id && !has(g, x, "part")),
       );
-    return [...own, ...near, ...onBodies];
+    // The ways out are felt along the walls, and so are their doors.
+    const doors = (comp(g, place, "place")?.exits ?? []).flatMap((exit) =>
+      exit.door ? [exit.door] : [],
+    );
+    return [...new Set([...own, ...near, ...onBodies, ...doors])];
   }
   const seen = new Set(own);
   const visit = (id: Id) => {
@@ -520,13 +553,25 @@ export function resolve(
     found.length = 0;
     found.push(...things);
   }
+  // "The mug" is the full one, when there is one.
+  const full = found.filter((id) => nameState(g, id) !== "empty");
+  if (full.length > 0 && full.length < found.length) {
+    found.length = 0;
+    found.push(...full);
+  }
   if (found.length === 1) return { ok: found };
   if (found.length > 1) {
     // Identical things (two apples) do not need a question.
     const same = new Set(
-      found.map((id) => `${nameKey(g, id)}/${nameState(g, id) ?? ""}`),
+      found.map(
+        (id) =>
+          `${comp(g, id, "count")?.many ?? nameKey(g, id)}/${nameState(g, id) ?? ""}`,
+      ),
     );
-    return same.size === 1 ? { ok: [found[0]] } : { many: found };
+    // Of two loaves, the one that nobody else owns.
+    return same.size === 1
+      ? { ok: [found.find((id) => !has(g, id, "owned")) ?? found[0]] }
+      : { many: found };
   }
   // Is every word known somewhere in the game? Then it is just not here.
   const known = vocabulary(w);
@@ -548,6 +593,34 @@ export function resolve(
     : { none: "notHere" };
 }
 
+/** "Until 9pm", "jusqu'à 21h30", "until nine in the evening". */
+function clockTime(L: LangData[], tokens: string[]): number | undefined {
+  for (const [i, t] of tokens.entries()) {
+    const digits = /^(\d{1,2})(h|am|pm)?(\d{2})?$/.exec(t);
+    const word = L.map((lang) => lang.numbers[t]).find((n) => n !== undefined);
+    // "Until a customer comes": articles are numbers too.
+    const spelled = word !== undefined && word > 1 ? word : undefined;
+    let hour = digits ? Number(digits[1]) : spelled;
+    if (hour === undefined || hour > 24) continue;
+    const after = tokens.slice(i + 1);
+    const minutes = digits?.[3] ?? after.find((x) => /^\d{2}$/.test(x)) ?? 0;
+    const late = [digits?.[2], ...after].some(
+      (x) => x === "pm" || (x && L.some((lang) => (lang.times[x] ?? 0) >= 720)),
+    );
+    if (late && hour < 12) hour += 12;
+    // "Et quart", "moins le quart", "half past", "quarter to".
+    const all = tokens.join(" ");
+    const part = /\b(quart|quarter)\b/.test(all)
+      ? 15
+      : /\b(demie?|half)\b/.test(all)
+        ? 30
+        : 0;
+    const before = /\bmoins\b|\bquarter to\b/.test(all) ? -part : part;
+    return (hour * 60 + Math.min(Number(minutes), 59) + before + 1440) % 1440;
+  }
+  return undefined;
+}
+
 function parseDuration(
   L: LangData[],
   tokens: string[],
@@ -560,6 +633,8 @@ function parseDuration(
     return undefined;
   };
   if (tokens.some((t) => L.some((lang) => lang.until.includes(t)))) {
+    const clock = clockTime(L, tokens);
+    if (clock !== undefined) return { until: clock };
     for (const t of tokens) {
       const minute = lookup((lang) => lang.times, t);
       if (minute !== undefined) return { until: minute };
@@ -576,6 +651,14 @@ function parseDuration(
   let lastUnit = 0;
   for (const t of tokens) {
     const glued = /^(\d+)h(\d+)?$/.exec(t) ?? /^(\d+)(min|mn|m)$/.exec(t);
+    // "Wait 14h" names an hour of the day; "wait 2h", a length of time.
+    if (
+      glued &&
+      t.includes("h") &&
+      Number(glued[1]) >= 10 &&
+      Number(glued[1]) < 24
+    )
+      return { until: Number(glued[1]) * 60 + Number(glued[2] ?? 0) };
     if (glued) {
       if (glued[2] && /^\d+$/.test(glued[2]))
         total += Number(glued[1]) * 60 + Number(glued[2]);
@@ -650,11 +733,26 @@ function farOrNot(
     : { kind: "notHere", dark: isDark(g, placeOf(g, g.st.player)) };
 }
 
+/** The exit from indoors to outdoors, or the other way round, or -1. */
+function threshold(g: Game, dir: "in" | "out"): number {
+  const place = comp(g, placeOf(g, g.st.player), "place");
+  if (!place || place.outdoor === (dir === "out")) return -1;
+  return place.exits.findIndex(
+    (exit) => comp(g, exit.to, "place")?.outdoor === (dir === "out"),
+  );
+}
+
 function parseGo(g: Game, w: Words, tokens: string[]): Parsed {
   const exits = comp(g, placeOf(g, g.st.player), "place")?.exits ?? [];
   const dir = findDir(w.L, tokens);
   if (dir) {
     const index = exits.findIndex((exit) => exit.dir === dir);
+    // "Outside", "inside": the first way that leads there.
+    if (index < 0 && (dir === "out" || dir === "in")) {
+      const way = threshold(g, dir);
+      if (way >= 0)
+        return { kind: "intent", intent: { verb: "go", exit: way } };
+    }
     return index < 0
       ? { kind: "noExit", dir }
       : { kind: "intent", intent: { verb: "go", dir, exit: index } };
@@ -697,6 +795,8 @@ function parseGo(g: Game, w: Words, tokens: string[]): Parsed {
   return { kind: "intent", intent: { verb: "go", exit: index } };
 }
 
+const FROM_HAND = new Set(["give", "sell", "barter", "show", "drop"]);
+
 /** Fills the object or indirect slot of an intent from words. */
 export function fillSlot(
   g: Game,
@@ -731,7 +831,32 @@ export function fillSlot(
     }
     return undefined;
   }
-  const found = resolve(g, w, tokens, candidates);
+  // Taking means something not yet in hand, when there is one like it.
+  const outside =
+    slot === "obj" && intent.verb === "take" && !intent.prep
+      ? resolve(
+          g,
+          w,
+          tokens,
+          candidates.filter((id) => !within(g, id, g.st.player)),
+        )
+      : undefined;
+  // Giving, selling or showing means something one has.
+  const inside =
+    slot === "obj" && FROM_HAND.has(intent.verb)
+      ? resolve(
+          g,
+          w,
+          tokens,
+          candidates.filter((id) => within(g, id, g.st.player)),
+        )
+      : undefined;
+  const found =
+    outside && "ok" in outside && comp(g, outside.ok[0], "count")
+      ? outside
+      : inside && ("ok" in inside || "many" in inside)
+        ? inside
+        : resolve(g, w, tokens, candidates);
   if ("ok" in found) {
     if (slot === "obj") {
       intent.obj = found.ok;
@@ -772,18 +897,54 @@ export function fillSlot(
 export function parse(g: Game, lang: Lang, text: string): Parsed {
   const L = langsFor(g, lang);
   const w: Words = { L, stop: new Set(L.flatMap((l) => l.stop)) };
+  const tokens = tokenize(L, text);
+  const early =
+    offerIn(g, w, tokens) ??
+    returning(g, w, tokens) ??
+    business(g, w, tokens, text.includes("?"));
+  if (early) return early;
+  const parsed = parseCommand(g, lang, text);
+  // "Take the money from the landlord": his, not mine.
+  if (
+    parsed.kind === "intent" &&
+    parsed.intent.verb === "take" &&
+    parsed.intent.obj?.length &&
+    parsed.intent.obj.every((id) => within(g, id, g.st.player)) &&
+    personIn(g, w, tokens).person
+  )
+    return parseSteal(g, w, findVerb(L, tokens)?.rest ?? tokens);
+  if (parsed.kind === "intent" && parsed.intent.verb === "bribe")
+    parsed.intent.price = priceIn(w, tokens).price;
+  if (parsed.kind === "intent") countIn(g, w, parsed.intent, tokens);
+  return orWare(g, w, tokens, parsed) ?? parsed;
+}
+
+function parseCommand(g: Game, lang: Lang, text: string): Parsed {
+  const L = langsFor(g, lang);
+  const w: Words = { L, stop: new Set(L.flatMap((l) => l.stop)) };
   if (text.trim() === "?") return { kind: "intent", intent: { verb: "help" } };
   const tokens = tokenize(L, text);
   if (tokens.length === 0) return { kind: "empty" };
-  if (tokens.length <= 2 && L.some((l) => l.yes.includes(tokens[0])))
-    return { kind: "yes" };
-  if (tokens.length <= 2 && L.some((l) => l.no.includes(tokens[0])))
+  const says = (list: (lang: LangData) => string[]) =>
+    tokens.length <= 2 &&
+    L.some((l) => list(l).includes(tokens[0]) || list(l).includes(tokens[1]));
+  if (says((l) => l.yes)) return { kind: "yes" };
+  if (says((l) => l.no) || L.some((l) => l.no.includes(tokens.join(" "))))
     return { kind: "no" };
 
   // A bare direction or exit number.
   if (tokens.length === 1 && /^\d+$/.test(tokens[0]))
     return parseGo(g, w, tokens);
-  if (tokens.length === 1 && findDir(L, tokens)) return parseGo(g, w, tokens);
+  // A direction, or one with a small word before it: "en bas", "to the south".
+  const heading = tokens.filter(
+    (t, i) =>
+      i === tokens.length - 1 ||
+      !(
+        w.stop.has(t) || L.some((l) => l.goFillers.includes(t) || inPreps(l, t))
+      ),
+  );
+  if (heading.length === 1 && findDir(L, heading))
+    return parseGo(g, w, heading);
 
   // "La manger", "le prendre": a French pronoun comes before its verb.
   if (
@@ -858,6 +1019,35 @@ export function parse(g: Game, lang: Lang, text: string): Parsed {
       return inner;
     }
   }
+  const has = (list: (lang: LangData) => string[], t: string) =>
+    L.some((l) => list(l).includes(t));
+  // "Swap the dagger for a soup" is no matter of hands.
+  if (verb === "swap" && rest.some((t) => has((l) => l.forWords, t)))
+    verb = "barter";
+  if (verb === "buy" || verb === "haggle" || verb === "wares")
+    return parseBuy(g, w, verb, rest);
+  if (verb === "barter") return parseBarter(g, w, rest);
+  if (verb === "pay") {
+    // "Pay three coins" gives them; "pay" settles what is owed.
+    if (priceIn(w, rest).price !== undefined) verb = "give";
+    else return parsePay(g, w, rest);
+  }
+  let price: number | undefined;
+  if (verb === "sell") ({ price, rest } = priceIn(w, rest));
+  // "Leave", "go in", said with nothing else or with the name of this place.
+  if (verb === "go") {
+    const here = namesOf(g, L, placeOf(g, g.st.player));
+    const vague = rest.every((t) => w.stop.has(t) || here.has(stem(t)));
+    for (const [dir, list] of [
+      ["out", (l: LangData) => l.leaveWords],
+      ["in", (l: LangData) => l.enterWords],
+    ] as const) {
+      const way = threshold(g, dir);
+      const said = tokens.some((t) => has(list, t));
+      if (said && way >= 0 && vague)
+        return { kind: "intent", intent: { verb: "go", exit: way } };
+    }
+  }
   // "Give the key": mine to give, or someone's to ask for.
   if (verb === "steal") return parseSteal(g, w, rest);
   if (verb === "give" || verb === "request") {
@@ -887,6 +1077,7 @@ export function parse(g: Game, lang: Lang, text: string): Parsed {
   const finalSpec = VERBS[verb] ?? {};
   const intent: Intent = { verb };
   if (aim) intent.aim = aim;
+  if (price !== undefined) intent.price = price;
   if (verb === "drink") {
     // "A sip", "everything": how much, not what.
     const lots = rest.some((t) =>
@@ -1151,6 +1342,9 @@ function parseSteal(g: Game, w: Words, rest: string[]): Parsed {
   };
 }
 
+const inPreps = (l: LangData, token: string) =>
+  Object.values(l.preps).some((list) => list.includes(token));
+
 /** Reading the answer to "Which one?" or "What do you want to take?". */
 export function answer(
   g: Game,
@@ -1181,6 +1375,8 @@ export function answer(
           (/^\d+$/.test(t) ? Number(t) : undefined),
       )
       .find((n) => n !== undefined);
+    // "Wait 1 hour" is a new command, not the first of the list.
+    if (ordinal !== undefined && startsWithVerb(L, tokens)) return undefined;
     if (pending.slot === "obj" && isAll(L, tokens)) {
       // "Both", "the two of them".
       intent.obj = [...pending.options];
@@ -1359,13 +1555,19 @@ export function splitCommands(g: Game, lang: Lang, text: string): string[] {
     .split(/[;.]+|\b(?:and then|then|et puis|puis|ensuite)\b/i)
     .map((s) => s.trim())
     .filter(Boolean);
+  // "Marrec, give me an ale": the name says who is spoken to.
+  const w: Words = { L, stop: new Set(L.flatMap((l) => l.stop)) };
+  const calls = (part: string) => {
+    const { person, rest } = personIn(g, w, tokenize(L, part));
+    return !!person && meaningOf(w, rest).length === 0;
+  };
   const out: string[] = [];
   for (const piece of pieces) {
     const parts = piece.split(/(,|\band\b|\bet\b)/i);
     let current = parts[0];
     for (let i = 1; i < parts.length; i += 2) {
       const next = parts[i + 1] ?? "";
-      if (startsWithVerb(L, tokenize(L, next))) {
+      if (startsWithVerb(L, tokenize(L, next)) && !calls(current)) {
         out.push(current.trim());
         current = next;
       } else current += parts[i] + next;
@@ -1471,13 +1673,17 @@ function specialWords(g: Game, w: Words, tokens: string[]): Parsed | undefined {
 }
 
 /** "What is a prowler?", "who wrote the letter?": a question. */
-function question(g: Game, w: Words, words: string[]): Parsed {
+function question(g: Game, w: Words, asked: string[]): Parsed {
   const L = w.L;
+  // "Lise, what do you know about the cellar?": the first word names her.
+  const named = personIn(g, w, asked.slice(0, 1)).person;
+  const awake = !!named && conscious(g, named);
+  const words = awake ? asked.slice(1) : asked;
   const glue = new Set(
     L.flatMap((l) => [...l.questions, ...l.stop, ...l.fillers, ...l.copulas]),
   );
   const content = words.filter((t) => !glue.has(t));
-  const person = awakePeople(g)[0];
+  const person = awake ? named : listener(g);
   // Someone who can answer: the question goes to them.
   if (person) {
     const topic = topicOf(w, content) ?? "unknown";
@@ -1498,15 +1704,25 @@ function question(g: Game, w: Words, words: string[]): Parsed {
 
 /** The conversation subject named by some words, if any. */
 function topicOf(w: Words, content: string[]): string | undefined {
+  const named: string[] = [];
   for (const lang of w.L) {
     for (const [topic, list] of Object.entries(lang.topics)) {
       const set = new Set(
         list.flatMap((word) => tokenize(w.L, word)).map(stem),
       );
-      if (content.some((t) => set.has(stem(t)))) return topic;
+      if (content.some((t) => set.has(stem(t)))) named.push(topic);
     }
   }
-  return undefined;
+  return named.find((topic) => !VAGUE.has(topic)) ?? named[0];
+}
+
+/** "What do you know about the cellar?" is about the cellar, not the "you". */
+const VAGUE = new Set(["stranger", "self", "help"]);
+
+/** Who hears a question: the one last spoken to, if still around. */
+function listener(g: Game): Id | undefined {
+  const awake = awakePeople(g);
+  return awake.find((id) => id === g.st.flags.lastPerson) ?? awake[0];
 }
 
 const awakePeople = (g: Game) =>
@@ -1553,7 +1769,7 @@ function fallback(g: Game, w: Words, tokens: string[]): Parsed {
       };
     }
     // Talking with someone, a bare subject is a question to them.
-    const person = awakePeople(g)[0];
+    const person = listener(g);
     if (person) {
       const topic = topicOf(w, content);
       if (topic)
@@ -1628,7 +1844,7 @@ function parsePeople(g: Game, w: Words, verb: string, rest: string[]): Parsed {
       const set = new Set(words.flatMap((word) => tokenize(L, word)).map(stem));
       stems.forEach((word, i) => {
         if (!set.has(word) || names.has(word)) return;
-        if (!intent.topic) intent.topic = topic;
+        if (!intent.topic || VAGUE.has(intent.topic)) intent.topic = topic;
         used.add(i);
       });
     }
@@ -1672,4 +1888,373 @@ function parsePeople(g: Game, w: Words, verb: string, rest: string[]): Parsed {
   )
     intent.topic = "unknown";
   return { kind: "intent", intent };
+}
+
+// ---------------------------------------------------------------------------
+// Coins and prices: "two coins", "for three", "swap this for that".
+
+/** A number written in digits or in letters. "A", "une" are articles. */
+function numberOf(
+  w: Words,
+  token: string | undefined,
+): { n: number; article: boolean } | undefined {
+  if (!token) return undefined;
+  if (/^\d{1,4}$/.test(token)) return { n: Number(token), article: false };
+  for (const lang of w.L)
+    if (lang.numbers[token] !== undefined)
+      return { n: lang.numbers[token], article: w.stop.has(token) };
+  return undefined;
+}
+
+const isCoinWord = (w: Words, token: string | undefined) =>
+  !!token &&
+  w.L.some((l) => l.coinWords.some((word) => stem(word) === stem(token)));
+const isFor = (w: Words, token: string | undefined) =>
+  !!token && w.L.some((l) => l.forWords.includes(token));
+
+/** Takes "for three coins" out of a sentence, and says how many. */
+function priceIn(
+  w: Words,
+  tokens: string[],
+): { price?: number; rest: string[] } {
+  for (let i = 0; i < tokens.length; i++) {
+    const number = numberOf(w, tokens[i]);
+    if (!number) continue;
+    let end = i + 1;
+    while (
+      isCoinWord(w, tokens[end]) ||
+      (end > i + 1 && w.stop.has(tokens[end]) && isCoinWord(w, tokens[end + 1]))
+    )
+      end++;
+    const start = isFor(w, tokens[i - 1]) ? i - 1 : i;
+    // "For two", but not "for two nights".
+    const next = tokens[end];
+    const alone =
+      !next || w.stop.has(next) || w.L.some((l) => inPreps(l, next));
+    const said = end > i + 1 || (start < i && !number.article && alone);
+    if (!said) continue;
+    return {
+      price: number.n,
+      rest: [...tokens.slice(0, start), ...tokens.slice(end)],
+    };
+  }
+  return { rest: tokens };
+}
+
+const peopleHere = (g: Game) =>
+  children(g, placeOf(g, g.st.player)).filter((id) => isPerson(g, id));
+
+/** Someone here named in the sentence, and the words left without them. */
+function personIn(
+  g: Game,
+  w: Words,
+  tokens: string[],
+): { person?: Id; rest: string[] } {
+  for (const id of peopleHere(g)) {
+    const names = namesOf(g, w.L, id);
+    if (tokens.some((t) => names.has(stem(t))))
+      return { person: id, rest: tokens.filter((t) => !names.has(stem(t))) };
+  }
+  return { rest: tokens };
+}
+
+/** What someone here sells that these words name. */
+function wareIn(g: Game, w: Words, tokens: string[]): string | undefined {
+  const words = tokens.filter((t) => !w.stop.has(t)).map(stem);
+  let best: { ware: string; hits: number } | undefined;
+  for (const id of peopleHere(g)) {
+    for (const { ware } of comp(g, id, "trade")?.offers ?? []) {
+      const names = [...wordsFor(w.L, ware)];
+      const hits = words.filter((word) =>
+        names.some(
+          (name) =>
+            name === word || (word.length >= 5 && distance(word, name) <= 1),
+        ),
+      ).length;
+      if (hits > (best?.hits ?? 0)) best = { ware, hits };
+    }
+  }
+  return best?.ware;
+}
+
+/** The words that carry meaning, for "is there anything left to say?". */
+const meaningOf = (w: Words, tokens: string[]) =>
+  tokens.filter(
+    (t) =>
+      !w.stop.has(t) &&
+      !isPronoun(w.L, t) &&
+      !w.L.some(
+        (l) =>
+          l.fillers.includes(t) ||
+          l.copulas.includes(t) ||
+          Object.values(l.preps).some((list) => list.includes(t)),
+      ),
+  );
+
+/** "Buy a soup from Marrec for two coins", "haggle over the bread". */
+function parseBuy(g: Game, w: Words, verb: string, tokens: string[]): Parsed {
+  const { price, rest } = priceIn(w, tokens);
+  const { person, rest: words } = personIn(g, w, rest);
+  const intent: Intent = { verb };
+  if (person) intent.ind = person;
+  const bare = numberOf(
+    w,
+    words.find((t) => numberOf(w, t)?.article === false),
+  );
+  const coins = price ?? (verb === "haggle" ? bare?.n : undefined);
+  if (coins !== undefined) intent.price = coins;
+  else if (verb === "buy" && bare) intent.quantity = bare.n;
+  const ware = wareIn(g, w, words);
+  // "A soup and an ale": the first now, the second in a moment.
+  const wares = new Set(
+    splitAnd(w.L, words).flatMap((part) => wareIn(g, w, part) ?? []),
+  );
+  if (wares.size > 1) intent.words = words.join(" ");
+  if (ware) intent.ware = ware;
+  else {
+    const left = meaningOf(w, words);
+    if (left.length > 0 && verb === "buy") intent.words = left.join(" ");
+  }
+  return { kind: "intent", intent };
+}
+
+/** "Swap the dagger for a soup". */
+function parseBarter(g: Game, w: Words, tokens: string[]): Parsed {
+  const { price, rest } = priceIn(w, tokens);
+  const cut = rest.findIndex((t) => isFor(w, t));
+  const intent: Intent = { verb: price === undefined ? "barter" : "sell" };
+  if (price !== undefined) intent.price = price;
+  const mine = cut < 0 ? rest : rest.slice(0, cut);
+  const { person, rest: theirs } = personIn(
+    g,
+    w,
+    cut < 0 ? [] : rest.slice(cut + 1),
+  );
+  const { obj, ind } = splitPrep(w.L, mine);
+  const seller = person ?? personIn(g, w, ind).person;
+  if (seller) intent.ind = seller;
+  const ware = wareIn(g, w, theirs);
+  if (ware) intent.ware = ware;
+  else if (meaningOf(w, theirs).length > 0)
+    intent.words = meaningOf(w, theirs).join(" ");
+  const failed = fillSlot(g, w, intent, "obj", obj);
+  return failed ?? { kind: "intent", intent };
+}
+
+/** "Pay", "pay Marrec", "pay for the soup". */
+function parsePay(g: Game, w: Words, tokens: string[]): Parsed {
+  const { person, rest } = personIn(g, w, tokens);
+  const owed =
+    Object.values(g.st.enc).some((enc) => enc.question) ||
+    (g.st.crimes ?? []).some((c) => c.type === "theft" && !c.known);
+  const ware = owed ? undefined : wareIn(g, w, rest);
+  const intent: Intent = ware ? { verb: "buy", ware } : { verb: "pay" };
+  if (person) intent.ind = person;
+  return { kind: "intent", intent };
+}
+
+/** "Put it back", "return the bread": while someone here waits for it. */
+function returning(g: Game, w: Words, tokens: string[]): Parsed | undefined {
+  if (!tokens.some((t) => w.L.some((l) => l.returnWords.includes(t))))
+    return undefined;
+  if (
+    findVerb(w.L, tokens)?.verb === "go" ||
+    personIn(g, w, tokens).rest.length < 1
+  )
+    return undefined;
+  const back: Parsed = { kind: "intent", intent: { verb: "giveBack" } };
+  if (peopleHere(g).some((id) => g.st.enc[id]?.question === "return"))
+    return tokens.length === 1 && w.L.some((l) => l.back[0] === tokens[0])
+      ? undefined
+      : back;
+  if (tokens.length < 2) return undefined;
+  // Later on, only when the words are about the stolen thing or a rented key.
+  const names = (id: Id) =>
+    tokens.some((t) => namesOf(g, w.L, id).has(stem(t)) || isPronoun(w.L, t));
+  const theirs = subtree(g, g.st.player).filter(
+    (id) => comp(g, id, "owned") || comp(g, id, "rent")?.until,
+  );
+  return theirs.some(names) ? back : undefined;
+}
+
+/**
+ * Sentences about money and wares that a verb alone does not tell: "how much
+ * is the soup?", "three coins for the room", "I would like an ale".
+ */
+function business(
+  g: Game,
+  w: Words,
+  tokens: string[],
+  asking: boolean,
+): Parsed | undefined {
+  const any = (list: (lang: LangData) => string[], t: string) =>
+    w.L.some((l) => list(l).includes(t));
+  const intentOf = (intent: Intent): Parsed => ({ kind: "intent", intent });
+  const mine = subtree(g, g.st.player).filter((id) => !has(g, id, "part"));
+  const verb = findVerb(w.L, tokens)?.verb;
+  const price =
+    verb !== "haggle" && tokens.some((t) => any((l) => l.priceWords, t));
+  const trading = peopleHere(g).some((id) => has(g, id, "trade"));
+  if (price) {
+    const heap = mine.find((id) => has(g, id, "money"));
+    const about = tokens.filter((t) => !any((l) => l.priceWords, t));
+    if (heap && about.some((t) => isCoinWord(w, t)))
+      return intentOf({ verb: "examine", obj: [heap] });
+    if (!trading) return undefined;
+    const item = mine.find(
+      (id) =>
+        comp(g, id, "value") &&
+        about.some((t) => !w.stop.has(t) && namesOf(g, w.L, id).has(stem(t))),
+    );
+    if (item) return intentOf({ verb: "sell", obj: [item] });
+    const ware = wareIn(g, w, about);
+    return ware ? intentOf({ verb: "wares", ware }) : undefined;
+  }
+  if (!trading) return undefined;
+  const said = priceIn(w, tokens);
+  const { person, rest } = personIn(g, w, said.rest);
+  const ware = wareIn(g, w, rest);
+  if (!ware) return undefined;
+  // "Two coins for the bread", "I'll give you two coins for it".
+  if (
+    said.price !== undefined &&
+    (tokens.some((t) => isFor(w, t)) || any((l) => l.wantWords, tokens[0])) &&
+    (!verb || ["give", "haggle", "request", "pay"].includes(verb))
+  )
+    return intentOf({ verb: "haggle", ware, price: said.price, ind: person });
+  const want = tokens.findIndex((t) => any((l) => l.wantWords, t));
+  if (want >= 0 && want <= 3) {
+    const wish = tokens.slice(want + 1);
+    const then = startsWithVerb(w.L, wish) ? findVerb(w.L, wish)?.verb : "buy";
+    if (then === "buy" || then === "take") return parseBuy(g, w, "buy", wish);
+  }
+  // "Marrec, an ale!"
+  if (
+    !verb &&
+    !asking &&
+    person &&
+    has(g, person, "trade") &&
+    meaningOf(w, rest).length <= 2
+  )
+    return parseBuy(g, w, "buy", tokens);
+  return undefined;
+}
+
+/** A bare amount while a price is being discussed: "two", "3 coins". */
+function offerIn(g: Game, w: Words, tokens: string[]): Parsed | undefined {
+  const pressed = (id: Id) =>
+    ["fine", "return"].includes(g.st.enc[id]?.question ?? "");
+  const seller =
+    peopleHere(g).find((id) => g.st.enc[id]?.deal) ??
+    peopleHere(g).find(pressed);
+  if (!seller || tokens.length === 0) return undefined;
+  const offering = new Set(
+    w.L.flatMap((l) => [
+      ...(l.verbs.give ?? []),
+      ...(l.verbs.pay ?? []),
+      ...(l.verbs.haggle ?? []),
+      ...l.selfWords,
+    ]).flatMap((phrase) => tokenize(w.L, phrase)),
+  );
+  const words = tokens.filter(
+    (t) =>
+      !offering.has(t) &&
+      !["i", "je", "te", "you"].includes(t) &&
+      !w.L.some((l) => l.fillers.includes(t)),
+  );
+  const numbers = words
+    .map((t) => numberOf(w, t))
+    .filter((n) => n !== undefined);
+  const rest = words.filter(
+    (t) => !numberOf(w, t) && !isCoinWord(w, t) && !w.stop.has(t),
+  );
+  const coins = words.some((t) => isCoinWord(w, t));
+  if (numbers.length !== 1 || rest.length > 0) return undefined;
+  if (numbers[0].article && !coins) return undefined;
+  return {
+    kind: "intent",
+    intent: {
+      verb: pressed(seller) ? "bribe" : "haggle",
+      ...(pressed(seller) ? { obj: [seller] } : { ind: seller }),
+      price: numbers[0].n,
+    },
+  };
+}
+
+const COUNTED = new Set([
+  "take",
+  "drop",
+  "put",
+  "give",
+  "throw",
+  "steal",
+  "show",
+]);
+
+/** "Two coins", "a coin": how many of a heap the sentence is about. */
+function countIn(g: Game, w: Words, intent: Intent, tokens: string[]) {
+  const heap = intent.obj?.[0];
+  if (!heap || intent.obj!.length > 1 || !COUNTED.has(intent.verb)) return;
+  const count = comp(g, heap, "count");
+  if (!count || intent.quantity) return;
+  const at = tokens.findIndex(
+    (t, i) => numberOf(w, t) && isCoinWord(w, tokens[i + 1]),
+  );
+  if (at >= 0) {
+    intent.quantity = numberOf(w, tokens[at])!.n;
+    return;
+  }
+  const single = new Set(
+    w.L.flatMap((l) => l.names[count.one]?.one ?? []).flatMap((word) =>
+      tokenize(w.L, word),
+    ),
+  );
+  if (tokens.some((t) => single.has(t))) intent.quantity = 1;
+  // "All my coins", wherever they are.
+  else if (
+    intent.verb !== "take" &&
+    isAll(w.L, tokens) &&
+    within(g, heap, g.st.player)
+  )
+    intent.quantity = Infinity;
+}
+
+/** Verbs that, said of something only a merchant has, mean buying it. */
+const WANTING = new Set(["take", "eat", "drink", "use", "request", "examine"]);
+
+/**
+ * "Take a soup", "drink an ale", "soup": when nothing here is called that
+ * but someone sells it, that is an order.
+ */
+function orWare(
+  g: Game,
+  w: Words,
+  tokens: string[],
+  parsed: Parsed,
+): Parsed | undefined {
+  const lost =
+    ["notHere", "unknownWord", "unknownVerb", "far", "noExit"].includes(
+      parsed.kind,
+    ) ||
+    (parsed.kind === "intent" &&
+      ((parsed.intent.verb === "request" && !parsed.intent.obj?.length) ||
+        (parsed.intent.verb === "drink" && !parsed.intent.obj?.length) ||
+        (["take", "request"].includes(parsed.intent.verb) &&
+          parsed.intent.obj?.every((id) => has(g, id, "place"))) ||
+        parsed.intent.topic === "unknown"));
+  if (!lost || !peopleHere(g).some((id) => has(g, id, "trade")))
+    return undefined;
+  const found = findVerb(w.L, tokens);
+  const words = found ? found.rest : tokens;
+  const ware = wareIn(g, w, words);
+  if (!ware) return undefined;
+  if (found && !WANTING.has(found.verb))
+    return ["ask", "talk", "sell", "go"].includes(found.verb)
+      ? { kind: "intent", intent: { verb: "wares" } }
+      : undefined;
+  if (found?.verb === "examine")
+    return { kind: "intent", intent: { verb: "wares" } };
+  // A whole sentence that happens to mention bread is not an order.
+  if (!found && meaningOf(w, words).length > 3) return undefined;
+  return parseBuy(g, w, "buy", words);
 }

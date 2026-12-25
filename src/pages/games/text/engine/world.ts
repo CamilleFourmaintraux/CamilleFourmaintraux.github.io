@@ -30,6 +30,10 @@ export interface Content {
   entities: { id: Id; tpl: string; loc: Id | null; c?: Components }[];
   /** Events planned from the start: arrivals, departures. */
   schedule?: { at: number; type: string; target?: Id; to?: Id }[];
+  /** The people who hear about crimes and act on them. */
+  watch?: Id[];
+  /** Who works for whom, by employer. */
+  staff?: Record<Id, Id[]>;
   langs: Record<Lang, LangData>;
   /**
    * What the character may think of next ("think"), first true one wins.
@@ -207,6 +211,11 @@ export function placeOf(g: Game, id: Id): Id {
 }
 
 export function nameKey(g: Game, id: Id): string {
+  const count = comp(g, id, "count");
+  if (count) return count.n > 1 ? count.many : count.one;
+  const drink = comp(g, id, "drinkable");
+  if (drink?.vessel && drink.litres !== undefined && drink.litres <= 0)
+    return drink.vessel;
   return comp(g, id, "name")?.key ?? g.st.ent[id].tpl;
 }
 
@@ -221,6 +230,9 @@ export function nameState(g: Game, id: Id): string | undefined {
   const cloth = comp(g, id, "cloth");
   const whole = g.content.templates[g.st.ent[id]?.tpl ?? ""]?.c.cloth?.strips;
   if (cloth && whole !== undefined && cloth.strips < whole) return "torn";
+  // A mug that held something and holds nothing any more.
+  const drink = comp(g, id, "drinkable");
+  if (drink?.litres !== undefined && drink.litres <= 0) return "empty";
   const burn = comp(g, id, "burn");
   if (burn && burn.rate > 0) {
     if (burn.lit) return "lit";
@@ -241,6 +253,8 @@ export function ref(g: Game, id: Id): NameRef {
 export function bare(g: Game, id: Id): NameRef {
   const out: NameRef = { n: nameKey(g, id) };
   if (id !== g.st.player && within(g, id, g.st.player)) out.o = true;
+  const count = comp(g, id, "count")?.n ?? 1;
+  if (count > 1) out.q = count;
   return out;
 }
 
@@ -310,9 +324,42 @@ export function worn(g: Game, actor: Id): Id[] {
   return children(g, actor).filter((id) => has(g, id, "wearable"));
 }
 
+/** How many things a heap holds, 1 for anything else. */
+export const countOf = (g: Game, id: Id) => comp(g, id, "count")?.n ?? 1;
+
+/** Takes `n` out of a heap, as a new heap in the same place. */
+export function splitHeap(g: Game, id: Id, n: number): Id {
+  const count = comp(g, id, "count")!;
+  const part = spawn(g, g.st.ent[id].tpl, g.st.ent[id].loc!);
+  // What sets the heap apart (an owner) goes with each part of it.
+  const owned = g.st.ent[id].c.owned;
+  if (owned) setComp(g, part, "owned", { ...owned });
+  setComp(g, part, "count", { ...count, n });
+  setComp(g, id, "count", { ...count, n: count.n - n });
+  return part;
+}
+
+/** Joins a heap to an identical one lying in the same place, if any. */
+export function mergeHeap(g: Game, id: Id): Id {
+  const count = comp(g, id, "count");
+  const e = g.st.ent[id];
+  if (!count || !e.loc) return id;
+  const twin = children(g, e.loc).find(
+    (other) =>
+      other !== id &&
+      comp(g, other, "count")?.many === count.many &&
+      comp(g, other, "owned")?.by === comp(g, id, "owned")?.by,
+  );
+  if (!twin) return id;
+  setComp(g, twin, "count", { ...count, n: count.n + countOf(g, twin) });
+  destroy(g, id);
+  g.st.it = g.st.it.map((it) => (it === id ? twin : it));
+  return twin;
+}
+
 /** Total weight of an entity and of everything inside it. */
 export function weightOf(g: Game, id: Id): number {
-  let total = comp(g, id, "physical")?.weight ?? 0;
+  let total = (comp(g, id, "physical")?.weight ?? 0) * countOf(g, id);
   for (const child of children(g, id)) total += weightOf(g, child);
   return total;
 }
@@ -320,7 +367,8 @@ export function weightOf(g: Game, id: Id): number {
 /** Volume taken inside a container by what it holds. */
 export function volumeUsed(g: Game, id: Id): number {
   return children(g, id).reduce(
-    (sum, child) => sum + (comp(g, child, "physical")?.volume ?? 0),
+    (sum, child) =>
+      sum + (comp(g, child, "physical")?.volume ?? 0) * countOf(g, child),
     0,
   );
 }

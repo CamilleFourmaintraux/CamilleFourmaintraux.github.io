@@ -49,6 +49,9 @@ export interface Place {
   ground?: "bed" | "floor" | "planks" | "cobbles" | "dirt";
   /** A town street: thieves about at night. */
   town?: boolean;
+  /** A private place: whose it is, and the flag that lets the player in. */
+  owner?: Id;
+  pass?: string;
 }
 
 export interface Actor {
@@ -167,6 +170,10 @@ export interface Mind {
   satisfied?: boolean;
   /** Topics this person can talk about, by topic id. */
   topics?: Record<string, Topic>;
+  /** Whom they work for, and whose goods they watch over. */
+  boss?: Id;
+  /** Things that mean something to them when shown or given, by template. */
+  accepts?: Record<string, { say: string; flag: string }>;
 }
 
 export interface Topic {
@@ -174,6 +181,8 @@ export interface Topic {
   say: string;
   /** Lowest attitude needed, unless surrendered. */
   min?: number;
+  /** What they say instead once a story flag is set. */
+  after?: { flag: string; say: string };
   /** Hands an item over after answering. */
   give?: Id;
   /** Only once the person gave up. */
@@ -217,6 +226,10 @@ export interface Door {
   locked: boolean;
   /** Entity id of the key that opens it. */
   key?: Id;
+  /** The place it opens from without a key: its bolt is on that side. */
+  bolt?: Id;
+  /** Unlocked between these two minutes of the day, locked otherwise. */
+  hours?: { open: number; close: number; /** Who turns the key. */ by?: Id };
 }
 
 export interface Edible {
@@ -234,6 +247,75 @@ export interface Edible {
 export interface Drinkable {
   /** Litres left; absent for a fountain that never runs dry. */
   litres?: number;
+  /** Name key of the vessel once empty ("mug of ale" -> "mug"). */
+  vessel?: string;
+}
+
+/** Where someone is through the day: each step lasts until the next one. */
+export interface Routine {
+  steps: {
+    /** Minute of the day the step starts at. */
+    from: number;
+    to: Id;
+    /** Weekdays it applies to, every day when absent. */
+    days?: number[];
+  }[];
+}
+
+/** Something a merchant sells. */
+export interface Offer {
+  /** Name key of what is sold; also the template, unless `item` is set. */
+  ware: string;
+  /** Usual price, in coins. */
+  price: number;
+  /** One particular thing, sold once: the key of a room. */
+  item?: Id;
+  /** Lent rather than sold: taken back once the night is over. */
+  rent?: boolean;
+}
+
+export interface Trade {
+  offers: Offer[];
+  /** The place where this person does business. */
+  at: Id;
+  /** Where the things they buy end up. */
+  stash?: Id;
+}
+
+/** What a bargain is about. A single shape for buying, selling, bartering. */
+export interface Deal {
+  /** What the player gives, besides coins. */
+  item?: Id;
+  /** What the player gets. */
+  ware?: string;
+  /** Coins the player pays; negative when the player is paid. */
+  price: number;
+  /** The lowest price the merchant would ever accept. Never shown. */
+  limit: number;
+  /** Something already eaten or drunk: paying settles this crime. */
+  crime?: number;
+}
+
+export type CrimeType = "theft" | "trespass" | "assault" | "murder";
+
+/** Something the player did that someone could report. */
+export interface Crime {
+  id: number;
+  type: CrimeType;
+  at: number;
+  place: Id;
+  /** Coins of the fine. */
+  fine: number;
+  victim?: Id;
+  item?: Id;
+  /** Where the stolen thing was. */
+  from?: Id;
+  /** Who saw it and may still talk. */
+  witnesses: Id[];
+  /** The watch has heard about it. */
+  known?: true;
+  /** Someone is on the way to tell the watch. */
+  told?: true;
 }
 
 /** All components an entity may have. Templates and instances share it. */
@@ -275,6 +357,21 @@ export interface Components {
   cloth?: { strips: number; makes?: string };
   /** Money: what a robber is after. */
   money?: { yes: true };
+  /** A heap of identical things, which splits and merges. */
+  count?: {
+    n: number;
+    /** Name keys of a single one, and of two or more. */
+    one: string;
+    many: string;
+  };
+  /** What it is worth new, in coins. */
+  value?: { n: number };
+  /** Belongs to someone: taking it is stealing. */
+  owned?: { by: Id };
+  routine?: Routine;
+  trade?: Trade;
+  /** A key lent for a night, and the door it opens. */
+  rent?: { until: number; from: Id; door?: Id };
   /** Moved at least once: its first description no longer applies. */
   moved?: { yes: true };
   /** Holds a stock of small things taken one by one, like nails. */
@@ -305,6 +402,8 @@ export interface NameRef {
   s?: string;
   /** Carried by the player: "your torch" rather than "the torch". */
   o?: true;
+  /** How many, for a heap of two or more. */
+  q?: number;
 }
 
 export type Param = string | number | NameRef | NameRef[] | Msg | Msg[];
@@ -337,11 +436,13 @@ export interface Scheduled {
 
 /** A meeting between the player and someone. */
 export interface Encounter {
-  mode: "talk" | "fight";
+  mode: "talk" | "fight" | "trade";
   /** An open question the player can answer yes or no to. */
   question?: string;
   /** Turns left before someone runs out of patience. */
   patience?: number;
+  /** The bargain on the table. */
+  deal?: Deal;
   /** Opened this turn: no reaction until the player had a chance to act. */
   fresh?: boolean;
 }
@@ -369,8 +470,14 @@ export interface Intent {
   stock?: boolean;
   /** Words of something asked for that no one here has. */
   words?: string;
-  /** "Steal" said of something nobody owns: taking, with a word on it. */
+  /** "Steal" said of something lying about: taking it, on the sly. */
   stealing?: boolean;
+  /** How many of a heap: "two coins". */
+  quantity?: number;
+  /** What to buy, by name key. */
+  ware?: string;
+  /** Coins offered. */
+  price?: number;
 }
 
 export type Pending =
@@ -414,4 +521,6 @@ export interface State {
   enc: Record<Id, Encounter>;
   /** The player defends this round. */
   defending?: boolean;
+  /** What the player did and may have to answer for. */
+  crimes?: Crime[];
 }

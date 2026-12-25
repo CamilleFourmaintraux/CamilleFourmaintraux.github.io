@@ -173,7 +173,12 @@ export function strike(
   const a = ref(g, attacker);
   const d = ref(g, target);
   const how: Msg = { k: `how.${weapon.type}` };
-  emit(ctx, { type: "attacked", actor: attacker, target });
+  emit(ctx, {
+    type: "attacked",
+    actor: attacker,
+    target,
+    fighting: !!comp(g, target, "mind")?.hostile,
+  });
   exert(g, attacker, 0.04);
 
   // 1. Reach.
@@ -275,6 +280,8 @@ export function strike(
   }
   if ((after === "dead" || after === "down") && after !== before) {
     noteVital(g, target, after);
+    if (after === "dead")
+      emit(ctx, { type: "killed", actor: attacker, target });
     if (them) {
       if (after === "dead") {
         g.st.flags.dead = true;

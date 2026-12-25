@@ -19,18 +19,25 @@ import {
   type Parsed,
 } from "./parser";
 import { startSystems } from "./systems";
+import "./town";
+import { coinsOf, gather } from "./money";
 import { VERB_RUNNERS, describePlace, misfit, stores } from "./verbs";
 import {
   comp,
+  countOf,
   destroy,
+  mergeHeap,
   newState,
   ref,
   refs,
   setComp,
   spawn,
+  splitHeap,
   vital,
   type Content,
   type Game,
+  has,
+  within,
 } from "./world";
 import type { Id, Intent, Lang, Turn } from "./types";
 
@@ -46,6 +53,7 @@ const FREE = new Set([
   "help",
   "time",
   "status",
+  "wares",
 ]);
 
 export function newGame(content: Content, seed: number): Game {
@@ -89,8 +97,31 @@ function run(ctx: Ctx, intent: Intent, raw: string, confirmed: boolean) {
     picked = { one: spawn(g, stock.tpl, source), source };
     intent = { ...intent, obj: [picked.one] };
   }
+  // "Give two coins": they come out of the heap, and go back to it if the
+  // verb left them where they were.
+  let part: { id: Id; loc: Id | null } | undefined;
+  const heap = intent.obj?.[0];
+  if (heap && intent.quantity === 0) return say(ctx, "count.zero");
+  if (heap && intent.quantity && comp(g, heap, "count")) {
+    // More than this heap holds: the other coins on the player join in.
+    const own = within(g, heap, g.st.player) && has(g, heap, "money");
+    if (own && intent.quantity > countOf(g, heap)) {
+      const all = Math.min(intent.quantity, coinsOf(g, g.st.player));
+      if (all < intent.quantity) say(ctx, "count.fewer");
+      const id = gather(g, g.st.player, all);
+      if (id) {
+        part = { id, loc: g.st.ent[id].loc };
+        intent = { ...intent, obj: [id] };
+      }
+    } else if (intent.quantity < countOf(g, heap)) {
+      const id = splitHeap(g, heap, intent.quantity);
+      part = { id, loc: g.st.ent[id].loc };
+      intent = { ...intent, obj: [id] };
+    } else if (intent.quantity > countOf(g, heap)) say(ctx, "count.fewer");
+  }
   if (intent.obj && intent.obj.length > 0) g.st.it = [...intent.obj];
   verb.run(ctx, intent);
+  if (part && g.st.ent[part.id]?.loc === part.loc) mergeHeap(g, part.id);
   if (picked) {
     const stock = comp(g, picked.source, "stock")!;
     if (g.st.ent[picked.one]?.loc === picked.source) destroy(g, picked.one);
@@ -174,6 +205,9 @@ function handle(ctx: Ctx, parsed: Parsed, raw: string) {
     case "impossible":
       return say(ctx, "impossible");
     case "mood":
+      // "All right" to someone waiting for an answer is a yes.
+      if (parsed.mood === "ok" && answerPerson(ctx, true))
+        return afterAction(ctx);
       return mood(ctx, parsed.mood);
     case "notHere":
       return say(ctx, parsed.dark ? "parse.notHereDark" : "parse.notHere");
@@ -187,7 +221,12 @@ function handle(ctx: Ctx, parsed: Parsed, raw: string) {
       );
     case "what":
       g.st.pending = { kind: "what", intent: parsed.intent, slot: parsed.slot };
-      return say(ctx, `ask.${parsed.intent.verb}`);
+      return say(
+        ctx,
+        g.content.langs.fr.messages[`ask.${parsed.intent.verb}`]
+          ? `ask.${parsed.intent.verb}`
+          : "ask.with",
+      );
     case "giveOrGet":
       g.st.pending = { kind: "giveOrGet" };
       return say(ctx, "give.which");

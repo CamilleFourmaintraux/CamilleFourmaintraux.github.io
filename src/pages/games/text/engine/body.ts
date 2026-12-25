@@ -231,6 +231,10 @@ onScheduled("body.check", (ctx) => {
       noteVital(g, id, now);
       announce(ctx, id, was, now);
     }
+    // Bled to death, later than the blow that did it. Only the player hurts
+    // people so far.
+    if (now === "dead" && id !== g.st.player && has(g, id, "mind"))
+      emit(ctx, { type: "killed", actor: g.st.player, target: id });
     if (needsWatching(body, g.st.clock)) {
       again = true;
       still.push(id);

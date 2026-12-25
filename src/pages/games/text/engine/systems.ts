@@ -5,6 +5,7 @@
 import { emit, on, onScheduled, say, schedule, type Ctx } from "./core";
 import { worldRandom } from "./rng";
 import { startNeeds } from "./needs";
+import { startRoutines } from "./routine";
 import { DAY, PERIODS, minuteOfDay, period, day } from "./time";
 import {
   bare,
@@ -193,6 +194,7 @@ export function startSystems(g: Game) {
   schedule(g, { at: nextPeriodStart(g.st.clock), type: "period" });
   for (const event of g.content.schedule ?? []) schedule(g, event);
   startNeeds(g);
+  startRoutines(g);
 }
 
 on("moved", (ctx, event) => {

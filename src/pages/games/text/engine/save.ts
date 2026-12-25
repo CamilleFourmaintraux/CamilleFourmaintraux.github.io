@@ -11,6 +11,7 @@ import {
 } from "./world";
 import { schedule } from "./core";
 import { startNeeds } from "./needs";
+import { startRoutines } from "./routine";
 import type { Entity, Id, State } from "./types";
 
 export interface SaveData {
@@ -107,5 +108,6 @@ export function deserialize(content: Content, text: string): Game {
   }
   // Systems added since the save was made start running now.
   startNeeds(g);
+  startRoutines(g);
   return g;
 }

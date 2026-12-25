@@ -3,10 +3,14 @@
 // so the social verbs (threaten, persuade, lie, beg, insult, give) work in
 // all of them and can turn one into another.
 
+import { answerReturn, pressCharges, waitReturn, walkOut } from "./crime";
+import { amount, coinsOf, gather } from "./money";
+import { answerDeal, haggle, offerPrice, showWares } from "./trade";
 import { announce, lastVital, noteVital, worstWound } from "./body";
 import { legsLeft } from "./health";
 import { has as hasText } from "./lang";
 import { setNeeds } from "./needs";
+import { busy, comeBackLater } from "./routine";
 import { isDark, playerAsleep } from "./systems";
 import { advance, emit, on, onScheduled, say, type Ctx } from "./core";
 import { escapes, outruns, rating, strike, wielded } from "./combat";
@@ -19,6 +23,7 @@ import {
   destroy,
   freeHands,
   has,
+  mergeHeap,
   move,
   patch,
   peopleIn,
@@ -34,7 +39,7 @@ import {
 import type { Id, Intent, Mind, Msg } from "./types";
 
 export const mindOf = (g: Game, id: Id) => comp(g, id, "mind");
-const setMind = (g: Game, id: Id, values: Partial<Mind>) =>
+export const setMind = (g: Game, id: Id, values: Partial<Mind>) =>
   patch(g, id, "mind", values);
 const d10 = (g: Game) => 1 + runInt(g.st, 10);
 const has_ = (mind: Mind | undefined, trait: string) =>
@@ -57,6 +62,9 @@ export function defaultPerson(g: Game): Id | undefined {
   const engaged = awake.find((id) => g.st.enc[id]);
   if (engaged) return engaged;
   if (awake.length === 1) return awake[0];
+  // The one the player was just talking to.
+  const last = g.st.flags.lastPerson as Id | undefined;
+  if (last && awake.includes(last)) return last;
   const people = peopleIn(g, here(g));
   return people.length === 1 ? people[0] : undefined;
 }
@@ -87,7 +95,7 @@ function pocket(g: Game, person: Id, items: Id[]) {
 }
 
 /** Something handed to the player: a free hand, a pocket, or the ground. */
-function handToPlayer(ctx: Ctx, item: Id) {
+export function handToPlayer(ctx: Ctx, item: Id) {
   const g = ctx.g;
   const player = g.st.player;
   const hand = freeHands(g, player)[0];
@@ -100,7 +108,8 @@ function handToPlayer(ctx: Ctx, item: Id) {
 function inSight(g: Game, person: Id, item: Id): boolean {
   const loc = g.st.ent[item].loc!;
   return (
-    loc === person || (has(g, loc, "part") && g.st.ent[loc].loc === person)
+    (loc === person && has(g, item, "wearable")) ||
+    (has(g, loc, "part") && g.st.ent[loc].loc === person)
   );
 }
 
@@ -163,13 +172,31 @@ export function stealFrom(ctx: Ctx, person: Id | undefined, item?: Id) {
       x: ref(g, person),
     });
   const helpless = v === "down" || v === "dead";
+  const from = g.st.ent[target].loc;
+  const lifted = (sly: boolean) => {
+    handToPlayer(ctx, target);
+    emit(ctx, {
+      type: "pickpocketed",
+      target: person,
+      item: target,
+      from,
+      sly,
+    });
+  };
   if (helpless) {
     say(ctx, "steal.easy", { x: ref(g, person), y: ref(g, target) });
-    return handToPlayer(ctx, target);
+    return lifted(false);
   }
   if (mind?.surrendered) {
     say(ctx, "steal.surrendered", { x: ref(g, person), y: ref(g, target) });
-    return handToPlayer(ctx, target);
+    handToPlayer(ctx, target);
+    return emit(ctx, {
+      type: "pickpocketed",
+      target: person,
+      item: target,
+      from,
+      how: "robbery",
+    });
   }
   if (inSight(g, person, target))
     return say(ctx, "steal.inHand", { x: ref(g, person), y: ref(g, target) });
@@ -177,12 +204,13 @@ export function stealFrom(ctx: Ctx, person: Id | undefined, item?: Id) {
   const chance = fighting ? 0 : 0.35 + (isDark(g, here(g)) ? 0.2 : 0);
   if (runRandom(g.st) < chance) {
     say(ctx, "steal.done", { x: ref(g, person), y: ref(g, target) });
-    return handToPlayer(ctx, target);
+    return lifted(true);
   }
   say(ctx, "steal.caught", { x: ref(g, person) });
   if (!mind) return;
+  emit(ctx, { type: "caughtStealing", target: person });
   setMind(g, person, { attitude: mind.attitude - 30, hostile: true });
-  if (mind.role === "robber") startFight(ctx, person);
+  if (mind.role !== "civilian") startFight(ctx, person);
 }
 
 /**
@@ -230,9 +258,11 @@ function leave(ctx: Ctx, person: Id, key: string) {
   const exit = exits[runInt(g.st, exits.length)];
   say(ctx, key, { x: bare(g, person), dir: { k: `dirTo.${exit.dir}` } });
   move(g, person, exit.to);
+  comeBackLater(g, person);
 }
 
-function startFight(ctx: Ctx, person: Id) {
+export function startFight(ctx: Ctx, person: Id) {
+  pressCharges(ctx, person);
   setMind(ctx.g, person, { hostile: true, surrendered: false });
   ctx.g.st.enc[person] = { mode: "fight" };
 }
@@ -250,7 +280,7 @@ function surrender(ctx: Ctx, person: Id) {
   if (item) move(g, item, placeOf(g, person));
 }
 
-function flee(ctx: Ctx, person: Id) {
+export function flee(ctx: Ctx, person: Id) {
   setMind(ctx.g, person, { fled: true, hostile: false });
   leave(ctx, person, "npc.flees");
 }
@@ -258,7 +288,7 @@ function flee(ctx: Ctx, person: Id) {
 // ---------------------------------------------------------------------------
 // Roles: how each kind of person behaves.
 
-interface Role {
+export interface Role {
   /** When the player and this person meet: the player came in, or the
    *  person arrived. */
   meet?: (ctx: Ctx, person: Id, how?: "arrive") => void;
@@ -266,10 +296,30 @@ interface Role {
   act?: (ctx: Ctx, person: Id) => void;
   /** Answer to yes or no, when this person asked something. */
   answer?: (ctx: Ctx, person: Id, yes: boolean) => void;
+  /** The player passed out in front of them. True when they dealt with it. */
+  fallen?: (ctx: Ctx, person: Id) => boolean;
+  /** Their day takes them elsewhere: what they do before they go. */
+  leaving?: (ctx: Ctx, person: Id) => void;
+  /** Handed something that means business to them. True when they took it. */
+  receive?: (ctx: Ctx, person: Id, item: Id) => boolean;
+  /** The player stops fighting them. True when that settles the matter. */
+  yield?: (ctx: Ctx, person: Id) => boolean;
+  /** Coins that would settle what they ask for now. */
+  price?: (g: Game) => number | undefined;
+}
+
+/** Wakes a sleeper up because of someone, once per turn. */
+export function rouse(ctx: Ctx): boolean {
+  const g = ctx.g;
+  if (!playerAsleep(g)) return false;
+  setNeeds(g, g.st.player, { mode: "awake" });
+  say(ctx, "sleep.wake.event");
+  ctx.wokeUp = true;
+  return true;
 }
 
 /** Fight, or give up when hurt and frightened enough. */
-function fightOrFold(ctx: Ctx, person: Id, aims: string[]) {
+export function fightOrFold(ctx: Ctx, person: Id, aims: string[]) {
   const g = ctx.g;
   const mind = mindOf(g, person)!;
   const shaken =
@@ -302,7 +352,8 @@ function rob(ctx: Ctx, person: Id, items: Id[]) {
   delete g.st.enc[person];
 }
 
-const ROLES: Record<string, Role> = {
+/** `town.ts` adds the roles of people who live by the rules. */
+export const ROLES: Record<string, Role> = {
   robber: {
     meet(ctx, person, how) {
       const g = ctx.g;
@@ -322,12 +373,8 @@ const ROLES: Record<string, Role> = {
       // He does not leap out to block a sleeper's way: he wakes him up.
       // Nor a man who stands still: he walks up to him.
       let variant = "";
-      if (playerAsleep(g)) {
-        setNeeds(g, g.st.player, { mode: "awake" });
-        say(ctx, "sleep.wake.event");
-        ctx.wokeUp = true;
-        variant = ".asleep";
-      } else if (how === "arrive") variant = ".approach";
+      if (rouse(ctx)) variant = ".asleep";
+      else if (how === "arrive") variant = ".approach";
       say(ctx, `${w ? "robber.demand" : "robber.demandUnarmed"}${variant}`, {
         x: ref(g, person),
         w: w ? ref(g, w) : "",
@@ -411,17 +458,24 @@ export function npcRound(ctx: Ctx) {
   for (const person of awakeHere(g)) {
     if (g.st.flags.dead || !conscious(g, g.st.player)) break;
     if (placeOf(g, person) !== here(g)) continue;
-    roleOf(g, person).act?.(ctx, person);
+    if (g.st.enc[person]?.question === "return") waitReturn(ctx, person);
+    else roleOf(g, person).act?.(ctx, person);
   }
   delete g.st.defending;
 }
 
+const URGENT = ["fine", "purse", "return", "deal"];
+
 /** Yes or no to a question a person asked. False if nobody asked. */
 export function answerPerson(ctx: Ctx, yes: boolean): boolean {
   const g = ctx.g;
-  const person = awakeHere(g).find((id) => g.st.enc[id]?.question);
+  // The law and the thief come before the price of a soup.
+  const person = URGENT.map((question) => askingFor(g, question)).find(Boolean);
   if (!person) return false;
   const role = roleOf(g, person);
+  const { question } = g.st.enc[person];
+  if (question === "return") return (answerReturn(ctx, person, yes), true);
+  if (question === "deal") return (answerDeal(ctx, person, yes), true);
   delete g.st.enc[person].question;
   role.answer?.(ctx, person, yes);
   return true;
@@ -443,6 +497,10 @@ onScheduled("arrive", (ctx, event) => {
   const g = ctx.g;
   if (!event.target || !event.to || !g.st.ent[event.target]) return;
   if (!conscious(g, event.target)) return;
+  // Already there, or in the middle of something with the player.
+  const { loc } = g.st.ent[event.target];
+  if (loc === event.to || (loc && busy(g, event.target))) return;
+  delete g.st.enc[event.target];
   move(g, event.target, event.to);
   if (event.to === here(g)) {
     ctx.interrupted = true;
@@ -481,17 +539,21 @@ export function passOut(ctx: Ctx) {
   let robbed = false;
   for (const person of awakeHere(g)) {
     const mind = mindOf(g, person)!;
-    if (mind.role === "robber" && !mind.satisfied) {
+    if (roleOf(g, person).fallen?.(ctx, person)) {
+      if (g.st.flags.dead) return;
+    } else if (mind.role === "robber" && !mind.satisfied) {
       const items = valuables(g, g.st.player);
       if (items.length > 0) robbed = true;
       rob(ctx, person, items);
       move(g, person, comp(g, here(g), "place")!.exits[0].to);
+      comeBackLater(g, person);
     } else if (mind.hostile) {
       // Beating a senseless body gets old: they spit and walk away,
       // the grudge intact.
       setMind(g, person, { hostile: false });
       delete g.st.enc[person];
       move(g, person, comp(g, here(g), "place")!.exits[0].to);
+      comeBackLater(g, person);
     }
   }
   advance(ctx, {
@@ -609,8 +671,12 @@ export function personLine(ctx: Ctx, person: Id) {
       w: item ? ref(g, item) : "",
     });
   }
+  // Seen out of their usual places, they are only someone who stands there.
+  const usual = comp(g, person, "routine")?.steps;
+  const home = !usual || usual.some((step) => step.to === placeOf(g, person));
   const key = `${g.st.ent[person].tpl}.here`;
-  say(ctx, g.content.langs.fr.messages[key] ? key : "npc.line", { x });
+  const known = home && g.content.langs.fr.messages[key];
+  say(ctx, known ? key : "npc.line", { x });
 }
 
 /** What examining a person tells. */
@@ -669,18 +735,29 @@ function unable(ctx: Ctx, person: Id): boolean {
   return false;
 }
 
-/** The robber's demand is still open: talk costs patience. */
+/** Who speaks when an answer is due, by the question they asked. */
+const ASKER: Record<string, string> = {
+  purse: "robber",
+  fine: "guard",
+  return: "owner",
+};
+
+/** A demand is still open: talk costs patience. */
 function stalling(ctx: Ctx, person: Id): boolean {
   const g = ctx.g;
-  if (g.st.enc[person]?.question !== "purse") return false;
-  say(ctx, "robber.noTalk", { x: ref(g, person) });
+  const asker = ASKER[g.st.enc[person]?.question ?? ""];
+  if (!asker) return false;
+  say(ctx, `${asker}.noTalk`, { x: ref(g, person) });
   return true;
 }
 
 function topicList(g: Game, person: Id): Msg[] {
   const mind = mindOf(g, person)!;
-  return Object.keys(mind.topics ?? {}).map((topic) => ({
-    k: `topic.${topic}`,
+  const topics = Object.keys(mind.topics ?? {});
+  if (has(g, person, "trade")) topics.unshift("wares");
+  return topics.map((topic) => ({
+    k: topic === "self" ? "topic.life" : `topic.${topic}`,
+    p: { x: ref(g, person) },
   }));
 }
 
@@ -691,6 +768,7 @@ export function talk(ctx: Ctx, person: Id, topic?: string) {
   if (!mind) return say(ctx, "talk.thing", { x: ref(g, person) });
   if (mind.hostile) return say(ctx, "talk.fighting", { x: ref(g, person) });
   g.st.flags[`talked.${person}`] = true;
+  g.st.flags.lastPerson = person;
   const tpl = g.st.ent[person].tpl;
   const known = (key: string) => g.content.langs.fr.messages[key] !== undefined;
   // Someone the player hurt or insulted does not chat.
@@ -705,6 +783,8 @@ export function talk(ctx: Ctx, person: Id, topic?: string) {
     if (topics.length > 0) say(ctx, "talk.topics", { list: topics });
     return;
   }
+  if (topic === "wares" && has(g, person, "trade"))
+    return showWares(ctx, person);
   const entry = mind.topics?.[topic];
   if (!entry) {
     // Each person says "no idea" in their own way.
@@ -715,7 +795,8 @@ export function talk(ctx: Ctx, person: Id, topic?: string) {
     mind.surrendered ||
     (!entry.surrendered && mind.attitude >= (entry.min ?? -30));
   if (!open) return say(ctx, "talk.refuses", { x: ref(g, person) });
-  say(ctx, entry.say);
+  const later = entry.after && g.st.flags[entry.after.flag];
+  say(ctx, later ? entry.after!.say : entry.say);
   if (entry.give && g.st.ent[entry.give] && within(g, entry.give, person)) {
     const hand = freeHands(g, g.st.player)[0];
     move(g, entry.give, hand ?? here(g));
@@ -748,14 +829,14 @@ function nerve(g: Game, person: Id): number {
   );
 }
 
-function wits(g: Game, person: Id): number {
+export function wits(g: Game, person: Id): number {
   const mind = mindOf(g, person)!;
   return (
     5 + d10(g) - (has_(mind, "drunk") ? 2 : 0) + (has_(mind, "greedy") ? 1 : 0)
   );
 }
 
-const speech = (g: Game) => skill(g, g.st.player, "eloquence") + d10(g);
+export const speech = (g: Game) => skill(g, g.st.player, "eloquence") + d10(g);
 
 export function threaten(ctx: Ctx, person: Id) {
   const g = ctx.g;
@@ -774,6 +855,7 @@ export function threaten(ctx: Ctx, person: Id) {
     }
     if (mind.hostile) return say(ctx, "threaten.shaken", { x: ref(g, person) });
     say(ctx, "threaten.works", { x: ref(g, person) });
+    emit(ctx, { type: "appeased", target: person, how: "threat" });
     if (has_(mind, "fearful")) flee(ctx, person);
     return;
   }
@@ -791,6 +873,8 @@ export function persuade(ctx: Ctx, person: Id) {
   if (unable(ctx, person)) return;
   const mind = mindOf(g, person);
   if (!mind) return say(ctx, "persuade.thing", { x: ref(g, person) });
+  // Over a price on the table, a fine speech is haggling.
+  if (g.st.enc[person]?.deal) return haggle(ctx, person);
   const works = speech(g) + mind.attitude / 20 > wits(g, person);
   if (mind.role === "robber" && g.st.enc[person]?.question === "purse") {
     if (!works) return say(ctx, "persuade.robber.fails", { x: ref(g, person) });
@@ -810,6 +894,7 @@ export function persuade(ctx: Ctx, person: Id) {
   if (!works) return say(ctx, "persuade.fails", { x: ref(g, person) });
   setMind(g, person, { attitude: mind.attitude + 15 });
   say(ctx, "persuade.works", { x: ref(g, person) });
+  emit(ctx, { type: "appeased", target: person, how: "persuade" });
 }
 
 export function lie(ctx: Ctx, person: Id) {
@@ -829,6 +914,10 @@ export function lie(ctx: Ctx, person: Id) {
     startFight(ctx, person);
     return;
   }
+  // "I have no money" to the watch: then it will be the whip.
+  if (g.st.enc[person]?.question === "fine" && coinsOf(g, g.st.player) < 4)
+    return void answerPerson(ctx, true);
+  if (stalling(ctx, person)) return;
   say(ctx, speech(g) > wits(g, person) ? "lie.works" : "lie.fails", {
     x: ref(g, person),
   });
@@ -872,6 +961,9 @@ export function insult(ctx: Ctx, person: Id) {
   const mind = mindOf(g, person);
   if (!mind) return say(ctx, "insult.thing", { x: ref(g, person) });
   setMind(g, person, { attitude: mind.attitude - 25 });
+  // An insult closes a bargain faster than a bad offer.
+  if (g.st.enc[person]?.deal && g.st.enc[person].deal!.crime === undefined)
+    delete g.st.enc[person];
   if (mind.role === "robber" && !mind.hostile && !mind.surrendered) {
     say(ctx, "insult.robber", { x: ref(g, person) });
     startFight(ctx, person);
@@ -880,6 +972,17 @@ export function insult(ctx: Ctx, person: Id) {
   say(ctx, has_(mind, "fearful") ? "insult.fearful" : "insult.default", {
     x: ref(g, person),
   });
+}
+
+/** One copper pleases a little, a handful a lot. */
+const bribeWorth = (g: Game, item: Id) => Math.min(40, 15 * coinsOf(g, item));
+
+function handBack(ctx: Ctx, item: Id, person: Id) {
+  const g = ctx.g;
+  if (g.st.enc[person]?.question === "return")
+    return answerReturn(ctx, person, true);
+  say(ctx, "give.own", { x: ref(g, person), y: bare(g, item) });
+  move(g, item, comp(g, person, "trade")?.stash ?? person);
 }
 
 export function give(ctx: Ctx, item: Id, person: Id) {
@@ -897,10 +1000,49 @@ export function give(ctx: Ctx, item: Id, person: Id) {
     rob(ctx, person, [item]);
     return leave(ctx, person, "robber.leaves");
   }
+  // Coins put down in front of a price, a fine or a stolen meal pay for it.
+  const enc = g.st.enc[person];
+  if (isMoney && enc?.deal) return offerPrice(ctx, person, coinsOf(g, item));
+  if (isMoney && enc?.question === "fine") {
+    const price = roleOf(g, person).price?.(g) ?? 0;
+    if (coinsOf(g, item) < Math.min(price, coinsOf(g, g.st.player)))
+      return say(ctx, "guard.notEnough", {
+        x: ref(g, person),
+        price: amount(price),
+      });
+    return void answerPerson(ctx, true);
+  }
+  // A coin or two for forgetting what they saw.
+  if (
+    isMoney &&
+    enc?.question === "return" &&
+    comp(g, item, "owned")?.by === undefined
+  ) {
+    if (coinsOf(g, item) < 2)
+      return say(ctx, "owner.noTalk", { x: ref(g, person) });
+    delete g.st.enc[person];
+  }
+  if (roleOf(g, person).receive?.(ctx, person, item)) return;
+  const accepted = mind.accepts?.[g.st.ent[item].tpl];
+  if (accepted) {
+    g.st.flags[accepted.flag] = true;
+    pocket(g, person, [item]);
+    return say(ctx, accepted.say, { x: ref(g, person), y: bare(g, item) });
+  }
+  // Their own goods, handed back.
+  const owner = comp(g, item, "owned")?.by;
+  if (
+    (owner && (owner === person || mind.boss === owner)) ||
+    (enc?.question === "return" && !isMoney)
+  )
+    return handBack(ctx, item, person);
   if (isMoney) {
     say(ctx, "give.bribe", { x: ref(g, person), y: ref(g, item) });
     pocket(g, person, [item]);
-    setMind(g, person, { attitude: mind.attitude + 40 });
+    setMind(g, person, {
+      attitude: Math.min(100, mind.attitude + bribeWorth(g, item)),
+    });
+    emit(ctx, { type: "appeased", target: person, how: "bribe" });
     return;
   }
   if (has(g, item, "edible") && has_(mind, "hungry")) {
@@ -911,13 +1053,19 @@ export function give(ctx: Ctx, item: Id, person: Id) {
     setMind(g, person, { attitude: mind.attitude + 15 });
     return;
   }
+  if ((comp(g, item, "drinkable")?.litres ?? 0) > 0 && has_(mind, "drunk")) {
+    say(ctx, "give.drink", { x: ref(g, person), y: bare(g, item) });
+    destroy(g, item);
+    setMind(g, person, { attitude: mind.attitude + 15 });
+    return;
+  }
   say(ctx, "give.refused", { x: ref(g, person), y: ref(g, item) });
 }
 
 export function shout(ctx: Ctx) {
   const g = ctx.g;
   emit(ctx, { type: "noise", actor: g.st.player });
-  const robber = awakeHere(g).find((id) => g.st.enc[id]?.question === "purse");
+  const robber = askingFor(g, "purse");
   if (robber) return say(ctx, "shout.robber", { x: ref(g, robber) });
   if (hostilesHere(g).length > 0) return say(ctx, "shout.fight");
   const person = awakeHere(g)[0];
@@ -925,22 +1073,45 @@ export function shout(ctx: Ctx) {
   say(ctx, "shout.alone");
 }
 
-/** Walking away from a robber's demand is a refusal. */
+/** Someone here waiting for the player to answer this question. */
+const askingFor = (g: Game, question: string) =>
+  awakeHere(g).find((id) => g.st.enc[id]?.question === question);
+
+/** Walking away from a robber's demand, or from the watch, is a refusal. */
 export function refuseByLeaving(ctx: Ctx) {
   const g = ctx.g;
-  const person = awakeHere(g).find((id) => g.st.enc[id]?.question === "purse");
+  walkOut(ctx);
+  const person = askingFor(g, "purse") ?? askingFor(g, "fine");
   if (!person) return;
+  const asker = ASKER[g.st.enc[person].question!];
   delete g.st.enc[person].question;
-  say(ctx, "robber.notSoFast", { x: ref(g, person) });
+  say(ctx, `${asker}.notSoFast`, { x: ref(g, person) });
   startFight(ctx, person);
 }
 
-/** Paying someone off: whatever money the player carries. */
-export function bribe(ctx: Ctx, person: Id) {
+/** A bribe with no figure: what one slips into a palm, not a whole purse. */
+const PALMFUL = 3;
+
+/** Paying someone off, with the coins named or a few of them. */
+export function bribe(ctx: Ctx, person: Id, coins?: number) {
   const g = ctx.g;
   const money = valuables(g, g.st.player)[0];
   if (!money) return say(ctx, "bribe.nothing");
-  give(ctx, money, person);
+  if (unable(ctx, person)) return;
+  const mind = mindOf(g, person);
+  const total = coinsOf(g, g.st.player);
+  // A robber wants the purse, not a few coins of it.
+  if (!mind || total === 0 || (mind.role === "robber" && !coins))
+    return give(ctx, money, person);
+  if (coins !== undefined && coins > total) say(ctx, "count.fewer");
+  const wanted = roleOf(g, person).price?.(g) ?? PALMFUL;
+  const n = Math.min(coins ?? wanted, total);
+  if (n < 1) return say(ctx, "bribe.nothing");
+  const heap = gather(g, g.st.player, n);
+  if (!heap) return say(ctx, "bribe.nothing");
+  const home = g.st.ent[heap].loc;
+  give(ctx, heap, person);
+  if (g.st.ent[heap]?.loc === home) mergeHeap(g, heap);
 }
 
 /** Before attacking someone much stronger, the player is warned. */
@@ -1007,7 +1178,11 @@ export function spare(ctx: Ctx, person: Id) {
 /** The player raises their hands. */
 export function playerSurrenders(ctx: Ctx) {
   const g = ctx.g;
-  const robber = awakeHere(g).find((id) => g.st.enc[id]?.question === "purse");
+  if (askingFor(g, "fine") ?? askingFor(g, "return")) {
+    say(ctx, "surrender.fight");
+    return void answerPerson(ctx, true);
+  }
+  const robber = askingFor(g, "purse");
   if (robber) {
     say(ctx, "surrender.robber");
     delete g.st.enc[robber].question;
@@ -1016,6 +1191,7 @@ export function playerSurrenders(ctx: Ctx) {
   const foe = hostilesHere(g)[0];
   if (foe) {
     say(ctx, "surrender.fight");
+    if (roleOf(g, foe).yield?.(ctx, foe)) return;
     return beg(ctx, foe);
   }
   say(ctx, "surrender.alone");
@@ -1029,6 +1205,9 @@ export function apologize(ctx: Ctx, person: Id) {
   if (g.st.enc[person]?.question === "purse")
     return say(ctx, "apologize.robber", { x: ref(g, person) });
   if (mind.hostile) return say(ctx, "apologize.hostile", { x: ref(g, person) });
+  if (stalling(ctx, person)) return;
+  if (g.st.enc[person]?.deal?.crime !== undefined)
+    return say(ctx, "haggle.debt", { x: ref(g, person) });
   if (mind.attitude >= 0)
     return say(ctx, "apologize.puzzled", { x: ref(g, person) });
   // Once an hour at most: sorry loses its weight when repeated.

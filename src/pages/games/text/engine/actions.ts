@@ -19,6 +19,7 @@ import { go } from "./verbs";
 import { advance, say, type Ctx } from "./core";
 import { strike } from "./combat";
 import {
+  answerPerson,
   apologize,
   attackRisk,
   beg,
@@ -28,6 +29,8 @@ import {
   thank,
   valuables,
   askBack,
+  mindOf,
+  ROLES,
   askFor,
   stealFrom,
   awakeHere,
@@ -42,6 +45,17 @@ import {
   threaten,
 } from "./npc";
 import { isDark, playerPlace, weatherNow } from "./systems";
+import { consumeOwned, makeAmends, stolenHere } from "./crime";
+import {
+  barter,
+  buy,
+  haggle,
+  merchantFor,
+  offerPrice,
+  payUp,
+  sell,
+  showWares,
+} from "./trade";
 import {
   bare,
   children,
@@ -80,7 +94,10 @@ function personFor(ctx: Ctx, intent: Intent, key: string): Id | undefined {
   const named =
     intent.obj?.find((id) => isPerson(g, id)) ??
     (isPerson(g, intent.ind) ? intent.ind : undefined);
-  if (named) return named;
+  if (named) {
+    g.st.flags.lastPerson = named;
+    return named;
+  }
   if (intent.obj?.[0]) {
     say(ctx, `${key}.thing`, { x: ref(g, intent.obj[0]) });
     return undefined;
@@ -405,6 +422,15 @@ const talkVerb: Verb = {
   },
 };
 
+/** Several people and none named: which of them? */
+function toWhom(ctx: Ctx, intent: Intent) {
+  const g = ctx.g;
+  const options = awakeHere(g);
+  if (options.length === 0) return say(ctx, "talk.nobody");
+  g.st.pending = { kind: "which", intent, slot: "ind", options };
+  say(ctx, "parse.which", { list: refs(g, options) });
+}
+
 const giveVerb: Verb = {
   run(ctx, intent) {
     const g = ctx.g;
@@ -413,7 +439,8 @@ const giveVerb: Verb = {
       ? intent.ind
       : (intent.obj?.find((id) => isPerson(g, id)) ?? defaultPerson(g));
     if (!item) return say(ctx, "ask.give");
-    if (!person) return say(ctx, "talk.nobody");
+    if (!person) return toWhom(ctx, intent);
+    g.st.flags.lastPerson = person;
     give(ctx, item, person);
     advance(ctx, { minutes: 1 });
   },
@@ -443,7 +470,8 @@ const flee: Verb = {
       index = back >= 0 ? back : runInt(g.st, exits.length);
     }
     if (exits.length === 0) return say(ctx, "go.noExit");
-    if (hostilesHere(g).length === 0) say(ctx, "flee.calm");
+    const pressed = awakeHere(g).some((id) => g.st.enc[id]?.question);
+    if (hostilesHere(g).length === 0 && !pressed) say(ctx, "flee.calm");
     exert(g, g.st.player, 0.08);
     go.run(ctx, { verb: "go", exit: index });
   },
@@ -453,7 +481,11 @@ const flee: Verb = {
 function drinkSource(g: Game, intent: Intent): Id | undefined {
   const named = intent.obj?.[0];
   if (named) return named;
-  return scope(g).find((id) => has(g, id, "drinkable"));
+  const full = scope(g).filter((id) => {
+    const drinkable = comp(g, id, "drinkable");
+    return drinkable && drinkable.litres !== 0;
+  });
+  return full.find((id) => !has(g, id, "owned")) ?? full[0];
 }
 
 const drink: Verb = {
@@ -482,15 +514,19 @@ const drink: Verb = {
     if (drinkable.litres !== undefined && drinkable.litres <= 0) {
       return say(ctx, "drink.empty", { x: ref(g, source) });
     }
+    const reactions = consumeOwned(ctx, source);
     let litres = litresFor(g, intent);
-    if (drinkable.litres !== undefined) {
-      litres = Math.min(litres, drinkable.litres);
-      setComp(g, source, "drinkable", { litres: drinkable.litres - litres });
-    }
+    const short =
+      drinkable.litres !== undefined && litres > drinkable.litres + 0.1;
     const key = `${nameKey(g, source)}.drink`;
     say(ctx, g.content.langs.fr.messages[key] ? key : "drink.done", {
       x: ref(g, source),
     });
+    if (drinkable.litres !== undefined) {
+      litres = Math.min(litres, drinkable.litres);
+      const left = drinkable.litres - litres;
+      setComp(g, source, "drinkable", { ...drinkable, litres: left });
+    }
     const thirsty = (needsOf(g, g.st.player)?.thirst ?? 0) >= 0.1;
     say(
       ctx,
@@ -499,10 +535,13 @@ const drink: Verb = {
         : litres <= 0.15
           ? "drink.sip"
           : thirsty
-            ? "drink.enough"
+            ? short
+              ? "drink.short"
+              : "drink.enough"
             : "drink.notThirsty",
     );
     swallow(ctx, g.st.player, { water: litres, volume: litres });
+    ctx.out.push(...reactions);
     advance(ctx, { minutes: litres >= 1.5 ? 5 : 2 });
   },
 };
@@ -625,12 +664,12 @@ const sleep: Verb = {
   },
 };
 
-/** Someone here waiting for the player to hand over the purse. */
+/** Someone here waiting for an answer: a robber, the watch, an owner. */
 export function demandHere(g: Game): Id | undefined {
   return Object.entries(g.st.enc).find(
     ([id, enc]) =>
       enc.mode === "talk" &&
-      enc.question === "purse" &&
+      ["purse", "fine", "return"].includes(enc.question ?? "") &&
       placeOf(g, id) === playerPlace(g),
   )?.[0];
 }
@@ -790,7 +829,17 @@ const steal: Verb = {
 
 const giveBack: Verb = {
   run(ctx) {
-    askBack(ctx);
+    const g = ctx.g;
+    const stolen = stolenHere(g);
+    const lent = subtree(g, g.st.player).find((id) => {
+      const rent = comp(g, id, "rent");
+      return !!rent?.until && awakeHere(g).includes(rent.from ?? "");
+    });
+    if (awakeHere(g).some((id) => g.st.enc[id]?.question === "return"))
+      answerPerson(ctx, true);
+    else if (stolen && makeAmends(ctx, stolen.keeper)) void 0;
+    else if (lent) give(ctx, lent, comp(g, lent, "rent")!.from!);
+    else askBack(ctx);
     advance(ctx, { minutes: 1 });
   },
 };
@@ -822,7 +871,85 @@ const think: Verb = {
   },
 };
 
+/** Talking business with a merchant takes a couple of minutes. */
+const dealing = (act: (ctx: Ctx, intent: Intent) => void): Verb => ({
+  run(ctx, intent) {
+    act(ctx, intent);
+    advance(ctx, { minutes: 2 });
+  },
+});
+
+/** "Haggle", "two coins": about the bargain on the table, or a new one. */
+const haggleVerb = dealing((ctx, intent) => {
+  const g = ctx.g;
+  // "Haggle over the soup": the price first, then the talking.
+  if (intent.ware) {
+    buy(ctx, { ...intent, verb: "buy", price: intent.price ?? 0 });
+    return;
+  }
+  // A debt to someone who sells nothing is still a debt.
+  const owed =
+    intent.ind && g.st.enc[intent.ind]?.deal ? intent.ind : undefined;
+  if (owed && intent.price !== undefined)
+    return offerPrice(ctx, owed, intent.price);
+  const seller = merchantFor(ctx, intent);
+  if (!seller) return;
+  if (intent.price !== undefined && g.st.enc[seller]?.deal)
+    return offerPrice(ctx, seller, intent.price);
+  haggle(ctx, seller);
+});
+
+const wares = dealing((ctx, intent) => {
+  const seller = merchantFor(ctx, intent);
+  if (seller) showWares(ctx, seller, intent.ware);
+});
+
+const payVerb = dealing((ctx, intent) => {
+  const g = ctx.g;
+  const owed = awakeHere(g).find((id) =>
+    ["deal", "fine", "return"].includes(g.st.enc[id]?.question ?? ""),
+  );
+  if (owed && g.st.enc[owed].question === "fine")
+    return void answerPerson(ctx, true);
+  const foe = hostilesHere(g)[0];
+  if (foe && ROLES[mindOf(g, foe)!.role]?.yield?.(ctx, foe)) return;
+  // Unless someone is named, the one who sells is the one who gets paid.
+  const seller = awakeHere(g).find((id) => has(g, id, "trade"));
+  const person =
+    owed ??
+    (intent.obj?.length ? undefined : seller) ??
+    personFor(ctx, intent, "talk");
+  if (person) payUp(ctx, person);
+});
+
+/** "Show the letter": what it means to them, if anything. */
+const show: Verb = {
+  run(ctx, intent) {
+    const g = ctx.g;
+    const item = intent.obj![0];
+    const tpl = g.st.ent[item].tpl;
+    const person = isPerson(g, intent.ind)
+      ? intent.ind
+      : (awakeHere(g).find((id) => comp(g, id, "mind")?.accepts?.[tpl]) ??
+        defaultPerson(g));
+    if (!person) return toWhom(ctx, intent);
+    if (!within(g, item, g.st.player))
+      return say(ctx, "drop.notCarried", { x: ref(g, item) });
+    if (comp(g, person, "mind")?.accepts?.[g.st.ent[item].tpl])
+      return void giveVerb.run(ctx, { ...intent, ind: person });
+    say(ctx, "show.nothing", { x: ref(g, person), y: ref(g, item) });
+    advance(ctx, { minutes: 1 });
+  },
+};
+
 export const PEOPLE_VERBS: Record<string, Verb> = {
+  buy: dealing(buy),
+  sell: dealing(sell),
+  barter: dealing(barter),
+  haggle: haggleVerb,
+  wares,
+  pay: payVerb,
+  show,
   steal,
   request,
   giveBack,
@@ -858,7 +985,13 @@ export const PEOPLE_VERBS: Record<string, Verb> = {
   lie: social("lie", lie),
   beg: social("beg", beg),
   insult: social("insult", insult),
-  bribe: social("bribe", bribe),
+  bribe: {
+    run(ctx, intent) {
+      const person = personFor(ctx, intent, "bribe");
+      if (person) bribe(ctx, person, intent.price);
+      advance(ctx, { minutes: 1 });
+    },
+  },
   give: giveVerb,
   shout: shoutVerb,
 };
