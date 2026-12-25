@@ -1,4 +1,5 @@
-// The first test scene: a dark alley of the lower town, at nightfall.
+// The lower town: the dark alley where the game opens, the streets around it
+// and the One-Eyed Boar, the tavern of Marrec.
 // Templates hold what never changes; entities place instances in the world.
 
 import type { Components, Template } from "../engine/types";
@@ -28,10 +29,33 @@ const thing = (
   more: Components = {},
 ): Template => ({ c: { physical: { weight, volume, size, grip }, ...more } });
 
+/** Hours of the day, in minutes. */
+const h = (hour: number, minute = 0) => hour * 60 + minute;
+
+/** The day of the tavern: Marrec is up before it opens, and in bed last. */
+const HOURS = { up: h(10, 30), open: h(11), close: h(23), bed: h(23, 30) };
+
+const coinHeap = (n: number): Components => ({
+  money: { yes: true },
+  count: { n, one: "coin", many: "coins" },
+});
+
+/** An ordinary living body. */
+const person: Components = {
+  body: { blood: 5, at: START, wounds: [], profile: "living" },
+};
+
 const scenery: Components = { scenery: { listed: false } };
 
 /** Ordinary clothes stop little. */
 const CLOTH = { slash: 0.5, pierce: 0.2, blunt: 0.3 };
+
+interface EntityDef {
+  id: string;
+  tpl: string;
+  loc: string | null;
+  c?: Components;
+}
 
 export const templates: Record<string, Template> = {
   // Places.
@@ -57,7 +81,10 @@ export const templates: Record<string, Template> = {
         ground: "cobbles",
         town: true,
         dark: "night",
-        exits: [{ dir: "s", to: "alley", minutes: 2 }],
+        exits: [
+          { dir: "s", to: "alley", minutes: 2 },
+          { dir: "w", to: "square", minutes: 2 },
+        ],
       },
     },
   },
@@ -77,13 +104,107 @@ export const templates: Record<string, Template> = {
         outdoor: false,
         ground: "floor",
         dark: "always",
-        exits: [{ dir: "e", to: "alley", minutes: 1, door: "tavern-door" }],
+        owner: "marrec",
+        pass: "letter.shown",
+        exits: [
+          { dir: "w", to: "taproom", minutes: 1 },
+          { dir: "e", to: "alley", minutes: 1, door: "tavern-door" },
+          { dir: "down", to: "cellar", minutes: 1, door: "trapdoor" },
+        ],
+      },
+      story: { enter: "tavern.enter" },
+    },
+  },
+  "tavern-door": {
+    c: {
+      door: { open: false, locked: true, key: "tavern-key", bolt: "tavern" },
+      ...scenery,
+    },
+  },
+
+  // The One-Eyed Boar, from the square to the room under the roof.
+  square: {
+    c: {
+      place: {
+        outdoor: true,
+        ground: "cobbles",
+        town: true,
+        dark: "night",
+        exits: [
+          { dir: "e", to: "tanners", minutes: 2 },
+          { dir: "s", to: "taproom", minutes: 1, door: "front-door" },
+        ],
+      },
+    },
+  },
+  taproom: {
+    c: {
+      place: {
+        outdoor: false,
+        ground: "floor",
+        dark: "evening",
+        exits: [
+          { dir: "n", to: "square", minutes: 1, door: "front-door" },
+          { dir: "e", to: "tavern", minutes: 1 },
+          { dir: "up", to: "room", minutes: 1, door: "room-door" },
+        ],
+      },
+    },
+  },
+  room: {
+    c: {
+      place: {
+        outdoor: false,
+        ground: "bed",
+        dark: "evening",
+        exits: [{ dir: "down", to: "taproom", minutes: 1, door: "room-door" }],
+      },
+    },
+  },
+  cellar: {
+    c: {
+      place: {
+        outdoor: false,
+        ground: "dirt",
+        dark: "always",
+        owner: "marrec",
+        pass: "letter.shown",
+        exits: [{ dir: "up", to: "tavern", minutes: 1, door: "trapdoor" }],
       },
       story: { enter: "chapter.end" },
     },
   },
-  "tavern-door": {
-    c: { door: { open: false, locked: true, key: "tavern-key" }, ...scenery },
+  // Home, or wherever people are when they are nowhere to be seen.
+  away: {
+    c: { place: { outdoor: false, dark: "never", exits: [] } },
+  },
+  "front-door": {
+    c: {
+      door: {
+        open: false,
+        locked: true,
+        bolt: "taproom",
+        hours: { open: HOURS.open, close: HOURS.close, by: "marrec" },
+      },
+      ...scenery,
+    },
+  },
+  "room-door": {
+    c: {
+      door: { open: false, locked: true, key: "room-key", bolt: "room" },
+      ...scenery,
+    },
+  },
+  trapdoor: {
+    c: {
+      door: {
+        open: false,
+        locked: true,
+        bolt: "cellar",
+        hours: { open: HOURS.bed, close: h(3) },
+      },
+      ...scenery,
+    },
   },
 
   // The player's body and clothes.
@@ -142,10 +263,11 @@ export const templates: Record<string, Template> = {
   purse: thing(0.05, 0.2, 10, "one", {
     container: { kind: "bag", maxWeight: 1, maxVolume: 0.3, opening: 8 },
   }),
-  coins: thing(0.1, 0.02, 2, "one", { money: { yes: true } }),
-  coin: thing(0.01, 0.002, 2, "one", { money: { yes: true } }),
+  coins: thing(0.01, 0.002, 2, "one", coinHeap(4)),
+  coin: thing(0.01, 0.002, 2, "one", coinHeap(1)),
   torch: thing(0.6, 0.5, 50, "one", {
     burn: { lit: false, fuel: 1, rate: 0.25, since: 0, gen: 0 },
+    value: { n: 2 },
   }),
 
   // Things in the alley.
@@ -173,6 +295,7 @@ export const templates: Record<string, Template> = {
   // Tanners' Street.
   dagger: thing(0.4, 0.2, 30, "one", {
     weapon: { type: "pierce", power: 4, skill: "shortBlades" },
+    value: { n: 4 },
   }),
   stone: thing(0.5, 0.2, 10, "one", {
     weapon: { type: "blunt", power: 3, skill: "throwing", thrown: true },
@@ -193,6 +316,7 @@ export const templates: Record<string, Template> = {
   }),
   sword: thing(1.4, 1, 100, "one", {
     weapon: { type: "slash", power: 7, skill: "longBlades" },
+    value: { n: 12 },
   }),
 
   // Rask, the robber who waits in the alley.
@@ -223,6 +347,7 @@ export const templates: Record<string, Template> = {
   },
   cudgel: thing(1.2, 1, 70, "one", {
     weapon: { type: "blunt", power: 5, skill: "axesMaces" },
+    value: { n: 2 },
   }),
   jerkin: thing(2, 3, 70, "one", {
     wearable: {
@@ -231,15 +356,25 @@ export const templates: Record<string, Template> = {
       covers: ["torso"],
       protection: { slash: 2, pierce: 1.5, blunt: 1.5 },
     },
+    value: { n: 8 },
   }),
   pouch: thing(0.1, 0.4, 15, "one", {
     container: { kind: "bag", maxWeight: 2, maxVolume: 0.6, opening: 10 },
   }),
   key: thing(0.05, 0.01, 8),
 
-  // The drunk tanner of Tanners' Street.
+  // The drunk tanner: by day in Tanners' Street, in the evening at the Boar,
+  // then on his unsteady way home.
   tanner: {
     c: {
+      routine: {
+        steps: [
+          { from: h(7), to: "tanners" },
+          { from: h(18), to: "taproom" },
+          { from: h(22, 30), to: "tanners" },
+          { from: h(23, 50), to: "away" },
+        ],
+      },
       actor: { strength: 4, endurance: 4, agility: 3, dexterity: 4 },
       physical: { weight: 65, volume: 65, size: 170, grip: "none" },
       body: { blood: 5, at: START, wounds: [], profile: "living" },
@@ -270,14 +405,208 @@ export const templates: Record<string, Template> = {
       protection: { slash: 1, pierce: 0.5, blunt: 0.5 },
     },
   }),
+
+  // Around and inside the tavern.
+  "boar-sign": { c: scenery },
+  bench: { c: scenery },
+  hearth: {
+    c: {
+      ...scenery,
+      burn: { lit: true, fuel: 1, rate: 0, since: 0, gen: 0 },
+      fire: { always: true },
+      heats: { yes: true },
+    },
+  },
+  counter: { c: scenery },
+  tables: { c: scenery },
+  bed: { c: scenery },
+  window: { c: scenery },
+  kegs: { c: { ...scenery, drinkable: {}, value: { n: 1 } } },
+  "cellar-crates": { c: scenery },
+  soup: thing(0.6, 0.5, 18, "one", {
+    edible: { food: 0.35, leaves: "soup-bowl" },
+    value: { n: 3 },
+  }),
+  "soup-bowl": thing(0.2, 0.4, 18),
+  bread: thing(0.5, 0.9, 25, "one", {
+    edible: { food: 0.25 },
+    value: { n: 2 },
+  }),
+  ale: thing(0.8, 0.8, 15, "one", {
+    drinkable: { litres: 0.5, vessel: "mug" },
+    value: { n: 1 },
+  }),
+  ham: thing(3, 3, 35, "one", { edible: { food: 0.5 }, value: { n: 8 } }),
+  tankard: thing(0.7, 1.2, 22, "one", { value: { n: 6 } }),
+  "room-key": thing(0.05, 0.02, 12, "one", {
+    rent: { until: 0, from: "marrec", door: "room-door" },
+  }),
+
+  // Marrec, landlord of the One-Eyed Boar.
+  marrec: {
+    c: {
+      ...person,
+      actor: {
+        strength: 7,
+        endurance: 6,
+        agility: 4,
+        dexterity: 5,
+        skills: { unarmed: 4, axesMaces: 4 },
+      },
+      physical: { weight: 100, volume: 100, size: 182, grip: "none" },
+      routine: {
+        steps: [
+          { from: HOURS.up, to: "taproom" },
+          { from: HOURS.bed, to: "away" },
+        ],
+      },
+      trade: {
+        at: "taproom",
+        stash: "tavern",
+        offers: [
+          { ware: "ale", price: 1 },
+          { ware: "bread", price: 2 },
+          { ware: "soup", price: 3 },
+          { ware: "torch", price: 2 },
+          { ware: "lodging", price: 5, item: "room-key", rent: true },
+        ],
+      },
+      mind: {
+        role: "innkeeper",
+        attitude: 0,
+        morale: 70,
+        traits: ["greedy", "haggler", "brave"],
+        accepts: {
+          letter: { say: "marrec.letterShown", flag: "letter.shown" },
+        },
+        topics: {
+          tavern: { say: "marrec.tavern" },
+          room: { say: "marrec.room" },
+          letter: {
+            say: "marrec.letter",
+            after: { flag: "letter.shown", say: "marrec.letterAfter" },
+          },
+          cellar: { say: "marrec.cellar" },
+          bandit: { say: "marrec.bandit" },
+          key: { say: "marrec.key" },
+          watch: { say: "marrec.watch" },
+          self: { say: "marrec.self" },
+          town: { say: "marrec.town" },
+          help: { say: "marrec.help" },
+          stranger: { say: "marrec.stranger" },
+        },
+      },
+    },
+  },
+
+  // Lise, who serves at the tables and sees more than she says.
+  lise: {
+    c: {
+      ...person,
+      actor: { strength: 4, endurance: 6, agility: 6, dexterity: 6 },
+      physical: { weight: 60, volume: 60, size: 168, grip: "none" },
+      routine: {
+        steps: [
+          { from: HOURS.open, to: "taproom" },
+          { from: HOURS.close, to: "away" },
+        ],
+      },
+      mind: {
+        role: "civilian",
+        boss: "marrec",
+        attitude: 10,
+        morale: 40,
+        traits: [],
+        topics: {
+          tavern: { say: "lise.tavern" },
+          room: { say: "lise.room" },
+          cellar: { say: "lise.cellar", min: 10 },
+          letter: { say: "lise.letter" },
+          bandit: { say: "lise.bandit" },
+          watch: { say: "lise.watch" },
+          self: { say: "lise.self" },
+          town: { say: "lise.town" },
+          help: { say: "lise.help" },
+          stranger: { say: "lise.stranger" },
+        },
+      },
+    },
+  },
+  smock: thing(0.5, 1, 90, "one", {
+    wearable: {
+      zone: "torso",
+      layer: "clothes",
+      covers: ["torso", "legL", "legR"],
+      protection: CLOTH,
+    },
+  }),
+
+  // The watchman, who walks the square and drinks at the Boar.
+  watchman: {
+    c: {
+      ...person,
+      actor: {
+        strength: 6,
+        endurance: 6,
+        agility: 6,
+        dexterity: 5,
+        skills: { longBlades: 5, unarmed: 4 },
+      },
+      physical: { weight: 85, volume: 85, size: 176, grip: "none" },
+      routine: {
+        steps: [
+          { from: h(6, 30), to: "square" },
+          { from: h(12), to: "tanners" },
+          { from: h(14), to: "square" },
+          { from: h(18, 30), to: "taproom" },
+          { from: h(20, 30), to: "square" },
+          { from: h(22), to: "tanners" },
+          { from: h(23), to: "square" },
+          { from: h(2), to: "away" },
+        ],
+      },
+      mind: {
+        role: "guard",
+        attitude: 0,
+        morale: 80,
+        traits: ["brave"],
+        topics: {
+          watch: { say: "watchman.watch" },
+          bandit: { say: "watchman.bandit" },
+          tavern: { say: "watchman.tavern" },
+          cellar: { say: "watchman.cellar" },
+          letter: { say: "watchman.letter" },
+          self: { say: "watchman.self" },
+          town: { say: "watchman.town" },
+          help: { say: "watchman.help" },
+          stranger: { say: "watchman.stranger" },
+        },
+      },
+    },
+  },
+  "short-sword": thing(1, 0.8, 70, "one", {
+    weapon: { type: "slash", power: 6, skill: "longBlades" },
+    value: { n: 10 },
+  }),
+  mail: thing(9, 6, 80, "one", {
+    wearable: {
+      zone: "torso",
+      layer: "armor",
+      covers: ["torso", "armL", "armR"],
+      protection: { slash: 4, pierce: 3, blunt: 1.5 },
+    },
+    value: { n: 20 },
+  }),
 };
 
-export const entities: {
-  id: string;
-  tpl: string;
-  loc: string | null;
-  c?: Components;
-}[] = [
+const hands = (owner: string): EntityDef[] => [
+  { id: `${owner}-hand-right`, tpl: "hand-right", loc: owner },
+  { id: `${owner}-hand-left`, tpl: "hand-left", loc: owner },
+];
+
+const MARRECS: Components = { owned: { by: "marrec" } };
+
+export const entities: EntityDef[] = [
   { id: "alley", tpl: "alley", loc: null },
   { id: "tanners", tpl: "tanners", loc: null },
   { id: "yard", tpl: "yard", loc: null },
@@ -334,7 +663,61 @@ export const entities: {
   { id: "tanner-hand-left", tpl: "hand-left", loc: "tanner" },
   { id: "bottle", tpl: "bottle", loc: "tanner-hand-right" },
   { id: "apron", tpl: "apron", loc: "tanner" },
+
+  { id: "square", tpl: "square", loc: null },
+  { id: "taproom", tpl: "taproom", loc: null },
+  { id: "room", tpl: "room", loc: null },
+  { id: "cellar", tpl: "cellar", loc: null },
+  { id: "away", tpl: "away", loc: null },
+  { id: "front-door", tpl: "front-door", loc: "square" },
+  { id: "room-door", tpl: "room-door", loc: "taproom" },
+  { id: "trapdoor", tpl: "trapdoor", loc: "tavern" },
+
+  { id: "square-sky", tpl: "sky", loc: "square" },
+  { id: "square-roofs", tpl: "roofs", loc: "square" },
+  { id: "square-cobbles", tpl: "cobbles", loc: "square" },
+  { id: "boar-sign", tpl: "boar-sign", loc: "square" },
+  { id: "bench", tpl: "bench", loc: "square" },
+
+  { id: "hearth", tpl: "hearth", loc: "taproom" },
+  { id: "counter", tpl: "counter", loc: "taproom" },
+  { id: "tables", tpl: "tables", loc: "taproom" },
+  { id: "loaf", tpl: "bread", loc: "taproom", c: MARRECS },
+  { id: "tankard", tpl: "tankard", loc: "taproom", c: MARRECS },
+  { id: "kegs", tpl: "kegs", loc: "tavern", c: MARRECS },
+  { id: "ham", tpl: "ham", loc: "tavern", c: MARRECS },
+  { id: "bed", tpl: "bed", loc: "room" },
+  { id: "window", tpl: "window", loc: "room" },
+  { id: "cellar-crates", tpl: "cellar-crates", loc: "cellar" },
+
+  { id: "marrec", tpl: "marrec", loc: "away" },
+  ...hands("marrec"),
+  { id: "marrec-pouch", tpl: "pouch", loc: "marrec" },
+  {
+    id: "marrec-coins",
+    tpl: "coins",
+    loc: "marrec-pouch",
+    c: coinHeap(25),
+  },
+  { id: "room-key", tpl: "room-key", loc: "marrec-pouch" },
+
+  { id: "lise", tpl: "lise", loc: "away" },
+  ...hands("lise"),
+  { id: "smock", tpl: "smock", loc: "lise" },
+  { id: "lise-coins", tpl: "coins", loc: "lise", c: coinHeap(3) },
+
+  { id: "watchman", tpl: "watchman", loc: "square" },
+  ...hands("watchman"),
+  { id: "short-sword", tpl: "short-sword", loc: "watchman-hand-right" },
+  { id: "mail", tpl: "mail", loc: "watchman" },
+  { id: "watchman-coins", tpl: "coins", loc: "watchman", c: coinHeap(5) },
 ];
+
+/** The people crimes are reported to. */
+export const watch = ["watchman"];
+
+/** Who works for whom. */
+export const staff = { marrec: ["lise"] };
 
 export const schedule = [
   { at: START + 25, type: "arrive", target: "bandit", to: "alley" },
@@ -344,7 +727,7 @@ export const SCENE = {
   start: START,
   player: "player",
   worldSeed: 0x5eed1e55,
-  version: 4,
+  version: 5,
 };
 
 /** The opening lines. */
@@ -364,6 +747,7 @@ export const status: { key: string; when: (g: Game) => boolean }[] = [
 const doorLocked = (g: Game) => !!comp(g, "tavern-door", "door")?.locked;
 const hasKey = (g: Game) =>
   !!g.st.ent["tavern-key"] && within(g, "tavern-key", g.st.player);
+const been = (g: Game, place: string) => (g.st.visited ?? []).includes(place);
 export const hints: { key: string; when: (g: Game) => boolean }[] = [
   {
     key: "hint.torch",
@@ -373,7 +757,14 @@ export const hints: { key: string; when: (g: Game) => boolean }[] = [
       fuelLeft(g, "torch") <= 0 &&
       (g.st.visited ?? []).includes("yard"),
   },
+  { key: "hint.done", when: (g) => !!g.st.flags["story.cellar"] },
   { key: "hint.letter", when: (g) => !g.st.flags["seen.letter"] },
+  {
+    key: "hint.trapdoor",
+    when: (g) => been(g, "tavern") && !!comp(g, "trapdoor", "door")?.locked,
+  },
+  { key: "hint.curfew", when: (g) => been(g, "taproom") },
+  { key: "hint.square", when: (g) => been(g, "square") },
   { key: "hint.key", when: (g) => doorLocked(g) && hasKey(g) },
   {
     key: "hint.robber",

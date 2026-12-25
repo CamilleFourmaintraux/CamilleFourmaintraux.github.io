@@ -7,8 +7,10 @@ import {
   hints,
   intro,
   schedule,
+  staff,
   status,
   templates,
+  watch,
 } from "./scene";
 
 export const content: Content = {
@@ -22,5 +24,7 @@ export const content: Content = {
   hints,
   intro,
   status,
+  staff,
+  watch,
   langs: { fr, en },
 };
