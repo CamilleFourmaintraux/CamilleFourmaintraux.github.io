@@ -110,7 +110,15 @@ src/legacy/           Previous design
   what "status" adds about the character (`status`). The narrator is a voice of its own: named
   ("narrator", "voice"), it answers what it is asked, and it answers a few questions the player
   asks about themselves (`narrator` in `parser.ts`, words in the language files). Story background
-  that the player must not read yet stays out of the game texts. To play in a terminal
+  that the player must not read yet stays out of the game texts.
+  The tavern brought the systems of a town. `routine.ts` moves people through their day (`routine`
+  on a template) and locks doors at closing time (`hours` on a door); only the next change of each
+  is scheduled. `trade.ts` treats buying, selling and bartering as one bargain with a price to
+  argue over (`trade` and its offers, `value` on things), and `money.ts` handles coins, which are
+  heaps that split and merge (`count`). `crime.ts` records thefts, trespassing and violence with
+  their witnesses, who tell the watch later unless the player makes up for it. `town.ts` holds the
+  roles of the innkeeper and the guard. Who belongs to the watch and who works for whom is content
+  (`watch` and `staff` in `content/scene.ts`). To play in a terminal
   without the browser, run `npm run play:text` (add `-- en` for English), or pipe commands into
   it. The full design is in the "Jeu textuel médiéval fantastique" document.
 - **Study hub.** `#/revisions` lives in `src/pages/revision/`. Subjects are listed in
